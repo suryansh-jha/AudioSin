@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CONTRIBUTOR
+  PRODUCER
+  ADMIN
+}
+
+enum ActionType {
+  UPLOAD
+  SEARCH
+  DOWNLOAD
+  LOGIN
+  DELETE
+}
+
+model User {
+  id           String @id @default(uuid())
+  email        String @unique
+  passwordHash String
+
+  userRole UserRole @default(CONTRIBUTOR)
+
+  isActive Boolean @default(true)
+
+  registeredAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  audioAssets AudioAsset[]
+
+  interactionLogs InteractionLog[]
+
+  @@map("users")
+}
+
+model AudioAsset {
+  sampleId String @id @default(uuid())
+
+  stringSku String @unique
+
+  title String
+
+  originalFilename String
+
+  filePath String
+
+  fileSizeInBytes BigInt
+
+  duration Float
+
+  sampleRate Int
+
+  bitDepth Int
+
+  embedding Json?
+
+  licenseType String @default("CC0 1.0 Universal")
+
+  uploadedBy String
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [uploadedBy], references: [id], onDelete: Cascade)
+
+  @@map("audio_assets")
+}
+
+model InteractionLog {
+  logId String @id @default(uuid())
+
+  activityContext String
+
+  actionType ActionType
+
+  timestamp DateTime @default(now())
+
+  userId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("interaction_logs")
+}
