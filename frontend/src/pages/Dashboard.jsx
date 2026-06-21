@@ -3,14 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 function Dashboard() {
   const navigate = useNavigate();
 
-  const user = JSON.parse(
-    localStorage.getItem("audiosin_user")
-  );
+  const user = JSON.parse(localStorage.getItem("audiosin_user"));
 
   function logout() {
     localStorage.removeItem("audiosin_token");
     localStorage.removeItem("audiosin_user");
-
     navigate("/login");
   }
 
@@ -18,49 +15,39 @@ function Dashboard() {
     <main>
       <h1>AudioSin Dashboard</h1>
 
-      <p>
-        Logged in as:
-        {" "}
-        {user?.email}
-      </p>
+      <section>
+        <p><strong>Email:</strong> {user?.email}</p>
+        <p><strong>Role:</strong> {user?.role || user?.userRole}</p>
+      </section>
 
-      <p>
-        Role:
-        {" "}
-        {user?.userRole}
-      </p>
+      <section>
+        <h2>Actions</h2>
 
-      <nav>
-        <ul>
-          <li>
-            <Link to="/upload">
-              Upload Audio
-            </Link>
-          </li>
+        <nav>
+          <ul>
+            <li><Link to="/upload">Upload Audio</Link></li>
+            <li><Link to="/assets">My Assets</Link></li>
+            <li><Link to="/search">Search Audio</Link></li>
 
-          <li>
-            <Link to="/assets">
-              My Assets
-            </Link>
-          </li>
+            {(user?.role === "ADMIN" || user?.userRole === "ADMIN") && (
+              <li><Link to="/admin">Admin Dashboard</Link></li>
+            )}
+          </ul>
+        </nav>
+      </section>
 
-          <li>
-            <Link to="/search">
-              Search
-            </Link>
-          </li>
+      <section>
+        <h2>Demo Flow</h2>
+        <ol>
+          <li>Upload an audio file.</li>
+          <li>Review extracted metadata.</li>
+          <li>Audition the uploaded audio.</li>
+          <li>Search/filter assets.</li>
+          <li>Edit or delete assets.</li>
+        </ol>
+      </section>
 
-          <li>
-            <Link to="/admin">
-              Admin
-            </Link>
-          </li>
-        </ul>
-      </nav>
-
-      <button onClick={logout}>
-        Logout
-      </button>
+      <button onClick={logout}>Logout</button>
     </main>
   );
 }
