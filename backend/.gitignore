@@ -3,3 +3,9 @@ node_modules
 .env
 
 /src/generated/prisma
+backend/uploads/
+backend/logs/
+node_modules/
+.env
+dist/
+build/

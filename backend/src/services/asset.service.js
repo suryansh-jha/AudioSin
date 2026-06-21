@@ -2,6 +2,8 @@ import path from "path";
 import crypto from "crypto";
 import prisma from "../config/prisma.js";
 
+import { extractAudioMetadata } from "./audioMetadata.service.js";
+
 
 function generateSku(sampleId) {
   const year = new Date().getFullYear();
@@ -21,6 +23,7 @@ export async function createAudioAsset({ file, title, userId }) {
 
   const tempId = crypto.randomUUID();
   const stringSku = generateSku(tempId);
+  const metadata = await extractAudioMetadata(file.path);
 
   const asset = await prisma.audioAsset.create({
     data: {
@@ -30,9 +33,9 @@ export async function createAudioAsset({ file, title, userId }) {
       originalFilename: file.originalname,
       filePath: file.path,
       fileSizeInBytes: BigInt(file.size),
-      duration: 0,
-      sampleRate: 0,
-      bitDepth: 0,
+      duration: metadata.duration,
+      sampleRate: metadata.sampleRate,
+      bitDepth: metadata.bitDepth,
       uploadedBy: userId
     }
   });
