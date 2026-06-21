@@ -8,6 +8,8 @@ import { authenticate, authorizeRoles } from "./middleware/auth.middleware.js";
 
 import assetRoutes from "./routes/asset.routes.js"; 
 
+import adminRoutes from "./routes/admin.routes.js";
+
 
 
 dotenv.config();
@@ -19,6 +21,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/assets", assetRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.get("/health", (req, res) => {
   res.json({
