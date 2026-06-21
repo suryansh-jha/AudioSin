@@ -1,6 +1,7 @@
 import path from "path";
 import crypto from "crypto";
 import prisma from "../config/prisma.js";
+import fs from "fs/promises";
 
 import { extractAudioMetadata } from "./audioMetadata.service.js";
 
@@ -80,6 +81,12 @@ export async function deleteAsset(assetId, user) {
     await prisma.audioAsset.delete({
         where: { sampleId: asset.sampleId }
     });
+
+    try {
+        await fs.unlink(asset.filePath);
+    } catch (error) {
+        console.warn(`File deletion skipped or failed: ${asset.filePath}`);
+    }
 
     await prisma.interactionLog.create({
         data: {
