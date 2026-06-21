@@ -141,3 +141,38 @@ export async function searchAssets(user, filters) {
         }
     });
 }
+
+export async function updateAsset(assetId, user, updateData) {
+    const asset = await getAssetById(assetId, user);
+
+    const allowedUpdates = {};
+
+    if (updateData.title && updateData.title.trim().length >= 2) {
+        allowedUpdates.title = updateData.title.trim();
+    }
+
+    if (updateData.licenseType && updateData.licenseType.trim().length >= 2) {
+        allowedUpdates.licenseType = updateData.licenseType.trim();
+    }
+
+    if (Object.keys(allowedUpdates).length === 0) {
+        throw new Error("No valid fields provided for update.");
+    }
+
+    const updatedAsset = await prisma.audioAsset.update({
+        where: {
+            sampleId: asset.sampleId
+        },
+        data: allowedUpdates
+    });
+
+    await prisma.interactionLog.create({
+        data: {
+            userId: user.id,
+            actionType: "UPLOAD",
+            activityContext: `Updated audio asset: ${updatedAsset.title}`
+        }
+    });
+
+    return updatedAsset;
+}

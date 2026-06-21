@@ -3,7 +3,8 @@ import {
     getUserAssets,
     getAssetById,
     deleteAsset,
-    searchAssets
+    searchAssets,
+    updateAsset
 } from "../services/asset.service.js";
 
 function serializeAsset(asset) {
@@ -66,6 +67,21 @@ export async function removeAsset(req, res) {
 
         return res.status(200).json({
             message: "Audio asset deleted successfully.",
+            asset: serializeAsset(asset)
+        });
+    } catch (error) {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+}
+
+export async function editAsset(req, res) {
+    try {
+        const asset = await updateAsset(req.params.id, req.user, req.body);
+
+        return res.status(200).json({
+            message: "Audio asset updated successfully.",
             asset: serializeAsset(asset)
         });
     } catch (error) {

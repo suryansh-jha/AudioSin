@@ -5,7 +5,8 @@ import {
   listAssets,
   getAsset,
   removeAsset,
-  searchAssetList
+  searchAssetList,
+  editAsset
 } from "../controllers/asset.controller.js";
 
 import { authenticate } from "../middleware/auth.middleware.js";
@@ -20,6 +21,8 @@ router.get("/", authenticate, listAssets);
 router.get("/search", authenticate, searchAssetList);
 
 router.get("/:id", authenticate, getAsset);
+
+router.patch("/:id", authenticate, editAsset);
 
 router.delete("/:id", authenticate, removeAsset);
 
