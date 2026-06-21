@@ -6,88 +6,131 @@ import { extractAudioMetadata } from "./audioMetadata.service.js";
 
 
 function generateSku(sampleId) {
-  const year = new Date().getFullYear();
-  const shortId = sampleId.slice(0, 8).toUpperCase();
+    const year = new Date().getFullYear();
+    const shortId = sampleId.slice(0, 8).toUpperCase();
 
-  return `AS-AUD-${year}-${shortId}`;
+    return `AS-AUD-${year}-${shortId}`;
 }
 
 export async function createAudioAsset({ file, title, userId }) {
-  if (!file) {
-    throw new Error("Audio file is required.");
-  }
-
-  if (!title || title.trim().length < 2) {
-    throw new Error("Asset title is required.");
-  }
-
-  const tempId = crypto.randomUUID();
-  const stringSku = generateSku(tempId);
-  const metadata = await extractAudioMetadata(file.path);
-
-  const asset = await prisma.audioAsset.create({
-    data: {
-      sampleId: tempId,
-      stringSku,
-      title: title.trim(),
-      originalFilename: file.originalname,
-      filePath: file.path,
-      fileSizeInBytes: BigInt(file.size),
-      duration: metadata.duration,
-      sampleRate: metadata.sampleRate,
-      bitDepth: metadata.bitDepth,
-      uploadedBy: userId
+    if (!file) {
+        throw new Error("Audio file is required.");
     }
-  });
 
-  await prisma.interactionLog.create({
-    data: {
-      userId,
-      actionType: "UPLOAD",
-      activityContext: `Uploaded audio asset: ${asset.title}`
+    if (!title || title.trim().length < 2) {
+        throw new Error("Asset title is required.");
     }
-  });
 
-  return asset;
+    const tempId = crypto.randomUUID();
+    const stringSku = generateSku(tempId);
+    const metadata = await extractAudioMetadata(file.path);
+
+    const asset = await prisma.audioAsset.create({
+        data: {
+            sampleId: tempId,
+            stringSku,
+            title: title.trim(),
+            originalFilename: file.originalname,
+            filePath: file.path,
+            fileSizeInBytes: BigInt(file.size),
+            duration: metadata.duration,
+            sampleRate: metadata.sampleRate,
+            bitDepth: metadata.bitDepth,
+            uploadedBy: userId
+        }
+    });
+
+    await prisma.interactionLog.create({
+        data: {
+            userId,
+            actionType: "UPLOAD",
+            activityContext: `Uploaded audio asset: ${asset.title}`
+        }
+    });
+
+    return asset;
 }
 
 export async function getUserAssets(userId) {
-  return prisma.audioAsset.findMany({
-    where: { uploadedBy: userId },
-    orderBy: { createdAt: "desc" }
-  });
+    return prisma.audioAsset.findMany({
+        where: { uploadedBy: userId },
+        orderBy: { createdAt: "desc" }
+    });
 }
 
 export async function getAssetById(assetId, user) {
-  const asset = await prisma.audioAsset.findUnique({
-    where: { sampleId: assetId }
-  });
+    const asset = await prisma.audioAsset.findUnique({
+        where: { sampleId: assetId }
+    });
 
-  if (!asset) {
-    throw new Error("Asset not found.");
-  }
+    if (!asset) {
+        throw new Error("Asset not found.");
+    }
 
-  if (user.userRole !== "ADMIN" && asset.uploadedBy !== user.id) {
-    throw new Error("Access denied.");
-  }
+    if (user.userRole !== "ADMIN" && asset.uploadedBy !== user.id) {
+        throw new Error("Access denied.");
+    }
 
-  return asset;
+    return asset;
 }
 
 export async function deleteAsset(assetId, user) {
-  const asset = await getAssetById(assetId, user);
+    const asset = await getAssetById(assetId, user);
 
-  await prisma.audioAsset.delete({
-    where: { sampleId: asset.sampleId }
-  });
+    await prisma.audioAsset.delete({
+        where: { sampleId: asset.sampleId }
+    });
 
-  await prisma.interactionLog.create({
-    data: {
-      userId: user.id,
-      actionType: "DELETE",
-      activityContext: `Deleted audio asset: ${asset.title}`
+    await prisma.interactionLog.create({
+        data: {
+            userId: user.id,
+            actionType: "DELETE",
+            activityContext: `Deleted audio asset: ${asset.title}`
+        }
+    });
+
+    return asset;
+}
+
+export async function searchAssets(user, filters) {
+    const { query, minDuration, maxDuration } = filters;
+
+    const where = {
+        AND: []
+    };
+
+    if (user.userRole !== "ADMIN") {
+        where.AND.push({
+            uploadedBy: user.id
+        });
     }
-  });
 
-  return asset;
+    if (query) {
+        where.AND.push({
+            title: {
+                contains: query,
+                mode: "insensitive"
+            }
+        });
+    }
+
+    if (minDuration || maxDuration) {
+        where.AND.push({
+            duration: {
+                ...(minDuration ? { gte: Number(minDuration) } : {}),
+                ...(maxDuration ? { lte: Number(maxDuration) } : {})
+            }
+        });
+    }
+
+    if (where.AND.length === 0) {
+        delete where.AND;
+    }
+
+    return prisma.audioAsset.findMany({
+        where,
+        orderBy: {
+            createdAt: "desc"
+        }
+    });
 }
