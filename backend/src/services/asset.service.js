@@ -1,0 +1,90 @@
+import path from "path";
+import crypto from "crypto";
+import prisma from "../config/prisma.js";
+
+
+function generateSku(sampleId) {
+  const year = new Date().getFullYear();
+  const shortId = sampleId.slice(0, 8).toUpperCase();
+
+  return `AS-AUD-${year}-${shortId}`;
+}
+
+export async function createAudioAsset({ file, title, userId }) {
+  if (!file) {
+    throw new Error("Audio file is required.");
+  }
+
+  if (!title || title.trim().length < 2) {
+    throw new Error("Asset title is required.");
+  }
+
+  const tempId = crypto.randomUUID();
+  const stringSku = generateSku(tempId);
+
+  const asset = await prisma.audioAsset.create({
+    data: {
+      sampleId: tempId,
+      stringSku,
+      title: title.trim(),
+      originalFilename: file.originalname,
+      filePath: file.path,
+      fileSizeInBytes: BigInt(file.size),
+      duration: 0,
+      sampleRate: 0,
+      bitDepth: 0,
+      uploadedBy: userId
+    }
+  });
+
+  await prisma.interactionLog.create({
+    data: {
+      userId,
+      actionType: "UPLOAD",
+      activityContext: `Uploaded audio asset: ${asset.title}`
+    }
+  });
+
+  return asset;
+}
+
+export async function getUserAssets(userId) {
+  return prisma.audioAsset.findMany({
+    where: { uploadedBy: userId },
+    orderBy: { createdAt: "desc" }
+  });
+}
+
+export async function getAssetById(assetId, user) {
+  const asset = await prisma.audioAsset.findUnique({
+    where: { sampleId: assetId }
+  });
+
+  if (!asset) {
+    throw new Error("Asset not found.");
+  }
+
+  if (user.userRole !== "ADMIN" && asset.uploadedBy !== user.id) {
+    throw new Error("Access denied.");
+  }
+
+  return asset;
+}
+
+export async function deleteAsset(assetId, user) {
+  const asset = await getAssetById(assetId, user);
+
+  await prisma.audioAsset.delete({
+    where: { sampleId: asset.sampleId }
+  });
+
+  await prisma.interactionLog.create({
+    data: {
+      userId: user.id,
+      actionType: "DELETE",
+      activityContext: `Deleted audio asset: ${asset.title}`
+    }
+  });
+
+  return asset;
+}

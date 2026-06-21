@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js"
   },
   "keywords": [],
   "author": "",
@@ -22,7 +23,8 @@
     "pg": "^8.21.0",
     "pgvector": "^0.3.0",
     "prisma": "^6.19.3",
-    "uuid": "^14.0.0"
+    "uuid": "^14.0.0",
+    "validator": "^13.15.35"
   },
   "description": "",
   "devDependencies": {
