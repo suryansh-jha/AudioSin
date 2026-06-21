@@ -7,6 +7,7 @@ import Upload from "./pages/Upload";
 import Assets from "./pages/Assets";
 import Search from "./pages/Search";
 import Admin from "./pages/Admin";
+import AppShell from "./components/AppShell";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("audiosin_token");
@@ -15,7 +16,7 @@ function ProtectedRoute({ children }) {
     return <Navigate to="/login" />;
   }
 
-  return children;
+  return <AppShell>{children}</AppShell>;
 }
 
 function App() {
