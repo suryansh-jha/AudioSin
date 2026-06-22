@@ -28,7 +28,7 @@ export async function createAudioAsset({ file, title, userId }) {
     const tempId = crypto.randomUUID();
     const stringSku = generateSku(tempId);
     const metadata = await extractAudioMetadata(file.path);
-    const embedding = await generateAudioEmbedding(file.path, metadata);
+    const embedding = await generateAudioEmbedding(file.path);
 
 
     const asset = await prisma.audioAsset.create({
