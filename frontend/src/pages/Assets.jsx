@@ -26,6 +26,8 @@ function Assets() {
   const [editingAssetId, setEditingAssetId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
   const [editLicenseType, setEditLicenseType] = useState("");
+  const [downloadedAssets, setDownloadedAssets] = useState([]);
+  const [activeTab, setActiveTab] = useState("uploaded");
 
   async function loadAssets() {
     try {
@@ -33,6 +35,17 @@ function Assets() {
       setAssets(response.data.assets);
     } catch (err) {
       setMessage(err.response?.data?.message || "Failed to load assets.");
+    }
+  }
+
+  async function loadDownloadedAssets() {
+    try {
+      const response = await api.get("/assets/downloads/me");
+      setDownloadedAssets(response.data.downloads);
+    } catch (err) {
+      setMessage(
+        err.response?.data?.message || "Failed to load downloaded assets."
+      );
     }
   }
 
@@ -80,7 +93,16 @@ function Assets() {
 
   useEffect(() => {
     loadAssets();
+    loadDownloadedAssets();
   }, []);
+
+  const activeList =
+    activeTab === "uploaded"
+      ? assets
+      : downloadedAssets.map((download) => ({
+        ...download.asset,
+        downloadedAt: download.createdAt
+      }));
 
   return (
     <div className="space-y-6">
@@ -110,7 +132,11 @@ function Assets() {
           <p className="font-mono text-[10px] text-on-surface-variant uppercase">
             Total Assets
           </p>
-          <p className="text-3xl font-bold text-brand-green">{assets.length}</p>
+          <p className="text-3xl font-bold text-brand-green">
+            {activeTab === "uploaded"
+              ? assets.length
+              : downloadedAssets.length}
+          </p>
         </div>
       </section>
 
@@ -120,7 +146,29 @@ function Assets() {
         </div>
       )}
 
-      {assets.length === 0 ? (
+      <div className="flex gap-2 border-b border-outline-variant pb-2">
+        <button
+          onClick={() => setActiveTab("uploaded")}
+          className={`font-mono text-xs px-4 py-2 rounded-lg border ${activeTab === "uploaded"
+            ? "bg-brand-green text-brand-dark border-brand-green"
+            : "bg-brand-dark text-on-surface-variant border-outline-variant"
+            }`}
+        >
+          UPLOADED ASSETS
+        </button>
+
+        <button
+          onClick={() => setActiveTab("downloaded")}
+          className={`font-mono text-xs px-4 py-2 rounded-lg border ${activeTab === "downloaded"
+            ? "bg-brand-green text-brand-dark border-brand-green"
+            : "bg-brand-dark text-on-surface-variant border-outline-variant"
+            }`}
+        >
+          DOWNLOADED ASSETS
+        </button>
+      </div>
+
+      {activeList.length === 0 ? (
         <section className="bg-brand-surface border border-outline-variant rounded-xl p-10 text-center">
           <Music className="w-10 h-10 text-brand-green mx-auto mb-4" />
           <h2 className="text-white font-bold mb-2">No assets uploaded</h2>
@@ -136,7 +184,7 @@ function Assets() {
         </section>
       ) : (
         <section className="grid grid-cols-1 gap-4">
-          {assets.map((asset) => (
+          {activeList.map((asset) => (
             <article
               key={asset.sampleId}
               className="bg-brand-surface border border-outline-variant rounded-xl p-5 hover:border-brand-green/40 transition-colors"
@@ -206,6 +254,13 @@ function Assets() {
                         <p className="font-mono text-[10px] text-on-surface-variant">
                           {asset.stringSku}
                         </p>
+
+                        {activeTab === "downloaded" && (
+                          <p className="font-mono text-[10px] text-on-surface-variant mt-1">
+                            Downloaded: {new Date(asset.downloadedAt).toLocaleDateString()}
+                          </p>
+                        )}
+
                       </div>
                     </div>
 
@@ -253,21 +308,25 @@ function Assets() {
                       GET FILE
                     </button>
 
-                    <button
-                      onClick={() => startEdit(asset)}
-                      className="inline-flex items-center justify-center gap-2 bg-brand-dark border border-outline-variant hover:border-brand-green text-on-surface hover:text-brand-green font-mono text-xs px-4 py-2 rounded-lg transition-colors"
-                    >
-                      <Edit3 className="w-4 h-4" />
-                      EDIT
-                    </button>
+                    {activeTab === "uploaded" && (
+                      <>
+                        <button
+                          onClick={() => startEdit(asset)}
+                          className="inline-flex items-center justify-center gap-2 bg-brand-dark border border-outline-variant hover:border-brand-green text-on-surface hover:text-brand-green font-mono text-xs px-4 py-2 rounded-lg transition-colors"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                          EDIT
+                        </button>
 
-                    <button
-                      onClick={() => handleDelete(asset.sampleId)}
-                      className="inline-flex items-center justify-center gap-2 bg-red-500/10 border border-red-500/30 hover:border-red-500 text-red-400 font-mono text-xs px-4 py-2 rounded-lg transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                      DELETE
-                    </button>
+                        <button
+                          onClick={() => handleDelete(asset.sampleId)}
+                          className="inline-flex items-center justify-center gap-2 bg-red-500/10 border border-red-500/30 hover:border-red-500 text-red-400 font-mono text-xs px-4 py-2 rounded-lg transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          DELETE
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               )}
