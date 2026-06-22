@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import WaveformPlayer from "../components/WaveformPlayer";
 import {
@@ -19,12 +19,69 @@ function audioUrl(asset) {
   return `http://localhost:5000/${asset.filePath.replaceAll("\\", "/")}`;
 }
 
+function similarityLabel(score) {
+  const percentage = score * 100;
+
+  if (percentage >= 90) return "Very Similar";
+  if (percentage >= 80) return "Similar";
+  if (percentage >= 70) return "Related";
+
+  return "Weak Match";
+}
+
 function Search() {
   const [query, setQuery] = useState("");
   const [minDuration, setMinDuration] = useState("");
   const [maxDuration, setMaxDuration] = useState("");
   const [assets, setAssets] = useState([]);
   const [message, setMessage] = useState("");
+
+  const [activeTab, setActiveTab] = useState("catalogue");
+  const [selectedSourceAsset, setSelectedSourceAsset] = useState(null);
+  const [similarResults, setSimilarResults] = useState([]);
+  const [aiLoading, setAiLoading] = useState(false);
+
+  async function findSimilarSounds() {
+    if (!selectedSourceAsset) {
+      setMessage("Select a source asset first.");
+      return;
+    }
+
+    try {
+      setAiLoading(true);
+      setMessage("");
+
+      const response = await api.get(
+        `/assets/${selectedSourceAsset.sampleId}/similar`
+      );
+
+      setSimilarResults(response.data.results.slice(0, 3));
+    } catch (err) {
+      setMessage(
+        err.response?.data?.message ||
+        "Failed to calculate AI similarity."
+      );
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
+  async function loadCatalogue() {
+    setMessage("");
+
+    try {
+      const response = await api.get("/assets/search");
+      setAssets(response.data.assets);
+
+      if (response.data.assets.length === 0) {
+        setMessage("No community assets available yet.");
+      }
+    } catch (err) {
+      setMessage(err.response?.data?.message || "Failed to load catalogue.");
+    }
+  }
+
+
 
   async function handleSearch(event) {
     event.preventDefault();
@@ -47,6 +104,10 @@ function Search() {
       setMessage(err.response?.data?.message || "Search failed.");
     }
   }
+
+  useEffect(() => {
+    loadCatalogue();
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -83,61 +144,217 @@ function Search() {
         </div>
       </section>
 
-      <form
-        onSubmit={handleSearch}
-        className="bg-brand-surface border border-outline-variant rounded-xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end"
-      >
-        <div className="lg:col-span-6">
-          <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
-            Title Query
-          </label>
-
-          <div className="relative">
-            <SearchIcon className="absolute left-3 top-3.5 w-4 h-4 text-on-surface-variant" />
-            <input
-              className="w-full bg-brand-dark border border-outline-variant rounded-lg pl-10 pr-4 py-3 text-white outline-none focus:border-brand-green"
-              type="text"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="vocal, kick, birkin, drone..."
-            />
-          </div>
-        </div>
-
-        <div className="lg:col-span-2">
-          <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
-            Min Sec
-          </label>
-
-          <input
-            className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
-            type="number"
-            value={minDuration}
-            onChange={(event) => setMinDuration(event.target.value)}
-          />
-        </div>
-
-        <div className="lg:col-span-2">
-          <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
-            Max Sec
-          </label>
-
-          <input
-            className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
-            type="number"
-            value={maxDuration}
-            onChange={(event) => setMaxDuration(event.target.value)}
-          />
-        </div>
+      <section className="flex gap-2">
+        <button
+          onClick={() => setActiveTab("catalogue")}
+          className={`px-4 py-2 rounded-lg font-mono text-xs ${activeTab === "catalogue"
+            ? "bg-brand-green text-brand-dark"
+            : "bg-brand-dark border border-outline-variant text-white"
+            }`}
+        >
+          CATALOGUE
+        </button>
 
         <button
-          type="submit"
-          className="lg:col-span-2 bg-brand-green text-brand-dark font-mono text-xs font-bold tracking-widest px-5 py-3 rounded-lg hover:bg-brand-green/90 inline-flex items-center justify-center gap-2"
+          onClick={() => setActiveTab("ai")}
+          className={`px-4 py-2 rounded-lg font-mono text-xs ${activeTab === "ai"
+            ? "bg-brand-green text-brand-dark"
+            : "bg-brand-dark border border-outline-variant text-white"
+            }`}
         >
-          <SlidersHorizontal className="w-4 h-4" />
-          SEARCH
+          AI SIMILARITY
         </button>
-      </form>
+      </section>
+
+      {activeTab === "catalogue" && (
+        <form
+          onSubmit={handleSearch}
+          className="bg-brand-surface border border-outline-variant rounded-xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end"
+        >
+          <div className="lg:col-span-6">
+            <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
+              Title Query
+            </label>
+
+            <div className="relative">
+              <SearchIcon className="absolute left-3 top-3.5 w-4 h-4 text-on-surface-variant" />
+              <input
+                className="w-full bg-brand-dark border border-outline-variant rounded-lg pl-10 pr-4 py-3 text-white outline-none focus:border-brand-green"
+                type="text"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="vocal, kick, birkin, drone..."
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-2">
+            <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
+              Min Sec
+            </label>
+
+            <input
+              className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
+              type="number"
+              value={minDuration}
+              onChange={(event) => setMinDuration(event.target.value)}
+            />
+          </div>
+
+          <div className="lg:col-span-2">
+            <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
+              Max Sec
+            </label>
+
+            <input
+              className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
+              type="number"
+              value={maxDuration}
+              onChange={(event) => setMaxDuration(event.target.value)}
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="lg:col-span-2 bg-brand-green text-brand-dark font-mono text-xs font-bold tracking-widest px-5 py-3 rounded-lg hover:bg-brand-green/90 inline-flex items-center justify-center gap-2"
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+            SEARCH
+          </button>
+        </form>
+      )}
+
+      {activeTab === "ai" && (
+        <section className="bg-brand-surface border border-outline-variant rounded-xl p-5">
+          <div className="mb-4">
+            <p className="font-mono text-[10px] text-brand-green uppercase tracking-widest">
+              AI Similarity Search
+            </p>
+
+            <h2 className="text-xl font-bold text-white mt-1">
+              Select a source sound
+            </h2>
+
+            <p className="text-sm text-on-surface-variant mt-2">
+              Choose one community asset as the reference. AudioSin will compare its
+              VGGish embedding against other assets and return the closest matches.
+            </p>
+
+            <div className="mt-4 bg-brand-dark border border-outline-variant rounded-lg p-4">
+              <p className="font-mono text-[10px] text-brand-cyan uppercase tracking-widest">
+                How it works
+              </p>
+
+              <p className="text-sm text-on-surface-variant mt-2">
+                AudioSin compares 128-dimensional VGGish audio embeddings generated during
+                upload. Higher similarity scores indicate that the model considers two
+                sounds closer within the learned audio embedding space.
+              </p>
+
+            </div>
+          </div>
+
+          {selectedSourceAsset && (
+            <div className="mb-5 bg-brand-dark border border-brand-green/30 rounded-lg p-4">
+              <p className="font-mono text-[10px] text-brand-green uppercase">
+                Selected Source
+              </p>
+
+              <h3 className="text-white font-bold mt-1">
+                {selectedSourceAsset.title}
+              </h3>
+
+              <button
+                onClick={findSimilarSounds}
+                disabled={aiLoading}
+                className="mt-3 bg-brand-green text-brand-dark font-mono text-xs font-bold px-4 py-2 rounded-lg"
+              >
+                {aiLoading ? "ANALYZING..." : "FIND SIMILAR SOUNDS"}
+              </button>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {assets.map((asset) => (
+              <button
+                key={asset.sampleId}
+                onClick={() => setSelectedSourceAsset(asset)}
+                className={`text-left bg-brand-dark border rounded-lg p-4 transition-colors ${selectedSourceAsset?.sampleId === asset.sampleId
+                  ? "border-brand-green"
+                  : "border-outline-variant hover:border-brand-green/50"
+                  }`}
+              >
+                <p className="text-white font-bold">{asset.title}</p>
+
+                <p className="font-mono text-[10px] text-on-surface-variant mt-1">
+                  {asset.stringSku}
+                </p>
+
+                <p className="font-mono text-[10px] text-brand-cyan mt-2">
+                  {asset.embedding ? "AI READY" : "NO EMBEDDING"}
+                </p>
+              </button>
+            ))}
+          </div>
+
+          {similarResults.length > 0 && (
+            <section className="mt-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <p className="font-mono text-[10px] text-brand-green uppercase tracking-widest">
+                    AI Results
+                  </p>
+
+                  <h2 className="text-white font-bold">
+                    Top 3 Similar Sounds
+                  </h2>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {similarResults.map((result, index) => (
+                  <div
+                    key={result.asset.sampleId}
+                    className="bg-brand-dark border border-outline-variant rounded-lg p-4"
+                  >
+                    <div className="flex items-start justify-between gap-4 mb-3">
+                      <div>
+                        <p className="text-white font-bold">
+                          #{index + 1} {result.asset.title}
+                        </p>
+
+                        <div className="flex items-center gap-2 mt-1">
+                          <span className="font-mono text-[10px] text-brand-green border border-brand-green/30 bg-brand-green/5 px-2 py-1 rounded">
+                            {similarityLabel(result.similarityScore)}
+                          </span>
+
+                          <span className="font-mono text-[10px] text-brand-cyan">
+                            {(result.similarityScore * 100).toFixed(1)}%
+                          </span>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => downloadAsset(result.asset)}
+                        className="shrink-0 text-xs font-mono border border-outline-variant px-3 py-2 rounded-lg hover:border-brand-green"
+                      >
+                        DOWNLOAD
+                      </button>
+                    </div>
+
+                    <div className="w-full">
+                      <WaveformPlayer
+                        src={audioUrl(result.asset)}
+                        duration={result.asset.duration}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </section>
+      )}
 
       {message && (
         <div className="bg-brand-dark border border-outline-variant rounded-lg p-3 font-mono text-xs text-on-surface-variant">
@@ -206,6 +423,7 @@ function Search() {
                 <div className="lg:col-span-3 space-y-2">
                   <WaveformPlayer src={audioUrl(asset)} duration={asset.duration} />
                 </div>
+
 
                 <div className="lg:col-span-2 flex items-center gap-2 min-w-0">
                   <UserRound className="w-4 h-4 text-brand-cyan shrink-0" />

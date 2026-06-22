@@ -52,13 +52,26 @@ export async function getAllLogs() {
 }
 
 export async function getSystemStats() {
-  const [userCount, assetCount, logCount, uploadCount] = await Promise.all([
+  const [
+    userCount,
+    assetCount,
+    logCount,
+    uploadCount,
+    aiProcessedAssets
+  ] = await Promise.all([
     prisma.user.count(),
     prisma.audioAsset.count(),
     prisma.interactionLog.count(),
     prisma.interactionLog.count({
       where: {
         actionType: "UPLOAD"
+      }
+    }),
+    prisma.audioAsset.count({
+      where: {
+        embedding: {
+          not: null
+        }
       }
     })
   ]);
@@ -67,6 +80,10 @@ export async function getSystemStats() {
     userCount,
     assetCount,
     logCount,
-    uploadCount
+    uploadCount,
+    aiProcessedAssets,
+    embeddingModel: "VGGISH_TORCHVGGISH",
+    embeddingDimensions: 128,
+    similaritySearchEnabled: true
   };
 }

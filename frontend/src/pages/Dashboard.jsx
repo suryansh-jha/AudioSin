@@ -19,7 +19,7 @@ function Dashboard() {
         <div className="relative space-y-2">
           <h2 className="text-2xl font-bold text-white flex items-center gap-2">
             AudioSin Workspace
-            
+
           </h2>
 
           <p className="text-sm text-on-surface-variant font-mono">
@@ -106,15 +106,15 @@ function Dashboard() {
             },
             {
               label: "Analyze",
-              detail: "Extract duration, sample rate, and bit depth."
+              detail: "Extract metadata and VGGish embeddings."
             },
             {
-              label: "Audition",
-              detail: "Preview assets directly in the browser."
+              label: "Discover",
+              detail: "Search the catalogue and compare similar sounds."
             },
             {
               label: "Curate",
-              detail: "Search, edit metadata, or remove assets."
+              detail: "Download, revisit, and manage selected assets."
             }
           ].map((step) => (
             <div

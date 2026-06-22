@@ -7,6 +7,8 @@ import { extractAudioMetadata } from "./audioMetadata.service.js";
 
 import { generateAudioEmbedding } from "./aiEmbedding.service.js";
 
+import { cosineSimilarity } from "../utils/vectorSimilarity.js";
+
 
 
 function generateSku(sampleId) {
@@ -216,4 +218,52 @@ export async function getMyDownloadedAssets(userId) {
     });
 
     return downloads;
+}
+
+export async function findSimilarAssets(assetId) {
+    const sourceAsset = await prisma.audioAsset.findUnique({
+        where: { sampleId: assetId }
+    });
+
+    if (!sourceAsset) {
+        throw new Error("Source asset not found.");
+    }
+
+    if (!sourceAsset.embedding?.vector) {
+        throw new Error("Source asset has no AI embedding.");
+    }
+
+    const otherAssets = await prisma.audioAsset.findMany({
+        where: {
+            sampleId: {
+                not: assetId
+            },
+            embedding: {
+                not: null
+            }
+        },
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    email: true,
+                    userRole: true
+                }
+            }
+        }
+    });
+
+    const results = otherAssets
+        .filter((asset) => asset.embedding?.vector)
+        .map((asset) => ({
+            asset,
+            similarityScore: cosineSimilarity(
+                sourceAsset.embedding.vector,
+                asset.embedding.vector
+            )
+        }))
+        .sort((a, b) => b.similarityScore - a.similarityScore)
+        .slice(0, 5);
+
+    return results;
 }

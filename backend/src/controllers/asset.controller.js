@@ -6,7 +6,8 @@ import {
     searchAssets,
     updateAsset,
     getDownloadableAsset,
-    getMyDownloadedAssets
+    getMyDownloadedAssets,
+    findSimilarAssets
 } from "../services/asset.service.js";
 
 import prisma from "../config/prisma.js";
@@ -156,6 +157,26 @@ export async function listDownloadedAssets(req, res) {
 
         return res.status(200).json({
             downloads: serializedDownloads
+        });
+    } catch (error) {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+}
+
+export async function getSimilarAssets(req, res) {
+    try {
+        const results = await findSimilarAssets(req.params.id);
+
+        const serializedResults = results.map((result) => ({
+            similarityScore: result.similarityScore,
+            asset: serializeAsset(result.asset)
+        }));
+
+        return res.status(200).json({
+            sourceAssetId: req.params.id,
+            results: serializedResults
         });
     } catch (error) {
         return res.status(400).json({

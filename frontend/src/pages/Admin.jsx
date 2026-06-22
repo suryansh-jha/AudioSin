@@ -4,11 +4,11 @@ import {
   Users,
   Database,
   Activity,
-  UploadCloud,
   FileAudio,
   UserRound,
   Terminal,
-  Clock
+  Clock,
+  Sparkles
 } from "lucide-react";
 import api from "../api/api";
 
@@ -115,12 +115,14 @@ function Admin() {
           </div>
 
           <div className="bg-brand-surface border border-outline-variant rounded-xl p-5">
-            <UploadCloud className="w-5 h-5 text-brand-blue mb-4" />
+            <Sparkles className="w-5 h-5 text-brand-blue mb-4" />
+
             <p className="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">
-              Uploads
+              AI Processed
             </p>
+
             <p className="text-3xl font-bold text-white mt-1">
-              {stats.uploadCount}
+              {stats.aiProcessedAssets}
             </p>
           </div>
 
@@ -172,11 +174,10 @@ function Admin() {
 
                 <div className="md:col-span-3 md:text-right">
                   <span
-                    className={`font-mono text-[10px] px-2 py-1 rounded border ${
-                      user.isActive
-                        ? "border-brand-green/30 bg-brand-green/10 text-brand-green"
-                        : "border-red-500/30 bg-red-500/10 text-red-400"
-                    }`}
+                    className={`font-mono text-[10px] px-2 py-1 rounded border ${user.isActive
+                      ? "border-brand-green/30 bg-brand-green/10 text-brand-green"
+                      : "border-red-500/30 bg-red-500/10 text-red-400"
+                      }`}
                   >
                     {user.isActive ? "ACTIVE" : "DISABLED"}
                   </span>
@@ -224,6 +225,60 @@ function Admin() {
         </div>
       </section>
 
+      {stats && (
+        <section className="bg-brand-surface border border-outline-variant rounded-xl p-5">
+          <div className="flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5 text-brand-green" />
+
+            <h2 className="font-mono text-xs text-white uppercase tracking-widest">
+              Audio Intelligence
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                Model
+              </p>
+
+              <p className="text-white font-semibold mt-1">
+                {stats.embeddingModel}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                Dimensions
+              </p>
+
+              <p className="text-white font-semibold mt-1">
+                {stats.embeddingDimensions}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                AI Assets
+              </p>
+
+              <p className="text-white font-semibold mt-1">
+                {stats.aiProcessedAssets}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                Similarity Search
+              </p>
+
+              <p className="text-brand-green font-semibold mt-1">
+                ACTIVE
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="bg-brand-surface border border-outline-variant rounded-xl overflow-hidden">
         <div className="px-5 py-4 border-b border-outline-variant bg-brand-dark/40 flex items-center justify-between">
           <h2 className="font-mono text-xs text-white uppercase tracking-widest flex items-center gap-2">
@@ -259,7 +314,7 @@ function Admin() {
 
               <div className="md:col-span-2">
                 <span className="font-mono text-[10px] text-brand-cyan">
-                  {asset.duration}s
+                  {asset.duration.toFixed(1)}s
                 </span>
               </div>
 
