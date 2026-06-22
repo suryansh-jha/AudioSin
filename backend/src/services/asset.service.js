@@ -5,6 +5,9 @@ import fs from "fs/promises";
 
 import { extractAudioMetadata } from "./audioMetadata.service.js";
 
+import { generateAudioEmbedding } from "./aiEmbedding.service.js";
+
+
 
 function generateSku(sampleId) {
     const year = new Date().getFullYear();
@@ -25,6 +28,8 @@ export async function createAudioAsset({ file, title, userId }) {
     const tempId = crypto.randomUUID();
     const stringSku = generateSku(tempId);
     const metadata = await extractAudioMetadata(file.path);
+    const embedding = await generateAudioEmbedding(file.path, metadata);
+
 
     const asset = await prisma.audioAsset.create({
         data: {
@@ -37,6 +42,7 @@ export async function createAudioAsset({ file, title, userId }) {
             duration: metadata.duration,
             sampleRate: metadata.sampleRate,
             bitDepth: metadata.bitDepth,
+            embedding,
             uploadedBy: userId
         }
     });
