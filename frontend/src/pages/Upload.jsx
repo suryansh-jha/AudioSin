@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, UploadCloud, FileAudio, Activity } from "lucide-react";
 import api from "../api/api";
+import WaveformPlayer from "../components/WaveformPlayer";
 
 function Upload() {
   const [title, setTitle] = useState("");
@@ -167,13 +168,9 @@ function Upload() {
             {uploadedAsset.title}
           </h2>
 
-          <audio
-            controls
-            className="w-full mb-5"
-            src={`http://localhost:5000/${uploadedAsset.filePath.replaceAll(
-              "\\",
-              "/"
-            )}`}
+          <WaveformPlayer
+            src={`http://localhost:5000/${uploadedAsset.filePath.replaceAll("\\", "/")}`}
+            duration={uploadedAsset.duration}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">

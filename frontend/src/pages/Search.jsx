@@ -1,6 +1,21 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import WaveformPlayer from "../components/WaveformPlayer";
+import {
+  ArrowLeft,
+  Search as SearchIcon,
+  SlidersHorizontal,
+  FileAudio,
+  Clock,
+  Gauge,
+  UserRound,
+  Library
+} from "lucide-react";
 import api from "../api/api";
+
+function audioUrl(asset) {
+  return `http://localhost:5000/${asset.filePath.replaceAll("\\", "/")}`;
+}
 
 function Search() {
   const [query, setQuery] = useState("");
@@ -16,24 +31,15 @@ function Search() {
     try {
       const params = new URLSearchParams();
 
-      if (query) {
-        params.append("query", query);
-      }
-
-      if (minDuration) {
-        params.append("minDuration", minDuration);
-      }
-
-      if (maxDuration) {
-        params.append("maxDuration", maxDuration);
-      }
+      if (query) params.append("query", query);
+      if (minDuration) params.append("minDuration", minDuration);
+      if (maxDuration) params.append("maxDuration", maxDuration);
 
       const response = await api.get(`/assets/search?${params.toString()}`);
-
       setAssets(response.data.assets);
 
       if (response.data.assets.length === 0) {
-        setMessage("No matching assets found.");
+        setMessage("No matching community assets found.");
       }
     } catch (err) {
       setMessage(err.response?.data?.message || "Search failed.");
@@ -41,71 +47,180 @@ function Search() {
   }
 
   return (
-    <main>
-      <h1>Search Audio Assets</h1>
+    <div className="space-y-6">
+      <Link
+        to="/dashboard"
+        className="inline-flex items-center gap-2 font-mono text-xs text-on-surface-variant hover:text-brand-green"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        BACK TO WORKSPACE
+      </Link>
 
-      <p>
-        <Link to="/dashboard">Back to Dashboard</Link>
-      </p>
-
-      <form onSubmit={handleSearch}>
+      <section className="bg-brand-surface border border-outline-variant rounded-xl p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
-          <label>Search by title</label>
-          <input
-            type="text"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Example: birkin, kick, vocal"
-          />
+          <p className="font-mono text-[10px] text-brand-green uppercase tracking-widest mb-2">
+            Community Discovery
+          </p>
+
+          <h1 className="text-3xl font-bold text-white">
+            Search Shared Audio Assets
+          </h1>
+
+          <p className="text-sm text-on-surface-variant mt-2 max-w-2xl">
+            Browse sounds uploaded by contributors across the platform. Producers
+            can audition assets directly before selecting sounds for their
+            sessions.
+          </p>
         </div>
 
-        <div>
-          <label>Minimum duration seconds</label>
+        <div className="bg-brand-dark border border-outline-variant rounded-xl p-4 min-w-44">
+          <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+            Results Loaded
+          </p>
+          <p className="text-3xl font-bold text-brand-green">{assets.length}</p>
+        </div>
+      </section>
+
+      <form
+        onSubmit={handleSearch}
+        className="bg-brand-surface border border-outline-variant rounded-xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end"
+      >
+        <div className="lg:col-span-6">
+          <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
+            Title Query
+          </label>
+
+          <div className="relative">
+            <SearchIcon className="absolute left-3 top-3.5 w-4 h-4 text-on-surface-variant" />
+            <input
+              className="w-full bg-brand-dark border border-outline-variant rounded-lg pl-10 pr-4 py-3 text-white outline-none focus:border-brand-green"
+              type="text"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="vocal, kick, birkin, drone..."
+            />
+          </div>
+        </div>
+
+        <div className="lg:col-span-2">
+          <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
+            Min Sec
+          </label>
+
           <input
+            className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
             type="number"
             value={minDuration}
             onChange={(event) => setMinDuration(event.target.value)}
-            placeholder="Example: 5"
           />
         </div>
 
-        <div>
-          <label>Maximum duration seconds</label>
+        <div className="lg:col-span-2">
+          <label className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
+            Max Sec
+          </label>
+
           <input
+            className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
             type="number"
             value={maxDuration}
             onChange={(event) => setMaxDuration(event.target.value)}
-            placeholder="Example: 240"
           />
         </div>
 
-        <button type="submit">Search</button>
+        <button
+          type="submit"
+          className="lg:col-span-2 bg-brand-green text-brand-dark font-mono text-xs font-bold tracking-widest px-5 py-3 rounded-lg hover:bg-brand-green/90 inline-flex items-center justify-center gap-2"
+        >
+          <SlidersHorizontal className="w-4 h-4" />
+          SEARCH
+        </button>
       </form>
 
-      {message && <p>{message}</p>}
+      {message && (
+        <div className="bg-brand-dark border border-outline-variant rounded-lg p-3 font-mono text-xs text-on-surface-variant">
+          {message}
+        </div>
+      )}
 
-      <section>
-        {assets.map((asset) => (
-          <article key={asset.sampleId}>
-            <h2>{asset.title}</h2>
+      {assets.length === 0 ? (
+        <section className="bg-brand-surface border border-outline-variant rounded-xl p-10 text-center">
+          <Library className="w-10 h-10 text-brand-green mx-auto mb-4" />
+          <h2 className="text-white font-bold mb-2">No search results loaded</h2>
+          <p className="text-sm text-on-surface-variant">
+            Enter a title query or duration range to browse the shared catalogue.
+          </p>
+        </section>
+      ) : (
+        <section className="bg-brand-surface border border-outline-variant rounded-xl overflow-hidden">
+          <div className="grid grid-cols-12 px-4 py-3 border-b border-outline-variant bg-brand-dark/50 font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">
+            <span className="col-span-4">Asset</span>
+            <span className="col-span-3">Audition</span>
+            <span className="col-span-2">Contributor</span>
+            <span className="col-span-2">Technical</span>
+            <span className="col-span-1 text-right">License</span>
+          </div>
 
-            <audio
-              controls
-              src={`http://localhost:5000/${asset.filePath.replaceAll("\\", "/")}`}
-            />
+          <div className="divide-y divide-outline-variant">
+            {assets.map((asset) => (
+              <article
+                key={asset.sampleId}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 items-center hover:bg-brand-surface-high/40 transition-colors"
+              >
+                <div className="lg:col-span-4 flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 bg-brand-dark border border-outline-variant rounded-lg flex items-center justify-center shrink-0">
+                    <FileAudio className="w-5 h-5 text-brand-green" />
+                  </div>
 
-            <p><strong>SKU:</strong> {asset.stringSku}</p>
-            <p><strong>Original file:</strong> {asset.originalFilename}</p>
-            <p><strong>Duration:</strong> {asset.duration} seconds</p>
-            <p><strong>Sample rate:</strong> {asset.sampleRate} Hz</p>
-            <p><strong>Bit depth:</strong> {asset.bitDepth}</p>
-            <p><strong>License:</strong> {asset.licenseType}</p>
+                  <div className="min-w-0">
+                    <h2 className="text-sm font-bold text-white truncate">
+                      {asset.title}
+                    </h2>
+                    <p className="font-mono text-[10px] text-on-surface-variant truncate">
+                      {asset.originalFilename}
+                    </p>
+                  </div>
+                </div>
 
-            <hr />
-          </article>
-        ))}
-      </section>
-    </main>
+                <div className="lg:col-span-3">
+                  <WaveformPlayer src={audioUrl(asset)} duration={asset.duration} />
+                </div>
+
+                <div className="lg:col-span-2 flex items-center gap-2 min-w-0">
+                  <UserRound className="w-4 h-4 text-brand-cyan shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-xs text-white truncate">
+                      {asset.user?.email || "Unknown contributor"}
+                    </p>
+                    <p className="font-mono text-[9px] text-on-surface-variant">
+                      {asset.user?.userRole || "CONTRIBUTOR"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-2 grid grid-cols-2 gap-2 text-xs">
+                  <div className="bg-brand-dark border border-outline-variant rounded p-2">
+                    <Clock className="w-3.5 h-3.5 text-brand-green mb-1" />
+                    <span>{asset.duration}s</span>
+                  </div>
+
+                  <div className="bg-brand-dark border border-outline-variant rounded p-2">
+                    <Gauge className="w-3.5 h-3.5 text-brand-blue mb-1" />
+                    <span>{asset.sampleRate} Hz</span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-1 text-right">
+                  <span className="font-mono text-[9px] text-brand-green border border-brand-green/30 bg-brand-green/5 px-2 py-1 rounded">
+                    {asset.licenseType}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
   );
 }
 

@@ -106,12 +106,6 @@ export async function searchAssets(user, filters) {
         AND: []
     };
 
-    if (user.userRole !== "ADMIN") {
-        where.AND.push({
-            uploadedBy: user.id
-        });
-    }
-
     if (query) {
         where.AND.push({
             title: {
@@ -136,6 +130,15 @@ export async function searchAssets(user, filters) {
 
     return prisma.audioAsset.findMany({
         where,
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    email: true,
+                    userRole: true
+                }
+            }
+        },
         orderBy: {
             createdAt: "desc"
         }

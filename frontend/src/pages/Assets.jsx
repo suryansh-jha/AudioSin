@@ -1,6 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  ArrowLeft,
+  Music,
+  Edit3,
+  Trash2,
+  Save,
+  X,
+  Clock,
+  Gauge,
+  FileAudio
+} from "lucide-react";
 import api from "../api/api";
+import WaveformPlayer from "../components/WaveformPlayer";
+
+function audioUrl(asset) {
+  return `http://localhost:5000/${asset.filePath.replaceAll("\\", "/")}`;
+}
 
 function Assets() {
   const [assets, setAssets] = useState([]);
@@ -49,9 +65,7 @@ function Assets() {
   async function handleDelete(assetId) {
     const confirmed = window.confirm("Delete this audio asset?");
 
-    if (!confirmed) {
-      return;
-    }
+    if (!confirmed) return;
 
     try {
       await api.delete(`/assets/${assetId}`);
@@ -67,28 +81,76 @@ function Assets() {
   }, []);
 
   return (
-    <main>
-      <h1>My Audio Assets</h1>
+    <div className="space-y-6">
+      <Link
+        to="/dashboard"
+        className="inline-flex items-center gap-2 font-mono text-xs text-on-surface-variant hover:text-brand-green"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        BACK TO WORKSPACE
+      </Link>
 
-      <p>
-        <Link to="/dashboard">Back to Dashboard</Link>
-      </p>
+      <section className="bg-brand-surface border border-outline-variant rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p className="font-mono text-[10px] text-brand-green uppercase tracking-widest mb-2">
+            Asset Library
+          </p>
 
-      {message && <p>{message}</p>}
+          <h1 className="text-3xl font-bold text-white">My Audio Assets</h1>
+
+          <p className="text-sm text-on-surface-variant mt-2 max-w-xl">
+            Review uploaded files, audition audio directly, edit metadata, or
+            remove unused assets from the local catalogue.
+          </p>
+        </div>
+
+        <div className="bg-brand-dark border border-outline-variant rounded-xl p-4 min-w-40">
+          <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+            Total Assets
+          </p>
+          <p className="text-3xl font-bold text-brand-green">{assets.length}</p>
+        </div>
+      </section>
+
+      {message && (
+        <div className="bg-brand-green/10 border border-brand-green/30 rounded-lg p-3 font-mono text-xs text-brand-green">
+          {message}
+        </div>
+      )}
 
       {assets.length === 0 ? (
-        <p>No assets uploaded yet.</p>
+        <section className="bg-brand-surface border border-outline-variant rounded-xl p-10 text-center">
+          <Music className="w-10 h-10 text-brand-green mx-auto mb-4" />
+          <h2 className="text-white font-bold mb-2">No assets uploaded</h2>
+          <p className="text-sm text-on-surface-variant mb-4">
+            Start by ingesting your first audio file.
+          </p>
+          <Link
+            to="/upload"
+            className="inline-flex bg-brand-green text-brand-dark font-mono text-xs font-bold px-4 py-2 rounded-lg"
+          >
+            UPLOAD AUDIO
+          </Link>
+        </section>
       ) : (
-        <section>
+        <section className="grid grid-cols-1 gap-4">
           {assets.map((asset) => (
-            <article key={asset.sampleId}>
+            <article
+              key={asset.sampleId}
+              className="bg-brand-surface border border-outline-variant rounded-xl p-5 hover:border-brand-green/40 transition-colors"
+            >
               {editingAssetId === asset.sampleId ? (
-                <>
-                  <h2>Edit Asset</h2>
+                <div className="space-y-4">
+                  <p className="font-mono text-[10px] text-brand-green uppercase tracking-widest">
+                    Edit Metadata
+                  </p>
 
                   <div>
-                    <label>Title</label>
+                    <label className="block font-mono text-[10px] text-on-surface-variant uppercase mb-2">
+                      Title
+                    </label>
                     <input
+                      className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
                       type="text"
                       value={editTitle}
                       onChange={(event) => setEditTitle(event.target.value)}
@@ -96,8 +158,11 @@ function Assets() {
                   </div>
 
                   <div>
-                    <label>License Type</label>
+                    <label className="block font-mono text-[10px] text-on-surface-variant uppercase mb-2">
+                      License Type
+                    </label>
                     <input
+                      className="w-full bg-brand-dark border border-outline-variant rounded-lg px-4 py-3 text-white outline-none focus:border-brand-green"
                       type="text"
                       value={editLicenseType}
                       onChange={(event) =>
@@ -106,54 +171,101 @@ function Assets() {
                     />
                   </div>
 
-                  <button onClick={() => saveEdit(asset.sampleId)}>
-                    Save
-                  </button>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => saveEdit(asset.sampleId)}
+                      className="inline-flex items-center gap-2 bg-brand-green text-brand-dark font-mono text-xs font-bold px-4 py-2 rounded-lg"
+                    >
+                      <Save className="w-4 h-4" />
+                      SAVE
+                    </button>
 
-                  <button onClick={cancelEdit}>
-                    Cancel
-                  </button>
-                </>
+                    <button
+                      onClick={cancelEdit}
+                      className="inline-flex items-center gap-2 bg-brand-dark border border-outline-variant text-on-surface font-mono text-xs px-4 py-2 rounded-lg"
+                    >
+                      <X className="w-4 h-4" />
+                      CANCEL
+                    </button>
+                  </div>
+                </div>
               ) : (
-                <>
-                  <h2>{asset.title}</h2>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                  <div className="lg:col-span-5 space-y-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-11 h-11 bg-brand-dark border border-outline-variant rounded-lg flex items-center justify-center">
+                        <FileAudio className="w-5 h-5 text-brand-green" />
+                      </div>
 
-                  <audio
-                    controls
-                    src={`http://localhost:5000/${asset.filePath.replaceAll(
-                      "\\",
-                      "/"
-                    )}`}
-                  />
+                      <div>
+                        <h2 className="text-lg font-bold text-white">
+                          {asset.title}
+                        </h2>
+                        <p className="font-mono text-[10px] text-on-surface-variant">
+                          {asset.stringSku}
+                        </p>
+                      </div>
+                    </div>
 
-                  <p><strong>Sample ID:</strong> {asset.sampleId}</p>
-                  <p><strong>SKU:</strong> {asset.stringSku}</p>
-                  <p><strong>Original file:</strong> {asset.originalFilename}</p>
-                  <p><strong>Duration:</strong> {asset.duration} seconds</p>
-                  <p><strong>Sample rate:</strong> {asset.sampleRate} Hz</p>
-                  <p><strong>Bit depth:</strong> {asset.bitDepth}</p>
-                  <p><strong>License:</strong> {asset.licenseType}</p>
-                  <p>
-                    <strong>Uploaded:</strong>{" "}
-                    {new Date(asset.createdAt).toLocaleString()}
-                  </p>
+                    <WaveformPlayer src={audioUrl(asset)} duration={asset.duration} />
+                  </div>
 
-                  <button onClick={() => startEdit(asset)}>
-                    Edit
-                  </button>
+                  <div className="lg:col-span-5 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                    <div className="bg-brand-dark border border-outline-variant rounded-lg p-3">
+                      <Clock className="w-4 h-4 text-brand-green mb-2" />
+                      <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                        Duration
+                      </p>
+                      <p className="text-white">{asset.duration}s</p>
+                    </div>
 
-                  <button onClick={() => handleDelete(asset.sampleId)}>
-                    Delete
-                  </button>
-                </>
+                    <div className="bg-brand-dark border border-outline-variant rounded-lg p-3">
+                      <Gauge className="w-4 h-4 text-brand-cyan mb-2" />
+                      <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                        Sample Rate
+                      </p>
+                      <p className="text-white">{asset.sampleRate} Hz</p>
+                    </div>
+
+                    <div className="bg-brand-dark border border-outline-variant rounded-lg p-3">
+                      <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                        Bit Depth
+                      </p>
+                      <p className="text-white">{asset.bitDepth}</p>
+                    </div>
+
+                    <div className="bg-brand-dark border border-outline-variant rounded-lg p-3">
+                      <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                        License
+                      </p>
+                      <p className="text-white truncate">{asset.licenseType}</p>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-2 flex lg:flex-col gap-2 justify-end">
+                    <button
+                      onClick={() => startEdit(asset)}
+                      className="inline-flex items-center justify-center gap-2 bg-brand-dark border border-outline-variant hover:border-brand-green text-on-surface font-mono text-xs px-4 py-2 rounded-lg"
+                    >
+                      <Edit3 className="w-4 h-4" />
+                      EDIT
+                    </button>
+
+                    <button
+                      onClick={() => handleDelete(asset.sampleId)}
+                      className="inline-flex items-center justify-center gap-2 bg-red-500/10 border border-red-500/30 hover:border-red-500 text-red-400 font-mono text-xs px-4 py-2 rounded-lg"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                      DELETE
+                    </button>
+                  </div>
+                </div>
               )}
-
-              <hr />
             </article>
           ))}
         </section>
       )}
-    </main>
+    </div>
   );
 }
 
