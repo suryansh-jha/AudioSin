@@ -38,6 +38,8 @@ model User {
 
   interactionLogs InteractionLog[]
 
+  downloads DownloadHistory[]
+
   @@map("users")
 }
 
@@ -70,6 +72,8 @@ model AudioAsset {
 
   user User @relation(fields: [uploadedBy], references: [id], onDelete: Cascade)
 
+  downloads DownloadHistory[]
+
   @@map("audio_assets")
 }
 
@@ -88,3 +92,17 @@ model InteractionLog {
 
   @@map("interaction_logs")
 }
+
+model DownloadHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  assetId   String
+  createdAt DateTime @default(now())
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset     AudioAsset @relation(fields: [assetId], references: [sampleId], onDelete: Cascade)
+
+  @@unique([userId, assetId])
+  @@map("download_history")
+}
+

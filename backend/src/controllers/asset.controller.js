@@ -4,8 +4,12 @@ import {
     getAssetById,
     deleteAsset,
     searchAssets,
-    updateAsset
+    updateAsset,
+    getDownloadableAsset,
+    getMyDownloadedAssets
 } from "../services/asset.service.js";
+
+import prisma from "../config/prisma.js";
 
 function serializeAsset(asset) {
     return {
@@ -97,6 +101,61 @@ export async function searchAssetList(req, res) {
 
         return res.status(200).json({
             assets: assets.map(serializeAsset)
+        });
+    } catch (error) {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+}
+
+export async function downloadAsset(req, res) {
+    try {
+        const asset = await getDownloadableAsset(req.params.id);
+
+        await prisma.interactionLog.create({
+            data: {
+                userId: req.user.id,
+                actionType: "DOWNLOAD",
+                activityContext: `Downloaded audio asset: ${asset.title}`
+            }
+        });
+
+        await prisma.downloadHistory.upsert({
+            where: {
+                userId_assetId: {
+                    userId: req.user.id,
+                    assetId: asset.sampleId
+                }
+            },
+            update: {
+                createdAt: new Date()
+            },
+            create: {
+                userId: req.user.id,
+                assetId: asset.sampleId
+            }
+        });
+
+        return res.download(asset.filePath, asset.originalFilename);
+    } catch (error) {
+        return res.status(404).json({
+            message: error.message
+        });
+    }
+}
+
+export async function listDownloadedAssets(req, res) {
+    try {
+        const downloads = await getMyDownloadedAssets(req.user.id);
+
+        const serializedDownloads = downloads.map((download) => ({
+            ...download,
+            asset: serializeAsset(download.asset)
+        }));
+
+        return res.status(200).json({
+            downloads: serializedDownloads
         });
     } catch (error) {
         return res.status(400).json({

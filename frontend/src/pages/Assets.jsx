@@ -9,10 +9,12 @@ import {
   X,
   Clock,
   Gauge,
-  FileAudio
+  FileAudio,
+  Download
 } from "lucide-react";
 import api from "../api/api";
 import WaveformPlayer from "../components/WaveformPlayer";
+import { downloadAsset } from "../utils/downloadAsset";
 
 function audioUrl(asset) {
   return `http://localhost:5000/${asset.filePath.replaceAll("\\", "/")}`;
@@ -244,8 +246,16 @@ function Assets() {
 
                   <div className="lg:col-span-2 flex lg:flex-col gap-2 justify-end">
                     <button
+                      onClick={() => downloadAsset(asset)}
+                      className="inline-flex items-center justify-center gap-2 bg-brand-dark border border-outline-variant hover:border-brand-cyan text-on-surface hover:text-brand-cyan font-mono text-xs px-4 py-2 rounded-lg transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      GET FILE
+                    </button>
+
+                    <button
                       onClick={() => startEdit(asset)}
-                      className="inline-flex items-center justify-center gap-2 bg-brand-dark border border-outline-variant hover:border-brand-green text-on-surface font-mono text-xs px-4 py-2 rounded-lg"
+                      className="inline-flex items-center justify-center gap-2 bg-brand-dark border border-outline-variant hover:border-brand-green text-on-surface hover:text-brand-green font-mono text-xs px-4 py-2 rounded-lg transition-colors"
                     >
                       <Edit3 className="w-4 h-4" />
                       EDIT
@@ -253,7 +263,7 @@ function Assets() {
 
                     <button
                       onClick={() => handleDelete(asset.sampleId)}
-                      className="inline-flex items-center justify-center gap-2 bg-red-500/10 border border-red-500/30 hover:border-red-500 text-red-400 font-mono text-xs px-4 py-2 rounded-lg"
+                      className="inline-flex items-center justify-center gap-2 bg-red-500/10 border border-red-500/30 hover:border-red-500 text-red-400 font-mono text-xs px-4 py-2 rounded-lg transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                       DELETE

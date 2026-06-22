@@ -6,7 +6,9 @@ import {
   getAsset,
   removeAsset,
   searchAssetList,
-  editAsset
+  editAsset,
+  downloadAsset,
+  listDownloadedAssets
 } from "../controllers/asset.controller.js";
 
 import { authenticate } from "../middleware/auth.middleware.js";
@@ -19,6 +21,14 @@ router.post("/upload", authenticate, uploadAudio.single("audio"), uploadAsset);
 router.get("/", authenticate, listAssets);
 
 router.get("/search", authenticate, searchAssetList);
+
+router.get(
+  "/downloads/me",
+  authenticate,
+  listDownloadedAssets
+);
+
+router.get("/:id/download", authenticate, downloadAsset);
 
 router.get("/:id", authenticate, getAsset);
 

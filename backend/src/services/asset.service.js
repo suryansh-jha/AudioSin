@@ -179,3 +179,35 @@ export async function updateAsset(assetId, user, updateData) {
 
     return updatedAsset;
 }
+
+export async function getDownloadableAsset(assetId) {
+    const asset = await prisma.audioAsset.findUnique({
+        where: { sampleId: assetId }
+    });
+
+    if (!asset) {
+        throw new Error("Asset not found.");
+    }
+
+    return asset;
+}
+
+export async function getMyDownloadedAssets(userId) {
+    const downloads = await prisma.downloadHistory.findMany({
+        where: {
+            userId
+        },
+        include: {
+            asset: {
+                include: {
+                    user: true
+                }
+            }
+        },
+        orderBy: {
+            createdAt: "desc"
+        }
+    });
+
+    return downloads;
+}

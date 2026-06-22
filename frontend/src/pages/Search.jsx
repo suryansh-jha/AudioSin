@@ -9,9 +9,11 @@ import {
   Clock,
   Gauge,
   UserRound,
-  Library
+  Library,
+  Download
 } from "lucide-react";
 import api from "../api/api";
+import { downloadAsset } from "../utils/downloadAsset";
 
 function audioUrl(asset) {
   return `http://localhost:5000/${asset.filePath.replaceAll("\\", "/")}`;
@@ -172,17 +174,36 @@ function Search() {
                     <FileAudio className="w-5 h-5 text-brand-green" />
                   </div>
 
-                  <div className="min-w-0">
-                    <h2 className="text-sm font-bold text-white truncate">
+                  <div>
+                    <h2 className="text-lg font-bold text-white">
                       {asset.title}
                     </h2>
-                    <p className="font-mono text-[10px] text-on-surface-variant truncate">
-                      {asset.originalFilename}
+
+                    <p className="font-mono text-[10px] text-on-surface-variant">
+                      {asset.stringSku}
                     </p>
+
+                    <button
+                      onClick={() => downloadAsset(asset)}
+                      className="
+      mt-2
+      inline-flex
+      items-center
+      gap-1.5
+      text-[10px]
+      font-mono
+      text-brand-cyan
+      hover:text-brand-green
+      transition-colors
+    "
+                    >
+                      <Download className="w-3 h-3" />
+                      DOWNLOAD
+                    </button>
                   </div>
                 </div>
 
-                <div className="lg:col-span-3">
+                <div className="lg:col-span-3 space-y-2">
                   <WaveformPlayer src={audioUrl(asset)} duration={asset.duration} />
                 </div>
 
