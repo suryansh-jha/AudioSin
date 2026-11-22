@@ -1,0 +1,42 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+ai/venv/
+
+# Uploaded and generated files
+uploads/
+**/uploads/
+logs/
+**/logs/
+
+# Build output
+dist/
+build/
+dist-ssr/
+
+# Local databases and temporary files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.local
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local npm installation
+%APPDATA%/
