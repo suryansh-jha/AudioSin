@@ -2,46 +2,50 @@ import { spawn } from "child_process";
 import path from "path";
 
 export async function generateAudioEmbedding(filePath) {
-  return new Promise((resolve, reject) => {
-    const scriptPath = path.resolve("ai", "vggish_extract.py");
-    const pythonPath = path.resolve("ai", "venv", "Scripts", "python.exe");
+    return new Promise((resolve, reject) => {
+        const scriptPath = path.resolve("ai", "vggish_extract.py");
 
-    const process = spawn(pythonPath, [scriptPath, filePath], {
-      cwd: path.resolve(".")
-    });
+        const pythonPath = process.env.PYTHON_PATH ||
+            path.resolve(
+                "ai",
+                "venv",
+                process.platform === "win32"
+                    ? "Scripts/python.exe"
+                    : "bin/python"
+            );
 
-    let output = "";
-    let errorOutput = "";
-
-    process.stdout.on("data", (data) => {
-      output += data.toString();
-    });
-
-    process.stderr.on("data", (data) => {
-      errorOutput += data.toString();
-    });
-
-    process.on("close", (code) => {
-      if (code !== 0) {
-        return reject(
-          new Error(`VGGish extraction failed: ${errorOutput || output}`)
+        const pythonProcess = spawn(
+            pythonPath,
+            [scriptPath, filePath],
+            { cwd: path.resolve(".") }
         );
-      }
 
-      try {
-        const embedding = JSON.parse(output);
+        let stdout = "";
+        let stderr = "";
 
-        if (embedding.error) {
-          return reject(new Error(embedding.error));
-        }
-
-        return resolve({
-          ...embedding,
-          generatedAt: new Date().toISOString()
+        pythonProcess.stdout.on("data", (data) => {
+            stdout += data.toString();
         });
-      } catch (error) {
-        return reject(new Error("Failed to parse VGGish embedding output."));
-      }
+
+        pythonProcess.stderr.on("data", (data) => {
+            stderr += data.toString();
+        });
+
+        pythonProcess.on("error", (error) => {
+            reject(new Error(`Failed to start Python: ${error.message}`));
+        });
+
+        pythonProcess.on("close", (code) => {
+            if (code !== 0) {
+                reject(new Error(`VGGish failed: ${stderr}`));
+                return;
+            }
+
+            try {
+                resolve(JSON.parse(stdout));
+            } catch (error) {
+                reject(new Error(`Invalid VGGish output: ${error.message}`));
+            }
+        });
     });
-  });
 }

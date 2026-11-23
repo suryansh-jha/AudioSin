@@ -169,7 +169,7 @@ function Upload() {
           </h2>
 
           <WaveformPlayer
-            src={`http://localhost:5000/${uploadedAsset.filePath.replaceAll("\\", "/")}`}
+            src={`/${uploadedAsset.filePath.replaceAll("\\", "/").replace(/^\/+/, "")}`}
             duration={uploadedAsset.duration}
           />
 

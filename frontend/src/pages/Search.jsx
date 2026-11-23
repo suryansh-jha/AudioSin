@@ -16,7 +16,7 @@ import api from "../api/api";
 import { downloadAsset } from "../utils/downloadAsset";
 
 function audioUrl(asset) {
-  return `http://localhost:5000/${asset.filePath.replaceAll("\\", "/")}`;
+  return `/${asset.filePath.replaceAll("\\", "/").replace(/^\/+/, "")}`;
 }
 
 function similarityLabel(score) {

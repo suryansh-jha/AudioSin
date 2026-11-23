@@ -1,6 +1,8 @@
 {
   "name": "AudioSin Development",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/AudioSin",
   "features": {
     "ghcr.io/devcontainers/features/python:1": {
       "version": "3.14"
