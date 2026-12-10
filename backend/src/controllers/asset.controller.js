@@ -167,7 +167,10 @@ export async function listDownloadedAssets(req, res) {
 
 export async function getSimilarAssets(req, res) {
     try {
-        const results = await findSimilarAssets(req.params.id);
+        const results = await findSimilarAssets(
+            req.params.id,
+            req.query.topK ?? 5
+        );
 
         const serializedResults = results.map((result) => ({
             similarityScore: result.similarityScore,

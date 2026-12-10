@@ -4,11 +4,9 @@ import prisma from "../config/prisma.js";
 import fs from "fs/promises";
 
 import { extractAudioMetadata } from "./audioMetadata.service.js";
-
 import { generateAudioEmbedding } from "./aiEmbedding.service.js";
-
 import { cosineSimilarity } from "../utils/vectorSimilarity.js";
-
+import { parseTopK } from "../utils/topK.js";
 
 
 function generateSku(sampleId) {
@@ -17,6 +15,7 @@ function generateSku(sampleId) {
 
     return `AS-AUD-${year}-${shortId}`;
 }
+
 
 export async function createAudioAsset({ file, title, userId }) {
     if (!file) {
@@ -29,9 +28,9 @@ export async function createAudioAsset({ file, title, userId }) {
 
     const tempId = crypto.randomUUID();
     const stringSku = generateSku(tempId);
+
     const metadata = await extractAudioMetadata(file.path);
     const embedding = await generateAudioEmbedding(file.path);
-
 
     const asset = await prisma.audioAsset.create({
         data: {
@@ -60,40 +59,56 @@ export async function createAudioAsset({ file, title, userId }) {
     return asset;
 }
 
+
 export async function getUserAssets(userId) {
     return prisma.audioAsset.findMany({
-        where: { uploadedBy: userId },
-        orderBy: { createdAt: "desc" }
+        where: {
+            uploadedBy: userId
+        },
+        orderBy: {
+            createdAt: "desc"
+        }
     });
 }
 
+
 export async function getAssetById(assetId, user) {
     const asset = await prisma.audioAsset.findUnique({
-        where: { sampleId: assetId }
+        where: {
+            sampleId: assetId
+        }
     });
 
     if (!asset) {
         throw new Error("Asset not found.");
     }
 
-    if (user.userRole !== "ADMIN" && asset.uploadedBy !== user.id) {
+    if (
+        user.userRole !== "ADMIN" &&
+        asset.uploadedBy !== user.id
+    ) {
         throw new Error("Access denied.");
     }
 
     return asset;
 }
 
+
 export async function deleteAsset(assetId, user) {
     const asset = await getAssetById(assetId, user);
 
     await prisma.audioAsset.delete({
-        where: { sampleId: asset.sampleId }
+        where: {
+            sampleId: asset.sampleId
+        }
     });
 
     try {
         await fs.unlink(asset.filePath);
     } catch (error) {
-        console.warn(`File deletion skipped or failed: ${asset.filePath}`);
+        console.warn(
+            `File deletion skipped or failed: ${asset.filePath}`
+        );
     }
 
     await prisma.interactionLog.create({
@@ -106,6 +121,7 @@ export async function deleteAsset(assetId, user) {
 
     return asset;
 }
+
 
 export async function searchAssets(user, filters) {
     const { query, minDuration, maxDuration } = filters;
@@ -126,8 +142,12 @@ export async function searchAssets(user, filters) {
     if (minDuration || maxDuration) {
         where.AND.push({
             duration: {
-                ...(minDuration ? { gte: Number(minDuration) } : {}),
-                ...(maxDuration ? { lte: Number(maxDuration) } : {})
+                ...(minDuration
+                    ? { gte: Number(minDuration) }
+                    : {}),
+                ...(maxDuration
+                    ? { lte: Number(maxDuration) }
+                    : {})
             }
         });
     }
@@ -153,21 +173,31 @@ export async function searchAssets(user, filters) {
     });
 }
 
+
 export async function updateAsset(assetId, user, updateData) {
     const asset = await getAssetById(assetId, user);
 
     const allowedUpdates = {};
 
-    if (updateData.title && updateData.title.trim().length >= 2) {
+    if (
+        updateData.title &&
+        updateData.title.trim().length >= 2
+    ) {
         allowedUpdates.title = updateData.title.trim();
     }
 
-    if (updateData.licenseType && updateData.licenseType.trim().length >= 2) {
-        allowedUpdates.licenseType = updateData.licenseType.trim();
+    if (
+        updateData.licenseType &&
+        updateData.licenseType.trim().length >= 2
+    ) {
+        allowedUpdates.licenseType =
+            updateData.licenseType.trim();
     }
 
     if (Object.keys(allowedUpdates).length === 0) {
-        throw new Error("No valid fields provided for update.");
+        throw new Error(
+            "No valid fields provided for update."
+        );
     }
 
     const updatedAsset = await prisma.audioAsset.update({
@@ -181,16 +211,20 @@ export async function updateAsset(assetId, user, updateData) {
         data: {
             userId: user.id,
             actionType: "UPLOAD",
-            activityContext: `Updated audio asset: ${updatedAsset.title}`
+            activityContext:
+                `Updated audio asset: ${updatedAsset.title}`
         }
     });
 
     return updatedAsset;
 }
 
+
 export async function getDownloadableAsset(assetId) {
     const asset = await prisma.audioAsset.findUnique({
-        where: { sampleId: assetId }
+        where: {
+            sampleId: assetId
+        }
     });
 
     if (!asset) {
@@ -199,6 +233,7 @@ export async function getDownloadableAsset(assetId) {
 
     return asset;
 }
+
 
 export async function getMyDownloadedAssets(userId) {
     const downloads = await prisma.downloadHistory.findMany({
@@ -220,9 +255,22 @@ export async function getMyDownloadedAssets(userId) {
     return downloads;
 }
 
-export async function findSimilarAssets(assetId) {
+
+// =====================================================
+// P01: Configurable Top-K Similarity Search
+// =====================================================
+
+export async function findSimilarAssets(assetId, topK = 5) {
+
+    // Validate the requested number of results.
+    // Default remains 5 for backward compatibility.
+    const limit = parseTopK(topK);
+
+    // Retrieve the source audio asset.
     const sourceAsset = await prisma.audioAsset.findUnique({
-        where: { sampleId: assetId }
+        where: {
+            sampleId: assetId
+        }
     });
 
     if (!sourceAsset) {
@@ -230,9 +278,13 @@ export async function findSimilarAssets(assetId) {
     }
 
     if (!sourceAsset.embedding?.vector) {
-        throw new Error("Source asset has no AI embedding.");
+        throw new Error(
+            "Source asset has no AI embedding."
+        );
     }
 
+    // Retrieve candidate assets with stored embeddings.
+    // The source asset is excluded.
     const otherAssets = await prisma.audioAsset.findMany({
         where: {
             sampleId: {
@@ -253,6 +305,7 @@ export async function findSimilarAssets(assetId) {
         }
     });
 
+    // Calculate cosine similarity for each candidate.
     const results = otherAssets
         .filter((asset) => asset.embedding?.vector)
         .map((asset) => ({
@@ -262,8 +315,15 @@ export async function findSimilarAssets(assetId) {
                 asset.embedding.vector
             )
         }))
-        .sort((a, b) => b.similarityScore - a.similarityScore)
-        .slice(0, 5);
+
+        // Highest similarity first.
+        .sort(
+            (a, b) =>
+                b.similarityScore - a.similarityScore
+        )
+
+        // P01: Use the validated configurable limit.
+        .slice(0, limit);
 
     return results;
 }
