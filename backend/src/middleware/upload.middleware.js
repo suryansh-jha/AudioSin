@@ -1,53 +1,101 @@
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
 
+// Upload configuration
 const uploadDir = process.env.UPLOAD_DIR || "uploads";
-const maxFileSizeMb = Number(process.env.MAX_FILE_SIZE_MB || 50);
-const maxFileSizeBytes = maxFileSizeMb * 1024 * 1024;
 
+const maxFileSizeMb = Number(
+    process.env.MAX_FILE_SIZE_MB || 50
+);
+
+const maxFileSizeBytes =
+    maxFileSizeMb * 1024 * 1024;
+
+// Supported formats and their expected MIME types
+const allowedFormats = {
+    ".wav": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+    ],
+
+    ".mp3": [
+        "audio/mpeg",
+        "audio/mp3"
+    ],
+
+    ".flac": [
+        "audio/flac",
+        "audio/x-flac"
+    ]
+};
+
+// Ensure the upload directory exists
 if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
+    fs.mkdirSync(uploadDir, {
+        recursive: true
+    });
 }
 
-const allowedMimeTypes = [
-  "audio/wav",
-  "audio/mpeg",
-  "audio/flac",
-  "audio/ogg",
-  "audio/x-wav"
-];
-
+// Configure file storage
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, uploadDir);
-  },
+    destination: (req, file, cb) => {
+        cb(null, uploadDir);
+    },
 
-  filename: (req, file, cb) => {
-    const safeOriginalName = file.originalname.replace(/[^a-zA-Z0-9.\-_]/g, "_");
-    const uniqueName = `${Date.now()}-${safeOriginalName}`;
-    cb(null, uniqueName);
-  }
+    filename: (req, file, cb) => {
+        const extension = path
+            .extname(file.originalname)
+            .toLowerCase();
+
+        // Generate a unique filename independent
+        // of the user-supplied filename.
+        const uniqueName =
+            `${crypto.randomUUID()}${extension}`;
+
+        cb(null, uniqueName);
+    }
 });
 
+// Validate declared file type
 function fileFilter(req, file, cb) {
-  const allowedExtensions = [".wav", ".mp3", ".flac", ".ogg", ".mpeg"];
-  const fileExtension = path.extname(file.originalname).toLowerCase();
+    const extension = path
+        .extname(file.originalname)
+        .toLowerCase();
 
-  const mimeAllowed = allowedMimeTypes.includes(file.mimetype);
-  const extensionAllowed = allowedExtensions.includes(fileExtension);
+    const expectedMimeTypes = allowedFormats[extension];
 
-  if (!mimeAllowed && !extensionAllowed) {
-    return cb(new Error("Unsupported audio file type."), false);
-  }
+    // Reject unsupported extensions
+    if (!expectedMimeTypes) {
+        return cb(
+            new Error("Unsupported audio file extension."),
+            false
+        );
+    }
 
-  cb(null, true);
+    // Require MIME type to match the extension
+    if (!expectedMimeTypes.includes(file.mimetype)) {
+        return cb(
+            new Error(
+                "File MIME type does not match its extension."
+            ),
+            false
+        );
+    }
+
+    cb(null, true);
 }
 
+// Export upload middleware
 export const uploadAudio = multer({
-  storage,
-  fileFilter,
-  limits: {
-    fileSize: maxFileSizeBytes
-  }
+    storage,
+    fileFilter,
+
+    limits: {
+        fileSize: maxFileSizeBytes,
+        files: 1
+    }
 });

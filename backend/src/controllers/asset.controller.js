@@ -31,7 +31,15 @@ export async function uploadAsset(req, res) {
             message: "Audio asset uploaded successfully.",
             asset: serializeAsset(asset)
         });
+
     } catch (error) {
+        // Temporary P02 debugging
+        console.error("[P02 Upload Debug]", {
+            message: error.message,
+            code: error.code,
+            name: error.name
+        });
+
         return res.status(400).json({
             message: error.message
         });

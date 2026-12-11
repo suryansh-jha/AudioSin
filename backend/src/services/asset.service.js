@@ -7,6 +7,7 @@ import { extractAudioMetadata } from "./audioMetadata.service.js";
 import { generateAudioEmbedding } from "./aiEmbedding.service.js";
 import { cosineSimilarity } from "../utils/vectorSimilarity.js";
 import { parseTopK } from "../utils/topK.js";
+import { validateAudioContent } from "./audioValidation.service.js";
 
 
 function generateSku(sampleId) {
@@ -28,6 +29,8 @@ export async function createAudioAsset({ file, title, userId }) {
 
     const tempId = crypto.randomUUID();
     const stringSku = generateSku(tempId);
+
+    await validateAudioContent(file.path);
 
     const metadata = await extractAudioMetadata(file.path);
     const embedding = await generateAudioEmbedding(file.path);

@@ -5,14 +5,15 @@ export async function generateAudioEmbedding(filePath) {
     return new Promise((resolve, reject) => {
         const scriptPath = path.resolve("ai", "vggish_extract.py");
 
-        const pythonPath = process.env.PYTHON_PATH ||
-            path.resolve(
-                "ai",
-                "venv",
-                process.platform === "win32"
-                    ? "Scripts/python.exe"
-                    : "bin/python"
-            );
+        const projectPython = path.resolve(
+            "ai",
+            "venv",
+            process.platform === "win32"
+                ? "Scripts/python.exe"
+                : "bin/python"
+        );
+
+        const pythonPath = projectPython;
 
         const pythonProcess = spawn(
             pythonPath,
