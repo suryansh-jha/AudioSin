@@ -9,9 +9,15 @@ function Upload() {
   const [audioFile, setAudioFile] = useState(null);
   const [message, setMessage] = useState("");
   const [uploadedAsset, setUploadedAsset] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   async function handleSubmit(event) {
     event.preventDefault();
+
+    // Prevent duplicate submissions while a file is being processed.
+    if (isUploading) return;
+
     setMessage("");
     setUploadedAsset(null);
 
@@ -24,10 +30,17 @@ function Upload() {
     formData.append("title", title);
     formData.append("audio", audioFile);
 
+    setIsUploading(true);
+    setProgress(0);
+
     try {
       const response = await api.post("/assets/upload", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data"
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent.total) {
+            setProgress(
+              Math.round((progressEvent.loaded / progressEvent.total) * 100)
+            );
+          }
         }
       });
 
@@ -36,7 +49,12 @@ function Upload() {
       setTitle("");
       setAudioFile(null);
     } catch (err) {
-      setMessage(err.response?.data?.message || "Upload failed.");
+      setMessage(
+        err.response?.data?.message ||
+          "Upload failed. Check your connection and try again."
+      );
+    } finally {
+      setIsUploading(false);
     }
   }
 
@@ -102,7 +120,7 @@ function Upload() {
               <input
                 className="hidden"
                 type="file"
-                accept=".mp3,.wav,.flac,.ogg,audio/*"
+                accept=".mp3,.wav,.flac"
                 onChange={(event) => setAudioFile(event.target.files[0])}
               />
 
@@ -115,7 +133,7 @@ function Upload() {
                   </p>
 
                   <p className="text-xs text-on-surface-variant font-mono mt-1">
-                    MP3 / WAV / FLAC / OGG · max 50MB
+                    MP3 / WAV / FLAC · max 50MB
                   </p>
                 </div>
               </div>
@@ -128,9 +146,14 @@ function Upload() {
 
           <button
             type="submit"
-            className="bg-brand-green text-brand-dark font-mono text-xs font-bold tracking-widest px-5 py-3 rounded-lg hover:bg-brand-green/90"
+            disabled={isUploading}
+            className="bg-brand-green text-brand-dark font-mono text-xs font-bold tracking-widest px-5 py-3 rounded-lg hover:bg-brand-green/90 disabled:opacity-50 disabled:cursor-wait"
           >
-            COMMIT ASSET
+            {isUploading
+              ? progress < 100
+                ? `UPLOADING ${progress}%`
+                : "ANALYSING AUDIO..."
+              : "COMMIT ASSET"}
           </button>
         </form>
 
@@ -169,7 +192,7 @@ function Upload() {
           </h2>
 
           <WaveformPlayer
-            src={`/${uploadedAsset.filePath.replaceAll("\\", "/").replace(/^\/+/, "")}`}
+            assetId={uploadedAsset.sampleId}
             duration={uploadedAsset.duration}
           />
 

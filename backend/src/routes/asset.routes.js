@@ -10,7 +10,8 @@ import {
     editAsset,
     downloadAsset,
     listDownloadedAssets,
-    getSimilarAssets
+    getSimilarAssets,
+    streamAsset
 } from "../controllers/asset.controller.js";
 
 import {
@@ -20,6 +21,8 @@ import {
 import {
     uploadAudio
 } from "../middleware/upload.middleware.js";
+
+import { uploadLimiter } from "../middleware/rateLimit.middleware.js";
 
 const router = express.Router();
 
@@ -66,6 +69,7 @@ function handleUploadError(error, req, res, next) {
 router.post(
     "/upload",
     authenticate,
+    uploadLimiter,
     uploadAudio.single("audio"),
     handleUploadError,
     uploadAsset
@@ -90,6 +94,13 @@ router.get(
     "/:id/download",
     authenticate,
     downloadAsset
+);
+
+// P02-B: authenticated audio preview (replaces public /uploads).
+router.get(
+    "/:id/stream",
+    authenticate,
+    streamAsset
 );
 
 router.get(

@@ -16,10 +16,6 @@ import api from "../api/api";
 import WaveformPlayer from "../components/WaveformPlayer";
 import { downloadAsset } from "../utils/downloadAsset";
 
-function audioUrl(asset) {
-  return `/${asset.filePath.replaceAll("\\", "/").replace(/^\/+/, "")}`;
-}
-
 function Assets() {
   const [assets, setAssets] = useState([]);
   const [message, setMessage] = useState("");
@@ -264,7 +260,7 @@ function Assets() {
                       </div>
                     </div>
 
-                    <WaveformPlayer src={audioUrl(asset)} duration={asset.duration} />
+                    <WaveformPlayer assetId={asset.sampleId} duration={asset.duration} />
                   </div>
 
                   <div className="lg:col-span-5 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">

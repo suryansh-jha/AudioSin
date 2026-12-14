@@ -15,10 +15,6 @@ import {
 import api from "../api/api";
 import { downloadAsset } from "../utils/downloadAsset";
 
-function audioUrl(asset) {
-  return `/${asset.filePath.replaceAll("\\", "/").replace(/^\/+/, "")}`;
-}
-
 function similarityLabel(score) {
   const percentage = score * 100;
 
@@ -344,7 +340,7 @@ function Search() {
 
                     <div className="w-full">
                       <WaveformPlayer
-                        src={audioUrl(result.asset)}
+                        assetId={result.asset.sampleId}
                         duration={result.asset.duration}
                       />
                     </div>
@@ -421,7 +417,7 @@ function Search() {
                 </div>
 
                 <div className="lg:col-span-3 space-y-2">
-                  <WaveformPlayer src={audioUrl(asset)} duration={asset.duration} />
+                  <WaveformPlayer assetId={asset.sampleId} duration={asset.duration} />
                 </div>
 
 

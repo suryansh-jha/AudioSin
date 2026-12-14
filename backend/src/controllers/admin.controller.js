@@ -4,13 +4,8 @@ import {
   getAllLogs,
   getSystemStats
 } from "../services/admin.service.js";
+import { serializeAsset } from "../utils/serializeAsset.js";
 
-function serializeAsset(asset) {
-  return {
-    ...asset,
-    fileSizeInBytes: asset.fileSizeInBytes?.toString()
-  };
-}
 
 export async function listUsers(req, res) {
   try {

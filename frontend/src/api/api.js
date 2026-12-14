@@ -14,4 +14,26 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// An expired or invalid token returns the user to the login page
+// instead of leaving pages in a silent "failed" state.
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const url = error.config?.url || "";
+    const isAuthRequest = url.startsWith("/auth/");
+
+    if (status === 401 && !isAuthRequest) {
+      localStorage.removeItem("audiosin_token");
+      localStorage.removeItem("audiosin_user");
+
+      if (window.location.pathname !== "/login") {
+        window.location.assign("/login");
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 export default api;

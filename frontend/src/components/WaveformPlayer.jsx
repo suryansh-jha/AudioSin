@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import WaveSurfer from "wavesurfer.js";
 import { Play, Pause } from "lucide-react";
+import api from "../api/api";
 
 function formatTime(seconds) {
   if (!seconds || Number.isNaN(seconds)) return "0:00";
@@ -11,20 +12,27 @@ function formatTime(seconds) {
   return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
 }
 
-function WaveformPlayer({ src, duration }) {
+function WaveformPlayer({ assetId, duration }) {
   const containerRef = useRef(null);
   const wavesurferRef = useRef(null);
 
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
-    if (!containerRef.current || !src) return;
+    if (!containerRef.current || !assetId) return;
+
+    // Audio is fetched through the authenticated stream endpoint
+    // (the public /uploads folder no longer exists) and handed to
+    // WaveSurfer as a temporary blob URL.
+    let objectUrl = null;
+    let cancelled = false;
+    const controller = new AbortController();
 
     const wavesurfer = WaveSurfer.create({
       container: containerRef.current,
-      url: src,
       height: 42,
       waveColor: "#333333",
       progressColor: "#72ff70",
@@ -54,14 +62,34 @@ function WaveformPlayer({ src, duration }) {
       setCurrentTime(0);
     });
 
+    setLoadError("");
+
+    api
+      .get(`/assets/${assetId}/stream`, {
+        responseType: "blob",
+        signal: controller.signal
+      })
+      .then((response) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(response.data);
+        wavesurfer.load(objectUrl);
+      })
+      .catch((error) => {
+        if (cancelled || error.name === "CanceledError") return;
+        setLoadError("Audio unavailable");
+      });
+
     return () => {
+      cancelled = true;
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
       wavesurfer.destroy();
       wavesurferRef.current = null;
       setIsReady(false);
       setIsPlaying(false);
       setCurrentTime(0);
     };
-  }, [src]);
+  }, [assetId]);
 
   function togglePlayback() {
     if (!wavesurferRef.current || !isReady) return;
@@ -91,7 +119,7 @@ function WaveformPlayer({ src, duration }) {
         </div>
 
         <div className="font-mono text-[10px] text-on-surface-variant w-20 text-right shrink-0">
-          {formatTime(currentTime)} / {formatTime(duration)}
+          {loadError || `${formatTime(currentTime)} / ${formatTime(duration)}`}
         </div>
       </div>
     </div>

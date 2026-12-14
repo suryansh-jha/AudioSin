@@ -7,6 +7,7 @@ import { generateAudioEmbedding } from "./aiEmbedding.service.js";
 import { cosineSimilarity } from "../utils/vectorSimilarity.js";
 import { parseTopK } from "../utils/topK.js";
 import { validateAudioContent } from "./audioValidation.service.js";
+import { resolveStoredFile } from "../config/paths.js";
 
 function generateSku(sampleId) {
     const year = new Date().getFullYear();
@@ -114,7 +115,12 @@ export async function deleteAsset(assetId, user) {
     });
 
     try {
-        await fs.unlink(asset.filePath);
+        // Only delete files that are inside the upload directory.
+        const storedFile = resolveStoredFile(asset.filePath);
+        if (!storedFile) {
+            throw new Error("Stored path outside upload directory.");
+        }
+        await fs.unlink(storedFile);
     } catch (error) {
         console.warn(
             `File deletion skipped or failed: ${asset.filePath}`
@@ -250,7 +256,15 @@ export async function getMyDownloadedAssets(userId) {
         include: {
             asset: {
                 include: {
-                    user: true
+                    // Never select the full user row: it contains the
+                    // password hash.
+                    user: {
+                        select: {
+                            id: true,
+                            email: true,
+                            userRole: true
+                        }
+                    }
                 }
             }
         },
