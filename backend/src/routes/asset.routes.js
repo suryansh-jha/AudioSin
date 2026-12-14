@@ -1,34 +1,119 @@
 import express from "express";
+import multer from "multer";
 
 import {
-  uploadAsset,
-  listAssets,
-  getAsset,
-  removeAsset,
-  searchAssetList,
-  editAsset,
-  downloadAsset,
-  listDownloadedAssets,
-  getSimilarAssets
+    uploadAsset,
+    listAssets,
+    getAsset,
+    removeAsset,
+    searchAssetList,
+    editAsset,
+    downloadAsset,
+    listDownloadedAssets,
+    getSimilarAssets
 } from "../controllers/asset.controller.js";
 
-import { authenticate } from "../middleware/auth.middleware.js";
-import { uploadAudio } from "../middleware/upload.middleware.js";
+import {
+    authenticate
+} from "../middleware/auth.middleware.js";
+
+import {
+    uploadAudio
+} from "../middleware/upload.middleware.js";
 
 const router = express.Router();
 
-router.post("/upload", authenticate, uploadAudio.single("audio"), uploadAsset);
-router.get("/", authenticate, listAssets);
-router.get("/search", authenticate, searchAssetList);
-router.get(
-  "/downloads/me",
-  authenticate,
-  listDownloadedAssets
+// Handle errors raised by Multer before the controller.
+function handleUploadError(error, req, res, next) {
+    if (!error) {
+        return next();
+    }
+
+    console.error("[AudioSin Multer Error]", {
+        name: error.name,
+        code: error.code,
+        message: error.message
+    });
+
+    if (error instanceof multer.MulterError) {
+        if (error.code === "LIMIT_FILE_SIZE") {
+            return res.status(413).json({
+                message: "Audio file exceeds the upload size limit."
+            });
+        }
+
+        return res.status(400).json({
+            message: "Invalid audio upload request."
+        });
+    }
+
+    if (
+        error.message === "Unsupported audio file extension." ||
+        error.message ===
+            "File MIME type does not match its extension."
+    ) {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+
+    return res.status(500).json({
+        message: "Audio upload could not be completed."
+    });
+}
+
+// Upload route.
+router.post(
+    "/upload",
+    authenticate,
+    uploadAudio.single("audio"),
+    handleUploadError,
+    uploadAsset
 );
-router.get("/:id/download", authenticate, downloadAsset);
-router.get("/:id/similar", authenticate, getSimilarAssets);
-router.get("/:id", authenticate, getAsset);
-router.patch("/:id", authenticate, editAsset);
-router.delete("/:id", authenticate, removeAsset);
+
+// Existing asset routes.
+router.get("/", authenticate, listAssets);
+
+router.get(
+    "/search",
+    authenticate,
+    searchAssetList
+);
+
+router.get(
+    "/downloads/me",
+    authenticate,
+    listDownloadedAssets
+);
+
+router.get(
+    "/:id/download",
+    authenticate,
+    downloadAsset
+);
+
+router.get(
+    "/:id/similar",
+    authenticate,
+    getSimilarAssets
+);
+
+router.get(
+    "/:id",
+    authenticate,
+    getAsset
+);
+
+router.patch(
+    "/:id",
+    authenticate,
+    editAsset
+);
+
+router.delete(
+    "/:id",
+    authenticate,
+    removeAsset
+);
 
 export default router;

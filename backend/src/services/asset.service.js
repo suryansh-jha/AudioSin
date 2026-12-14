@@ -2,66 +2,75 @@ import path from "path";
 import crypto from "crypto";
 import prisma from "../config/prisma.js";
 import fs from "fs/promises";
-
 import { extractAudioMetadata } from "./audioMetadata.service.js";
 import { generateAudioEmbedding } from "./aiEmbedding.service.js";
 import { cosineSimilarity } from "../utils/vectorSimilarity.js";
 import { parseTopK } from "../utils/topK.js";
 import { validateAudioContent } from "./audioValidation.service.js";
 
-
 function generateSku(sampleId) {
     const year = new Date().getFullYear();
     const shortId = sampleId.slice(0, 8).toUpperCase();
-
     return `AS-AUD-${year}-${shortId}`;
 }
 
-
 export async function createAudioAsset({ file, title, userId }) {
     if (!file) {
-        throw new Error("Audio file is required.");
+        const error = new Error("Audio file is required.");
+        error.statusCode = 400;
+        throw error;
     }
 
-    if (!title || title.trim().length < 2) {
-        throw new Error("Asset title is required.");
+    if (typeof title !== "string" || title.trim().length < 2) {
+        const error = new Error("Asset title is required.");
+        error.statusCode = 400;
+        throw error;
     }
 
     const tempId = crypto.randomUUID();
     const stringSku = generateSku(tempId);
 
+    // Validate actual audio content before processing.
     await validateAudioContent(file.path);
 
+    // Extract technical metadata.
     const metadata = await extractAudioMetadata(file.path);
+
+    // Generate VGGish embedding.
     const embedding = await generateAudioEmbedding(file.path);
 
-    const asset = await prisma.audioAsset.create({
-        data: {
-            sampleId: tempId,
-            stringSku,
-            title: title.trim(),
-            originalFilename: file.originalname,
-            filePath: file.path,
-            fileSizeInBytes: BigInt(file.size),
-            duration: metadata.duration,
-            sampleRate: metadata.sampleRate,
-            bitDepth: metadata.bitDepth,
-            embedding,
-            uploadedBy: userId
-        }
-    });
+    // Keep asset creation and activity logging atomic.
+    const asset = await prisma.$transaction(async (tx) => {
+        const createdAsset = await tx.audioAsset.create({
+            data: {
+                sampleId: tempId,
+                stringSku,
+                title: title.trim(),
+                originalFilename: file.originalname,
+                filePath: file.path,
+                fileSizeInBytes: BigInt(file.size),
+                duration: metadata.duration,
+                sampleRate: metadata.sampleRate,
+                bitDepth: metadata.bitDepth,
+                embedding,
+                uploadedBy: userId
+            }
+        });
 
-    await prisma.interactionLog.create({
-        data: {
-            userId,
-            actionType: "UPLOAD",
-            activityContext: `Uploaded audio asset: ${asset.title}`
-        }
+        await tx.interactionLog.create({
+            data: {
+                userId,
+                actionType: "UPLOAD",
+                activityContext:
+                    `Uploaded audio asset: ${createdAsset.title}`
+            }
+        });
+
+        return createdAsset;
     });
 
     return asset;
 }
-
 
 export async function getUserAssets(userId) {
     return prisma.audioAsset.findMany({
@@ -73,7 +82,6 @@ export async function getUserAssets(userId) {
         }
     });
 }
-
 
 export async function getAssetById(assetId, user) {
     const asset = await prisma.audioAsset.findUnique({
@@ -96,7 +104,6 @@ export async function getAssetById(assetId, user) {
     return asset;
 }
 
-
 export async function deleteAsset(assetId, user) {
     const asset = await getAssetById(assetId, user);
 
@@ -118,13 +125,13 @@ export async function deleteAsset(assetId, user) {
         data: {
             userId: user.id,
             actionType: "DELETE",
-            activityContext: `Deleted audio asset: ${asset.title}`
+            activityContext:
+                `Deleted audio asset: ${asset.title}`
         }
     });
 
     return asset;
 }
-
 
 export async function searchAssets(user, filters) {
     const { query, minDuration, maxDuration } = filters;
@@ -176,7 +183,6 @@ export async function searchAssets(user, filters) {
     });
 }
 
-
 export async function updateAsset(assetId, user, updateData) {
     const asset = await getAssetById(assetId, user);
 
@@ -222,7 +228,6 @@ export async function updateAsset(assetId, user, updateData) {
     return updatedAsset;
 }
 
-
 export async function getDownloadableAsset(assetId) {
     const asset = await prisma.audioAsset.findUnique({
         where: {
@@ -236,7 +241,6 @@ export async function getDownloadableAsset(assetId) {
 
     return asset;
 }
-
 
 export async function getMyDownloadedAssets(userId) {
     const downloads = await prisma.downloadHistory.findMany({
@@ -258,18 +262,13 @@ export async function getMyDownloadedAssets(userId) {
     return downloads;
 }
 
-
 // =====================================================
 // P01: Configurable Top-K Similarity Search
 // =====================================================
 
 export async function findSimilarAssets(assetId, topK = 5) {
-
-    // Validate the requested number of results.
-    // Default remains 5 for backward compatibility.
     const limit = parseTopK(topK);
 
-    // Retrieve the source audio asset.
     const sourceAsset = await prisma.audioAsset.findUnique({
         where: {
             sampleId: assetId
@@ -286,8 +285,6 @@ export async function findSimilarAssets(assetId, topK = 5) {
         );
     }
 
-    // Retrieve candidate assets with stored embeddings.
-    // The source asset is excluded.
     const otherAssets = await prisma.audioAsset.findMany({
         where: {
             sampleId: {
@@ -308,7 +305,6 @@ export async function findSimilarAssets(assetId, topK = 5) {
         }
     });
 
-    // Calculate cosine similarity for each candidate.
     const results = otherAssets
         .filter((asset) => asset.embedding?.vector)
         .map((asset) => ({
@@ -318,14 +314,10 @@ export async function findSimilarAssets(assetId, topK = 5) {
                 asset.embedding.vector
             )
         }))
-
-        // Highest similarity first.
         .sort(
             (a, b) =>
                 b.similarityScore - a.similarityScore
         )
-
-        // P01: Use the validated configurable limit.
         .slice(0, limit);
 
     return results;

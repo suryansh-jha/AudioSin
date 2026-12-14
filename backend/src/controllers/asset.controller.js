@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+
 import {
     createAudioAsset,
     getUserAssets,
@@ -19,6 +21,50 @@ function serializeAsset(asset) {
     };
 }
 
+async function cleanupFailedUpload(file) {
+    if (!file?.path) {
+        return;
+    }
+
+    try {
+        // Do not remove files referenced by committed assets.
+        const existingAsset = await prisma.audioAsset.findFirst({
+            where: {
+                filePath: file.path
+            },
+            select: {
+                sampleId: true
+            }
+        });
+
+        if (existingAsset) {
+            console.warn(
+                "[Upload Cleanup] File belongs to an existing asset."
+            );
+            return;
+        }
+
+        try {
+            await fs.unlink(file.path);
+
+            console.log(
+                "[Upload Cleanup] Unreferenced file removed."
+            );
+        } catch (error) {
+            if (error.code !== "ENOENT") {
+                throw error;
+            }
+        }
+
+    } catch (error) {
+        console.error("[Upload Cleanup Error]", {
+            name: error.name,
+            code: error.code,
+            message: error.message
+        });
+    }
+}
+
 export async function uploadAsset(req, res) {
     try {
         const asset = await createAudioAsset({
@@ -33,15 +79,22 @@ export async function uploadAsset(req, res) {
         });
 
     } catch (error) {
-        // Temporary P02 debugging
-        console.error("[P02 Upload Debug]", {
-            message: error.message,
+        console.error("[AudioSin Upload Error]", {
+            name: error.name,
             code: error.code,
-            name: error.name
+            message: error.message
         });
 
-        return res.status(400).json({
-            message: error.message
+        await cleanupFailedUpload(req.file);
+
+        const statusCode =
+            error.statusCode === 400 ? 400 : 500;
+
+        return res.status(statusCode).json({
+            message:
+                statusCode === 400
+                    ? error.message
+                    : "Audio upload could not be completed."
         });
     }
 }
@@ -53,6 +106,7 @@ export async function listAssets(req, res) {
         return res.status(200).json({
             assets: assets.map(serializeAsset)
         });
+
     } catch (error) {
         return res.status(400).json({
             message: error.message
@@ -62,11 +116,15 @@ export async function listAssets(req, res) {
 
 export async function getAsset(req, res) {
     try {
-        const asset = await getAssetById(req.params.id, req.user);
+        const asset = await getAssetById(
+            req.params.id,
+            req.user
+        );
 
         return res.status(200).json({
             asset: serializeAsset(asset)
         });
+
     } catch (error) {
         return res.status(404).json({
             message: error.message
@@ -76,12 +134,16 @@ export async function getAsset(req, res) {
 
 export async function removeAsset(req, res) {
     try {
-        const asset = await deleteAsset(req.params.id, req.user);
+        const asset = await deleteAsset(
+            req.params.id,
+            req.user
+        );
 
         return res.status(200).json({
             message: "Audio asset deleted successfully.",
             asset: serializeAsset(asset)
         });
+
     } catch (error) {
         return res.status(400).json({
             message: error.message
@@ -91,12 +153,17 @@ export async function removeAsset(req, res) {
 
 export async function editAsset(req, res) {
     try {
-        const asset = await updateAsset(req.params.id, req.user, req.body);
+        const asset = await updateAsset(
+            req.params.id,
+            req.user,
+            req.body
+        );
 
         return res.status(200).json({
             message: "Audio asset updated successfully.",
             asset: serializeAsset(asset)
         });
+
     } catch (error) {
         return res.status(400).json({
             message: error.message
@@ -106,11 +173,15 @@ export async function editAsset(req, res) {
 
 export async function searchAssetList(req, res) {
     try {
-        const assets = await searchAssets(req.user, req.query);
+        const assets = await searchAssets(
+            req.user,
+            req.query
+        );
 
         return res.status(200).json({
             assets: assets.map(serializeAsset)
         });
+
     } catch (error) {
         return res.status(400).json({
             message: error.message
@@ -120,13 +191,16 @@ export async function searchAssetList(req, res) {
 
 export async function downloadAsset(req, res) {
     try {
-        const asset = await getDownloadableAsset(req.params.id);
+        const asset = await getDownloadableAsset(
+            req.params.id
+        );
 
         await prisma.interactionLog.create({
             data: {
                 userId: req.user.id,
                 actionType: "DOWNLOAD",
-                activityContext: `Downloaded audio asset: ${asset.title}`
+                activityContext:
+                    `Downloaded audio asset: ${asset.title}`
             }
         });
 
@@ -146,7 +220,11 @@ export async function downloadAsset(req, res) {
             }
         });
 
-        return res.download(asset.filePath, asset.originalFilename);
+        return res.download(
+            asset.filePath,
+            asset.originalFilename
+        );
+
     } catch (error) {
         return res.status(404).json({
             message: error.message
@@ -156,16 +234,20 @@ export async function downloadAsset(req, res) {
 
 export async function listDownloadedAssets(req, res) {
     try {
-        const downloads = await getMyDownloadedAssets(req.user.id);
+        const downloads =
+            await getMyDownloadedAssets(req.user.id);
 
-        const serializedDownloads = downloads.map((download) => ({
-            ...download,
-            asset: serializeAsset(download.asset)
-        }));
+        const serializedDownloads = downloads.map(
+            (download) => ({
+                ...download,
+                asset: serializeAsset(download.asset)
+            })
+        );
 
         return res.status(200).json({
             downloads: serializedDownloads
         });
+
     } catch (error) {
         return res.status(400).json({
             message: error.message
@@ -180,15 +262,18 @@ export async function getSimilarAssets(req, res) {
             req.query.topK ?? 5
         );
 
-        const serializedResults = results.map((result) => ({
-            similarityScore: result.similarityScore,
-            asset: serializeAsset(result.asset)
-        }));
+        const serializedResults = results.map(
+            (result) => ({
+                similarityScore: result.similarityScore,
+                asset: serializeAsset(result.asset)
+            })
+        );
 
         return res.status(200).json({
             sourceAssetId: req.params.id,
             results: serializedResults
         });
+
     } catch (error) {
         return res.status(400).json({
             message: error.message
