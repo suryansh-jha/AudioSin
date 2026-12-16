@@ -275,6 +275,37 @@ function Admin() {
                 ACTIVE
               </p>
             </div>
+
+            <div>
+              <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                Tempo / Key Backend
+              </p>
+
+              <p className="text-white font-semibold mt-1" data-testid="descriptor-backend">
+                {stats.descriptorBackend || "not loaded"}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                Reliable Tempo / Key
+              </p>
+
+              <p className="text-white font-semibold mt-1" data-testid="descriptor-coverage">
+                {stats.tempoStatus?.AVAILABLE || 0} / {stats.keyStatus?.AVAILABLE || 0}
+                <span className="text-on-surface-variant font-normal"> of {stats.assetCount}</span>
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[10px] text-on-surface-variant uppercase">
+                Tagged Assets
+              </p>
+
+              <p className="text-white font-semibold mt-1">
+                {stats.taggedAssets ?? 0}
+              </p>
+            </div>
           </div>
         </section>
       )}

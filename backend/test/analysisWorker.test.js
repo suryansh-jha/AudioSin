@@ -1,6 +1,6 @@
 // Tests the persistent analysis worker with the NumPy mock embedding,
-// so they run without PyTorch. Set AUDIOSIN_PYTHON if python3 is not
-// the right interpreter.
+// so they run without PyTorch. Tempo/key analysis is real.
+// Set AUDIOSIN_PYTHON if python3 is not the right interpreter.
 process.env.AUDIOSIN_ANALYSIS_MOCK = "1";
 
 import test, { after } from "node:test";
@@ -12,6 +12,8 @@ import path from "node:path";
 
 const {
     generateAudioEmbedding,
+    analyzeAudio,
+    extractDescriptors,
     warmupAnalysisWorker,
     shutdownAnalysisWorker,
     getAnalysisWorkerInfo
@@ -29,14 +31,27 @@ function tone(name, frequency, seconds, extra = []) {
     return file;
 }
 
+// 120 BPM click track: short 1 kHz bursts every 0.5 s.
+function clicks(name, seconds) {
+    const file = path.join(dir, name);
+    execFileSync("ffmpeg", [
+        "-hide_banner", "-v", "error", "-y",
+        "-f", "lavfi", "-i",
+        `aevalsrc=sin(2*PI*1000*t)*exp(-mod(t\\,0.5)*200):s=44100:d=${seconds}`,
+        file
+    ]);
+    return file;
+}
+
 after(() => {
     shutdownAnalysisWorker();
     fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("worker starts once and reports its model", async () => {
+test("worker starts once and reports its model and descriptor backend", async () => {
     const info = await warmupAnalysisWorker();
     assert.equal(info.model, "MOCK_EMBEDDING");
+    assert.ok(["essentia", "numpy"].includes(info.descriptorBackend));
     assert.deepEqual(getAnalysisWorkerInfo(), info);
 });
 
@@ -68,6 +83,20 @@ test("concurrent requests are queued and all succeed", async () => {
     results.forEach((r) => assert.equal(r.vector.length, 128));
 });
 
+test("analyzeAudio returns embedding and tempo/key in one request", async () => {
+    const result = await analyzeAudio(clicks("clicks120.wav", 8));
+    assert.equal(result.embedding.vector.length, 128);
+    assert.equal(result.descriptors.tempo.status, "AVAILABLE");
+    assert.ok(Math.abs(result.descriptors.tempo.bpm - 120) < 2, `bpm=${result.descriptors.tempo.bpm}`);
+    assert.ok(["AVAILABLE", "UNRELIABLE", "NOT_APPLICABLE"].includes(result.descriptors.key.status));
+});
+
+test("short one-shots get NOT_APPLICABLE tempo, not a made-up BPM", async () => {
+    const descriptors = await extractDescriptors(tone("oneshot.wav", 440, 1));
+    assert.equal(descriptors.tempo.status, "NOT_APPLICABLE");
+    assert.equal(descriptors.tempo.bpm, null);
+});
+
 test("a non-audio file is rejected without stopping the worker", async () => {
     const fake = path.join(dir, "fake.wav");
     fs.writeFileSync(fake, "this is not audio");
@@ -77,10 +106,14 @@ test("a non-audio file is rejected without stopping the worker", async () => {
     assert.equal(embedding.vector.length, 128);
 });
 
-test("a missing file is rejected", async () => {
+test("a missing file is rejected with an operation-specific message", async () => {
     await assert.rejects(
         generateAudioEmbedding(path.join(dir, "missing.wav")),
-        /not found/
+        /Embedding failed: .*not found/
+    );
+    await assert.rejects(
+        extractDescriptors(path.join(dir, "missing.wav")),
+        /Audio analysis failed: .*not found/
     );
 });
 

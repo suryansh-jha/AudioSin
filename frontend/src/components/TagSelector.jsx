@@ -12,11 +12,7 @@ function TagSelector({ value, onChange, limit = true, idPrefix = "tags" }) {
   }
 
   if (!vocabulary) {
-    return (
-      <p className="font-mono text-xs text-on-surface-variant">
-        Loading tags...
-      </p>
-    );
+    return <p className="cyber-label">Loading tags...</p>;
   }
 
   const max = limit ? vocabulary.maxPerCategory : Infinity;
@@ -37,33 +33,29 @@ function TagSelector({ value, onChange, limit = true, idPrefix = "tags" }) {
 
         return (
           <fieldset key={category} id={`${idPrefix}-${category}`}>
-            <legend className="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">
+            <legend className="cyber-label mb-2 flex items-center gap-2">
               {label}
               {limit && (
-                <span className="ml-2 text-brand-cyan">
+                <span className="text-brand-green">
                   {selected.length}/{max}
                 </span>
               )}
             </legend>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {tags.map((tag) => {
                 const active = value.includes(tag.key);
-                const disabled = !active && full;
 
                 return (
                   <button
                     key={tag.key}
                     type="button"
+                    className="cyber-chip"
+                    data-category={category}
                     data-tag={tag.key}
                     aria-pressed={active}
-                    disabled={disabled}
+                    disabled={!active && full}
                     onClick={() => toggle(tag.key)}
-                    className={`px-3 py-1.5 rounded-full border font-mono text-[11px] transition-colors ${
-                      active
-                        ? "bg-brand-green text-brand-dark border-brand-green"
-                        : "bg-brand-dark text-on-surface border-outline-variant hover:border-brand-green/60"
-                    } disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:border-outline-variant`}
                   >
                     {tag.label}
                   </button>

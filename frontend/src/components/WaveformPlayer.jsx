@@ -62,8 +62,6 @@ function WaveformPlayer({ assetId, duration }) {
       setCurrentTime(0);
     });
 
-    setLoadError("");
-
     api
       .get(`/assets/${assetId}/stream`, {
         responseType: "blob",

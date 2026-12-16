@@ -2,9 +2,9 @@
 // AudioSin analysis worker manager
 // -----------------------------------------------------
 // Starts ai/analysis_worker.py once and keeps it running.
-// The VGGish model is loaded a single time instead of
-// once per upload. Requests are processed one at a time
-// because embedding generation is CPU-bound.
+// The VGGish model (and the tempo/key analyser) is loaded
+// a single time instead of once per upload. Requests are
+// processed one at a time because analysis is CPU-bound.
 // =====================================================
 
 import { spawn } from "node:child_process";
@@ -92,11 +92,13 @@ function startWorker() {
                 clearTimeout(startupTimer);
                 state.info = {
                     model: message.model,
+                    descriptorBackend: message.descriptorBackend,
                     loadMs: message.loadMs,
                     python: pythonPath
                 };
                 console.log(
-                    `[Analysis] Worker ready in ${message.loadMs} ms (model=${message.model})`
+                    `[Analysis] Worker ready in ${message.loadMs} ms ` +
+                    `(model=${message.model}, descriptors=${message.descriptorBackend})`
                 );
                 resolve(state.info);
                 return;
@@ -199,17 +201,37 @@ function enqueue(payload) {
     return result;
 }
 
-export async function generateAudioEmbedding(filePath) {
-    const response = await enqueue({
-        op: "embed",
-        path: path.resolve(filePath)
-    });
+async function call(op, filePath) {
+    const response = await enqueue({ op, path: path.resolve(filePath) });
 
     if (!response.ok) {
-        throw new Error(`Embedding failed: ${response.error}`);
+        const what = op === "embed" ? "Embedding" : "Audio analysis";
+        throw new Error(`${what} failed: ${response.error}`);
     }
 
-    return response.embedding;
+    return response;
+}
+
+// VGGish embedding only (Batch 1 behaviour).
+export async function generateAudioEmbedding(filePath) {
+    return (await call("embed", filePath)).embedding;
+}
+
+// Tempo and key only (used by the backfill script).
+export async function extractDescriptors(filePath) {
+    return (await call("descriptors", filePath)).descriptors;
+}
+
+// Embedding and descriptors in one worker request (used on upload).
+// Throws only if the embedding fails; descriptor problems are returned
+// as FAILED / NOT_APPLICABLE statuses.
+export async function analyzeAudio(filePath) {
+    const response = await call("analyze", filePath);
+    return {
+        embedding: response.embedding,
+        descriptors: response.descriptors,
+        ms: response.ms
+    };
 }
 
 // Called at server start so the first upload does not wait for model loading.

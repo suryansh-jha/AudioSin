@@ -1,9 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Chakra+Petch:wght@500;600&display=swap");
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-cyber: "Chakra Petch", "JetBrains Mono", ui-monospace, monospace;
 
   --color-brand-green: #00ff41;
   --color-brand-cyan: #72ff70;
@@ -68,4 +69,104 @@ select {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* ------------------------------------------------------------------
+   Cyber chips: contextual tags and musical descriptors (Batch 2/3)
+   Angled corners + category accent bar, Chakra Petch typeface.
+   ------------------------------------------------------------------ */
+
+.cyber-label {
+  font-family: var(--font-cyber);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.cyber-chip {
+  --chip: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-cyber);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.42rem 0.7rem 0.42rem 0.6rem;
+  color: color-mix(in srgb, var(--chip) 80%, #ffffff);
+  background: color-mix(in srgb, var(--chip) 9%, #141414);
+  border-left: 2px solid var(--chip);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.cyber-chip--sm {
+  font-size: 10px;
+  padding: 0.3rem 0.55rem 0.3rem 0.45rem;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+
+button.cyber-chip {
+  cursor: pointer;
+}
+
+button.cyber-chip:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--chip) 20%, #141414);
+}
+
+button.cyber-chip:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--chip) 28%, #141414);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cyber-chip[aria-pressed="true"] {
+  background: var(--chip);
+  color: #0b0b0b;
+  font-weight: 600;
+}
+
+.cyber-chip:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.cyber-chip[data-category="SOUND_SOURCE"] { --chip: #00ff41; }
+.cyber-chip[data-category="FUNCTIONAL_ROLE"] { --chip: #22d3ee; }
+.cyber-chip[data-category="GENRE_STYLE"] { --chip: #a78bfa; }
+.cyber-chip[data-category="MOOD"] { --chip: #fbbf24; }
+.cyber-chip[data-kind="tempo"] { --chip: #4a8eff; }
+.cyber-chip[data-kind="key"] { --chip: #f472b6; }
+.cyber-chip[data-kind="mode"] { --chip: #00ff41; }
+
+/* Uncertain estimates: muted, dashed accent. */
+.cyber-chip[data-status="UNRELIABLE"] {
+  border-left-style: dashed;
+  opacity: 0.75;
+}
+
+.cyber-chip[data-status="NOT_APPLICABLE"],
+.cyber-chip[data-status="FAILED"],
+.cyber-chip[data-status="NONE"] {
+  --chip: #6b7280;
+  opacity: 0.8;
+}
+
+/* Score bars in the similarity breakdown. */
+.score-bar {
+  height: 4px;
+  background: #262626;
+  overflow: hidden;
+}
+
+.score-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--chip, #00ff41);
 }

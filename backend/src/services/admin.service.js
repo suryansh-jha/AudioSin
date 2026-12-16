@@ -1,4 +1,5 @@
 import prisma from "../config/prisma.js";
+import { getAnalysisWorkerInfo } from "./aiEmbedding.service.js";
 
 export async function getAllUsers() {
   return prisma.user.findMany({
@@ -30,7 +31,8 @@ export async function getAllAssets() {
         include: {
           tag: true
         }
-      }
+      },
+      descriptor: true
     },
     orderBy: {
       createdAt: "desc"
@@ -81,14 +83,30 @@ export async function getSystemStats() {
     })
   ]);
 
+  // Batch 3: how many assets have usable tempo / key / tags.
+  const [tempoByStatus, keyByStatus, taggedAssets] = await Promise.all([
+    prisma.audioDescriptor.groupBy({ by: ["tempoStatus"], _count: { _all: true } }),
+    prisma.audioDescriptor.groupBy({ by: ["keyStatus"], _count: { _all: true } }),
+    prisma.audioAsset.count({ where: { tags: { some: {} } } })
+  ]);
+
+  const toMap = (rows, field) =>
+    Object.fromEntries(rows.map((row) => [row[field], row._count._all]));
+
+  const worker = getAnalysisWorkerInfo();
+
   return {
     userCount,
     assetCount,
     logCount,
     uploadCount,
     aiProcessedAssets,
-    embeddingModel: "VGGISH_TORCHVGGISH",
+    embeddingModel: worker?.model || "VGGISH_TORCHVGGISH",
     embeddingDimensions: 128,
-    similaritySearchEnabled: true
+    similaritySearchEnabled: true,
+    descriptorBackend: worker?.descriptorBackend || null,
+    taggedAssets,
+    tempoStatus: toMap(tempoByStatus, "tempoStatus"),
+    keyStatus: toMap(keyByStatus, "keyStatus")
   };
 }

@@ -10,26 +10,29 @@ the model ONCE and then processes requests for as long as the backend runs.
 
 Protocol (JSON lines)
 ---------------------
-stdin  -> {"id": "...", "op": "embed", "path": "/abs/path/file.wav"}
+stdin  -> {"id": "...", "op": "embed",       "path": "/abs/file.wav"}
+stdin  -> {"id": "...", "op": "descriptors", "path": "/abs/file.wav"}
+stdin  -> {"id": "...", "op": "analyze",     "path": "/abs/file.wav"}  (both)
 stdin  -> {"id": "...", "op": "ping"}
-stdout <- {"type": "ready", "model": "...", "loadMs": 1234}
-stdout <- {"id": "...", "ok": true, "embedding": {...}, "ms": 321}
+stdout <- {"type": "ready", "model": "...", "descriptorBackend": "...", "loadMs": 1234}
+stdout <- {"id": "...", "ok": true, "embedding": {...}, "descriptors": {...}, "ms": 321}
 stdout <- {"id": "...", "ok": false, "error": "..."}
 
 Only protocol messages are written to stdout. Diagnostics go to stderr.
 
 Audio decoding
 --------------
-Every format (WAV, MP3, FLAC) is decoded by FFmpeg to 16 kHz mono float32,
-which is the input rate VGGish expects. Clips shorter than one VGGish example
-(0.96 s) are zero-padded so short one-shots still receive an embedding.
+Every format (WAV, MP3, FLAC) is decoded by FFmpeg to mono float32:
+16 kHz for VGGish, and the descriptor backend's own rate for tempo/key.
+Clips shorter than one VGGish example (0.96 s) are zero-padded so short
+one-shots still receive an embedding.
 
 Testing without PyTorch
 -----------------------
 AUDIOSIN_ANALYSIS_MOCK=1 replaces VGGish with a deterministic spectral
 embedding computed with NumPy. It is ONLY for automated tests in
 environments where PyTorch is unavailable and must never be used for the
-thesis evaluation.
+thesis evaluation. Tempo/key analysis is real in both cases.
 """
 
 import json
@@ -39,6 +42,8 @@ import sys
 import time
 
 import numpy as np
+
+import descriptors as descriptor_module
 
 SAMPLE_RATE = 16000
 MIN_SAMPLES = SAMPLE_RATE  # 1.0 s, safely above one 0.96 s VGGish example
@@ -55,13 +60,13 @@ def send(payload):
     sys.stdout.flush()
 
 
-def decode_audio(path):
-    """Decode any supported file to 16 kHz mono float32 samples in [-1, 1]."""
+def decode_audio(path, sample_rate=SAMPLE_RATE):
+    """Decode any supported file to mono float32 samples in [-1, 1]."""
     command = [
         "ffmpeg", "-hide_banner", "-nostdin", "-v", "error",
         "-i", path,
         "-t", str(MAX_DECODE_SECONDS),
-        "-ac", "1", "-ar", str(SAMPLE_RATE),
+        "-ac", "1", "-ar", str(sample_rate),
         "-f", "f32le", "-",
     ]
     result = subprocess.run(command, capture_output=True, timeout=120)
@@ -141,49 +146,79 @@ def create_embedder():
     return VGGishEmbedder()
 
 
-def handle(request, embedder):
+def compute_embedding(path, embedder):
+    samples = pad_short_clip(decode_audio(path, SAMPLE_RATE))
+    vector = embedder.embed(samples)
+
+    if not vector or not all(np.isfinite(vector)):
+        raise RuntimeError("Embedding contains invalid values.")
+
+    return {
+        "model": embedder.name,
+        "type": "semantic_audio_embedding",
+        "dimensions": len(vector),
+        "vector": vector,
+    }
+
+
+def compute_descriptors(path, analyzer):
+    """Tempo and key. Never raises: problems become FAILED statuses."""
+    try:
+        samples = decode_audio(path, analyzer.sample_rate)
+    except Exception as error:
+        message = str(error)[:200]
+        return {
+            "backend": analyzer.name,
+            "tempo": {"status": "FAILED", "bpm": None, "confidence": None, "error": message},
+            "key": {"status": "FAILED", "tonic": None, "mode": None, "strength": None, "error": message},
+            "ms": 0,
+        }
+    return descriptor_module.analyze(samples, analyzer)
+
+
+def handle(request, embedder, analyzer):
     operation = request.get("op")
 
     if operation == "ping":
-        return {"ok": True, "model": embedder.name}
+        return {"ok": True, "model": embedder.name, "descriptorBackend": analyzer.name}
 
-    if operation == "embed":
-        path = request.get("path")
-        if not path or not os.path.isfile(path):
-            raise RuntimeError("Audio file was not found.")
+    if operation not in ("embed", "descriptors", "analyze"):
+        raise RuntimeError(f"Unknown operation: {operation}")
 
-        started = time.perf_counter()
-        samples = pad_short_clip(decode_audio(path))
-        vector = embedder.embed(samples)
+    path = request.get("path")
+    if not path or not os.path.isfile(path):
+        raise RuntimeError("Audio file was not found.")
 
-        if not vector or not all(np.isfinite(vector)):
-            raise RuntimeError("Embedding contains invalid values.")
+    started = time.perf_counter()
+    response = {"ok": True}
 
-        return {
-            "ok": True,
-            "embedding": {
-                "model": embedder.name,
-                "type": "semantic_audio_embedding",
-                "dimensions": len(vector),
-                "vector": vector,
-            },
-            "ms": round((time.perf_counter() - started) * 1000),
-        }
+    if operation in ("embed", "analyze"):
+        response["embedding"] = compute_embedding(path, embedder)
 
-    raise RuntimeError(f"Unknown operation: {operation}")
+    if operation in ("descriptors", "analyze"):
+        response["descriptors"] = compute_descriptors(path, analyzer)
+
+    response["ms"] = round((time.perf_counter() - started) * 1000)
+    return response
 
 
 def main():
     started = time.perf_counter()
     try:
         embedder = create_embedder()
+        analyzer = descriptor_module.create_analyzer()
     except Exception as error:  # model could not be loaded
         send({"type": "fatal", "error": f"Model failed to load: {error}"})
         sys.exit(1)
 
     load_ms = round((time.perf_counter() - started) * 1000)
-    log(f"{embedder.name} loaded in {load_ms} ms")
-    send({"type": "ready", "model": embedder.name, "loadMs": load_ms})
+    log(f"{embedder.name} loaded in {load_ms} ms; descriptors: {analyzer.name}")
+    send({
+        "type": "ready",
+        "model": embedder.name,
+        "descriptorBackend": analyzer.name,
+        "loadMs": load_ms,
+    })
 
     for line in sys.stdin:
         line = line.strip()
@@ -194,7 +229,7 @@ def main():
         try:
             request = json.loads(line)
             request_id = request.get("id")
-            response = handle(request, embedder)
+            response = handle(request, embedder, analyzer)
         except Exception as error:
             response = {"ok": False, "error": str(error)[:500]}
 

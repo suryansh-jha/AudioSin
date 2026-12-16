@@ -2,19 +2,15 @@ import crypto from "crypto";
 import prisma from "../config/prisma.js";
 import fs from "fs/promises";
 import { extractAudioMetadata } from "./audioMetadata.service.js";
-import { generateAudioEmbedding } from "./aiEmbedding.service.js";
-import { cosineSimilarity } from "../utils/vectorSimilarity.js";
-import { parseTopK } from "../utils/topK.js";
+import { analyzeAudio } from "./aiEmbedding.service.js";
 import { validateAudioContent } from "./audioValidation.service.js";
 import { resolveStoredFile } from "../config/paths.js";
 import { findTagIds } from "./tag.service.js";
 import { hashFile } from "../utils/fileHash.js";
 import { httpError } from "../utils/httpError.js";
-import {
-    parseTagInput,
-    validateTagKeys,
-    buildTagFilterClauses
-} from "../utils/tags.js";
+import { parseTagInput, validateTagKeys } from "../utils/tags.js";
+import { toDescriptorRecord } from "../utils/descriptorData.js";
+import { parseSearchFilters, buildAssetWhere } from "../utils/searchFilters.js";
 
 // Relations returned with every asset. The user select never includes
 // the password hash.
@@ -30,7 +26,8 @@ export const ASSET_INCLUDE = {
         include: {
             tag: true
         }
-    }
+    },
+    descriptor: true
 };
 
 function generateSku(sampleId) {
@@ -83,10 +80,12 @@ export async function createAudioAsset({ file, title, userId, tags }) {
     // Extract technical metadata.
     const metadata = await extractAudioMetadata(file.path);
 
-    // Generate VGGish embedding.
-    const embedding = await generateAudioEmbedding(file.path);
+    // VGGish embedding + tempo/key in one worker request.
+    // Only an embedding failure rejects the upload; tempo/key problems
+    // are stored as FAILED / NOT_APPLICABLE.
+    const { embedding, descriptors } = await analyzeAudio(file.path);
 
-    // Asset, tags and activity log are written together or not at all.
+    // Asset, tags, descriptors and activity log are written together.
     const asset = await prisma.$transaction(async (tx) => {
         // Second check closes most of the gap between two identical
         // uploads that started at the same time.
@@ -113,6 +112,9 @@ export async function createAudioAsset({ file, title, userId, tags }) {
                 uploadedBy: userId,
                 tags: {
                     create: tagIds.map((tagId) => ({ tagId }))
+                },
+                descriptor: {
+                    create: toDescriptorRecord(descriptors)
                 }
             }
         });
@@ -172,7 +174,7 @@ export async function getAssetById(assetId, user) {
 export async function deleteAsset(assetId, user) {
     const asset = await getAssetById(assetId, user);
 
-    // Tag links are removed automatically (ON DELETE CASCADE).
+    // Tag links and descriptors are removed automatically (ON DELETE CASCADE).
     await prisma.audioAsset.delete({
         where: {
             sampleId: asset.sampleId
@@ -204,60 +206,14 @@ export async function deleteAsset(assetId, user) {
     return asset;
 }
 
-function parseDuration(value, name) {
-    if (value === undefined || value === null || value === "") {
-        return undefined;
-    }
-
-    const number = Number(value);
-
-    if (!Number.isFinite(number) || number < 0) {
-        throw httpError(400, `${name} must be a non-negative number.`);
-    }
-
-    return number;
-}
-
-export async function searchAssets(user, filters) {
-    const { query } = filters;
-    const minDuration = parseDuration(filters.minDuration, "minDuration");
-    const maxDuration = parseDuration(filters.maxDuration, "maxDuration");
-
-    // Tag filter: OR within a category, AND between categories.
-    const tagKeys = validateTagKeys(parseTagInput(filters.tags), {
-        limitPerCategory: false
-    });
-
-    const where = {
-        AND: []
-    };
-
-    if (query) {
-        where.AND.push({
-            title: {
-                contains: String(query),
-                mode: "insensitive"
-            }
-        });
-    }
-
-    if (minDuration !== undefined || maxDuration !== undefined) {
-        where.AND.push({
-            duration: {
-                ...(minDuration !== undefined ? { gte: minDuration } : {}),
-                ...(maxDuration !== undefined ? { lte: maxDuration } : {})
-            }
-        });
-    }
-
-    where.AND.push(...buildTagFilterClauses(tagKeys));
-
-    if (where.AND.length === 0) {
-        delete where.AND;
-    }
+// Catalogue search: title, duration, tags (OR within / AND between
+// categories), BPM range and exact key. Tempo and key filters only
+// match reliable (AVAILABLE) estimates.
+export async function searchAssets(user, rawFilters) {
+    const filters = parseSearchFilters(rawFilters);
 
     return prisma.audioAsset.findMany({
-        where,
+        where: buildAssetWhere(filters),
         include: ASSET_INCLUDE,
         orderBy: {
             createdAt: "desc"
@@ -372,55 +328,4 @@ export async function getMyDownloadedAssets(userId) {
     });
 
     return downloads;
-}
-
-// =====================================================
-// P01: Configurable Top-K Similarity Search
-// =====================================================
-
-export async function findSimilarAssets(assetId, topK = 5) {
-    const limit = parseTopK(topK);
-
-    const sourceAsset = await prisma.audioAsset.findUnique({
-        where: {
-            sampleId: assetId
-        }
-    });
-
-    if (!sourceAsset) {
-        throw new Error("Source asset not found.");
-    }
-
-    if (!sourceAsset.embedding?.vector) {
-        throw httpError(400, "Source asset has no AI embedding.");
-    }
-
-    const otherAssets = await prisma.audioAsset.findMany({
-        where: {
-            sampleId: {
-                not: assetId
-            },
-            embedding: {
-                not: null
-            }
-        },
-        include: ASSET_INCLUDE
-    });
-
-    const results = otherAssets
-        .filter((asset) => asset.embedding?.vector)
-        .map((asset) => ({
-            asset,
-            similarityScore: cosineSimilarity(
-                sourceAsset.embedding.vector,
-                asset.embedding.vector
-            )
-        }))
-        .sort(
-            (a, b) =>
-                b.similarityScore - a.similarityScore
-        )
-        .slice(0, limit);
-
-    return results;
 }

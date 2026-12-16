@@ -3,6 +3,8 @@
 //   Batch 1: upload security, authenticated streaming,
 //            persistent analysis worker
 //   Batch 2: controlled tags, tag filters, duplicate detection
+//   Batch 3: tempo/key descriptors, BPM/key filters,
+//            hybrid ranking R1-R4, uploaded-query similarity
 //
 // Run against a RUNNING backend:
 //   cd backend
@@ -48,6 +50,25 @@ function makeAudio(name, args) {
 
 function tone(name, frequency, seconds) {
     return makeAudio(name, ["-f", "lavfi", "-i", `sine=frequency=${frequency}:duration=${seconds}`]);
+}
+
+// Click track: a short 1 kHz burst on every beat.
+function clickTrack(name, bpm, seconds) {
+    const period = (60 / bpm).toFixed(6);
+    return makeAudio(name, [
+        "-f", "lavfi", "-i",
+        `aevalsrc=sin(2*PI*1000*t)*exp(-mod(t\\,${period})*200):s=44100:d=${seconds}`
+    ]);
+}
+
+// i-iv-V-i progression in A minor, one second per chord.
+function aMinorProgression(name) {
+    const chord = (a, b, c) => `(sin(2*PI*${a}*t)+sin(2*PI*${b}*t)+sin(2*PI*${c}*t))/4`;
+    const am = chord(220, 261.63, 329.63);
+    const dm = chord(293.66, 349.23, 440);
+    const e = chord(329.63, 415.3, 493.88);
+    const expr = `if(lt(t\\,1)\\,${am}\\,if(lt(t\\,2)\\,${dm}\\,if(lt(t\\,3)\\,${e}\\,${am})))`;
+    return makeAudio(name, ["-f", "lavfi", "-i", `aevalsrc=${expr}:s=44100:d=4`]);
 }
 
 function countUploads() {
@@ -98,18 +119,26 @@ async function removeOldTestAssets(token) {
     }
 }
 
+function audioPart(form, file, mime) {
+    form.append("audio", new Blob([fs.readFileSync(file)], { type: mime }), path.basename(file));
+}
+
 function uploadForm(file, title, mime, tags) {
     const form = new FormData();
     if (title !== undefined) form.append("title", title);
     if (tags !== undefined) form.append("tags", JSON.stringify(tags));
-    if (file) {
-        form.append(
-            "audio",
-            new Blob([fs.readFileSync(file)], { type: mime }),
-            path.basename(file)
+    if (file) audioPart(form, file, mime);
+    return form;
+}
+
+function rateLimitHint(response) {
+    if (response.status === 429) {
+        throw new Error(
+            "Upload rate limit reached (30 uploads per 10 minutes per user), " +
+            "probably because the test ran a moment ago. Restart the backend " +
+            "(limits are kept in memory) or wait 10 minutes, then run it again."
         );
     }
-    return form;
 }
 
 async function upload(token, file, title, mime, tags) {
@@ -119,20 +148,24 @@ async function upload(token, file, title, mime, tags) {
         form: uploadForm(file, title, mime, tags)
     });
     response.ms = Date.now() - started;
-
-    if (response.status === 429) {
-        throw new Error(
-            "Upload rate limit reached (30 uploads per 10 minutes per user), " +
-            "probably because the test ran a moment ago. Restart the backend " +
-            "(limits are kept in memory) or wait 10 minutes, then run it again."
-        );
-    }
-
+    rateLimitHint(response);
     if (response.status === 201) created.push({ token, id: response.data.asset.sampleId });
     return response;
 }
 
+async function similarToRecording(token, file, mime, fields = {}) {
+    const form = new FormData();
+    for (const [name, value] of Object.entries(fields)) {
+        form.append(name, typeof value === "string" ? value : JSON.stringify(value));
+    }
+    if (file) audioPart(form, file, mime);
+    const response = await request("POST", "/api/assets/similar/upload", { token, form });
+    rateLimitHint(response);
+    return response;
+}
+
 const titles = (response) => (response.data.assets || []).map((a) => a.title).sort();
+const sum = (values) => values.reduce((a, b) => a + b, 0);
 
 async function main() {
     section("Server and public file exposure");
@@ -272,37 +305,34 @@ async function main() {
     );
     check("3 tags in one category are accepted", perc.status === 201 && drumsCalm.status === 201);
 
-    const search = (tags) => request(
-        "GET",
-        `/api/assets/search?query=E2E%20tagged&tags=${encodeURIComponent(tags)}`,
-        { token: tokenB }
-    );
+    const search = (query) => request("GET", `/api/assets/search?${query}`, { token: tokenB });
+    const tagSearch = (tags) => search(`query=E2E%20tagged&tags=${encodeURIComponent(tags)}`);
 
-    const orResult = await search("SOUND_SOURCE:drums,SOUND_SOURCE:percussion");
+    const orResult = await tagSearch("SOUND_SOURCE:drums,SOUND_SOURCE:percussion");
     check(
         "filter: drums OR percussion returns all three",
         titles(orResult).length === 3,
         titles(orResult).join(" | ")
     );
 
-    const andResult = await search("SOUND_SOURCE:drums,MOOD:calm");
+    const andResult = await tagSearch("SOUND_SOURCE:drums,MOOD:calm");
     check(
         "filter: drums AND calm returns only the matching asset",
         titles(andResult).join() === "E2E tagged drums calm",
         titles(andResult).join(" | ")
     );
 
-    const mixed = await search("SOUND_SOURCE:drums,SOUND_SOURCE:percussion,MOOD:dark");
+    const mixed = await tagSearch("SOUND_SOURCE:drums,SOUND_SOURCE:percussion,MOOD:dark");
     check(
         "filter: (drums OR percussion) AND dark",
         titles(mixed).join() === "E2E tagged drums dark",
         titles(mixed).join(" | ")
     );
 
-    const badFilter = await search("MOOD:spooky");
+    const badFilter = await tagSearch("MOOD:spooky");
     check("search with an unknown tag returns 400", badFilter.status === 400);
 
-    const badDuration = await request("GET", "/api/assets/search?minDuration=abc", { token: tokenB });
+    const badDuration = await search("minDuration=abc");
     check("search with an invalid duration returns 400", badDuration.status === 400);
 
     const kickId = kick.data.asset?.sampleId;
@@ -340,6 +370,198 @@ async function main() {
         "library list includes tags",
         library.status === 200 && library.data.assets.every((a) => Array.isArray(a.tags))
     );
+
+    section("Tempo and key descriptors (Batch 3)");
+
+    const loop = await upload(
+        tokenB, clickTrack("loop120.wav", 120, 8), "E2E click loop 120", "audio/wav",
+        ["SOUND_SOURCE:drums", "FUNCTIONAL_ROLE:rhythm"]
+    );
+    const loopDescriptor = loop.data.asset?.descriptor;
+    check(
+        "120 BPM loop: tempo AVAILABLE and within 2 BPM",
+        loop.status === 201 && loopDescriptor?.tempo.status === "AVAILABLE" &&
+            Math.abs(loopDescriptor.tempo.bpm - 120) < 2,
+        `${loopDescriptor?.tempo.status} ${loopDescriptor?.tempo.bpm} (${loopDescriptor?.backend})`
+    );
+    check(
+        "descriptor response hides internal error details",
+        loopDescriptor && !("errorMessage" in loopDescriptor)
+    );
+
+    const loop90 = await upload(
+        tokenB, clickTrack("loop90.wav", 90, 8), "E2E click loop 90", "audio/wav",
+        ["SOUND_SOURCE:percussion"]
+    );
+    check(
+        "90 BPM loop: tempo within 2 BPM",
+        loop90.status === 201 && Math.abs((loop90.data.asset?.descriptor?.tempo.bpm ?? 0) - 90) < 2,
+        String(loop90.data.asset?.descriptor?.tempo.bpm)
+    );
+
+    const keys = await upload(
+        tokenB, aMinorProgression("aminor.wav"), "E2E chords A minor", "audio/wav",
+        ["SOUND_SOURCE:keys", "FUNCTIONAL_ROLE:chords"]
+    );
+    const keyDescriptor = keys.data.asset?.descriptor?.key;
+    check(
+        "chord progression: key estimated as A minor",
+        keys.status === 201 && keyDescriptor?.label === "A minor",
+        `${keyDescriptor?.status} ${keyDescriptor?.label} (strength ${keyDescriptor?.strength})`
+    );
+
+    const oneShot = shortClip.data.asset?.descriptor;
+    check(
+        "0.3 s one-shot: tempo and key NOT_APPLICABLE (no invented values)",
+        oneShot?.tempo.status === "NOT_APPLICABLE" && oneShot?.tempo.bpm === null &&
+            oneShot?.key.status === "NOT_APPLICABLE",
+        `${oneShot?.tempo.status}/${oneShot?.key.status}`
+    );
+
+    const bpmHit = await search("query=E2E%20click&bpmMin=115&bpmMax=125");
+    check(
+        "BPM filter 115-125 finds only the 120 BPM loop",
+        titles(bpmHit).join() === "E2E click loop 120",
+        titles(bpmHit).join(" | ")
+    );
+
+    const bpmMiss = await search("query=E2E&bpmMin=130&bpmMax=140");
+    check("BPM filter 130-140 finds nothing", bpmHit.status === 200 && titles(bpmMiss).length === 0);
+
+    if (keyDescriptor?.status === "AVAILABLE") {
+        const keyHit = await search(`query=E2E&key=${encodeURIComponent("A:minor")}`);
+        check(
+            "key filter A minor finds the chord progression",
+            titles(keyHit).includes("E2E chords A minor"),
+            titles(keyHit).join(" | ")
+        );
+    } else {
+        check("key filter excludes UNRELIABLE estimates", (await search("query=E2E%20chords&key=A:minor")).data.assets.length === 0);
+    }
+
+    const badKey = await search("key=H:minor");
+    check("invalid key filter returns 400", badKey.status === 400);
+
+    const badBpm = await search("bpmMin=130&bpmMax=120");
+    check("inverted BPM range returns 400", badBpm.status === 400);
+
+    section("Hybrid ranking R1-R4 (Batch 3)");
+
+    const loopId = loop.data.asset?.sampleId;
+    const modes = {};
+    for (const mode of ["R1", "R2", "R3", "R4"]) {
+        modes[mode] = await request("GET", `/api/assets/${loopId}/similar?topK=10&mode=${mode}`, { token: tokenA });
+    }
+
+    check("all four modes return 200", Object.values(modes).every((r) => r.status === 200));
+    check(
+        "all modes rank the same candidate pool",
+        new Set(Object.values(modes).map((r) => r.data.candidateCount)).size === 1,
+        `candidates=${modes.R1.data.candidateCount}`
+    );
+    check(
+        "R1 results are ordered by raw acoustic (cosine) similarity",
+        modes.R1.data.results.every((r, i, all) => i === 0 || all[i - 1].acousticScore >= r.acousticScore)
+    );
+    check(
+        "R1 score is the per-query normalised acoustic score (best = 1)",
+        Math.abs(modes.R1.data.results[0].score - 1) < 1e-12 &&
+            modes.R1.data.results.every((r) => Math.abs(r.score - r.components.vggish) < 1e-12)
+    );
+    check(
+        "similarityScore keeps the raw cosine (backward compatible)",
+        modes.R1.data.results.every((r) => r.similarityScore === r.acousticScore && r.acousticScore <= 1)
+    );
+    check(
+        "each mode reports exactly its signals",
+        modes.R1.data.signals.join() === "vggish" &&
+            modes.R4.data.signals.join() === "vggish,context,tempo,key" &&
+            Object.keys(modes.R3.data.results[0].components).join() === "vggish,context,tempo"
+    );
+    check(
+        "weights actually used always sum to 1",
+        Object.values(modes).every((r) =>
+            r.data.results.every((x) => Math.abs(sum(Object.values(x.weightsUsed)) - 1) < 1e-9))
+    );
+
+    const r4LoopMatch = modes.R4.data.results.find((r) => r.asset.title === "E2E click loop 90");
+    check(
+        "R4 uses tempo when both loops have a reliable BPM",
+        r4LoopMatch && r4LoopMatch.components.tempo !== null && r4LoopMatch.weightsUsed.tempo > 0,
+        r4LoopMatch ? `tempo=${r4LoopMatch.components.tempo}` : "not in top 10"
+    );
+    const r4Untagged = modes.R4.data.results.find((r) => r.asset.tags.length === 0);
+    check(
+        "missing signals are left out, not scored as 0",
+        r4Untagged && r4Untagged.components.context === null && !("context" in r4Untagged.weightsUsed)
+    );
+
+    const sourceInfo = modes.R4.data.source;
+    check(
+        "response includes the query's tags and descriptors",
+        sourceInfo.tags.length === 2 && sourceInfo.descriptor.tempo.status === "AVAILABLE"
+    );
+
+    const filtered = await request(
+        "GET", `/api/assets/${loopId}/similar?topK=10&mode=R4&tags=SOUND_SOURCE:drums`, { token: tokenA }
+    );
+    check(
+        "filters are applied before ranking",
+        filtered.status === 200 && filtered.data.results.length > 0 &&
+            filtered.data.results.every((r) => r.asset.tags.some((t) => t.key === "SOUND_SOURCE:drums")),
+        `${filtered.data.candidateCount} candidates`
+    );
+
+    const badMode = await request("GET", `/api/assets/${loopId}/similar?mode=R9`, { token: tokenA });
+    check("invalid mode returns 400", badMode.status === 400);
+
+    const defaultMode = await request("GET", `/api/assets/${loopId}/similar`, { token: tokenA });
+    check(
+        "without mode the API keeps the old behaviour (R1, top 10)",
+        defaultMode.data.mode === "R1" && defaultMode.data.topK === 10
+    );
+
+    section("Similarity from an uploaded recording (Batch 3)");
+
+    const assetsBefore = (await request("GET", "/api/assets/search?query=", { token: tokenA })).data.assets.length;
+    const filesBefore = countUploads();
+
+    const byRecording = await similarToRecording(
+        tokenA, clickTrack("query118.wav", 118, 8), "audio/wav",
+        { mode: "R4", topK: "5", tags: ["SOUND_SOURCE:drums"] }
+    );
+    check(
+        "uploaded query returns ranked results",
+        byRecording.status === 200 && byRecording.data.results.length > 0 && byRecording.data.mode === "R4",
+        `HTTP ${byRecording.status}`
+    );
+    check(
+        "query recording is analysed (tempo ~118 BPM)",
+        Math.abs((byRecording.data.query?.descriptor?.tempo.bpm ?? 0) - 118) < 2,
+        String(byRecording.data.query?.descriptor?.tempo.bpm)
+    );
+    check(
+        "the closest loop by tempo ranks first in R4",
+        byRecording.data.results?.[0]?.asset.title === "E2E click loop 120",
+        byRecording.data.results?.map((r) => r.asset.title).slice(0, 3).join(" | ")
+    );
+
+    const assetsAfter = (await request("GET", "/api/assets/search?query=", { token: tokenA })).data.assets.length;
+    check("query recording is not added to the library", assetsAfter === assetsBefore);
+    if (filesBefore !== null) {
+        check("query recording file is deleted afterwards", countUploads() === filesBefore, `${filesBefore} -> ${countUploads()}`);
+    }
+
+    const fakeQuery = path.join(tmp, "fakequery.wav");
+    fs.writeFileSync(fakeQuery, "not audio at all");
+    const badQuery = await similarToRecording(tokenA, fakeQuery, "audio/wav", { mode: "R1" });
+    check("non-audio query file is rejected with 400", badQuery.status === 400, `HTTP ${badQuery.status}`);
+    if (filesBefore !== null) {
+        check("rejected query file is deleted too", countUploads() === filesBefore);
+    }
+
+    const noQueryFile = await similarToRecording(tokenA, null, null, { mode: "R1" });
+    check("query without a file returns 400", noQueryFile.status === 400);
 
     section("Authenticated streaming and download (Batch 1)");
 

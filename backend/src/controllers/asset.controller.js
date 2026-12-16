@@ -10,13 +10,20 @@ import {
     updateAsset,
     getDownloadableAsset,
     getMyDownloadedAssets,
-    findSimilarAssets,
     setAssetTags
 } from "../services/asset.service.js";
 
+import {
+    findSimilarAssets,
+    findSimilarToRecording
+} from "../services/similarity.service.js";
+
 import prisma from "../config/prisma.js";
 import { serializeAsset } from "../utils/serializeAsset.js";
+import { formatAssetTags } from "../utils/tags.js";
+import { serializeDescriptor } from "../utils/descriptorData.js";
 import { resolveStoredFile, AUDIO_CONTENT_TYPES } from "../config/paths.js";
+import { httpError } from "../utils/httpError.js";
 
 // Maps known service errors to HTTP status codes.
 // Unexpected errors become 500 with a generic message.
@@ -84,8 +91,10 @@ export async function uploadAsset(req, res) {
             userId: req.user.id
         });
 
+        const descriptor = asset.descriptor;
         console.log(
-            `[Upload] ${asset.sampleId} processed in ${Date.now() - startedAt} ms`
+            `[Upload] ${asset.sampleId} processed in ${Date.now() - startedAt} ms ` +
+            `(tempo=${descriptor?.tempoStatus}, key=${descriptor?.keyStatus})`
         );
 
         return res.status(201).json({
@@ -276,20 +285,90 @@ export async function listDownloadedAssets(req, res) {
     }
 }
 
+// Shapes one ranked result for the API.
+//  score          final score of the selected mode (R1-R4)
+//  acousticScore  raw VGGish cosine similarity (as in the original app)
+//  components     per-signal scores used for fusion (acoustic min-max
+//                 normalised per query; null = signal missing)
+// similarityScore is kept for compatibility and equals the raw cosine.
+function serializeResult(result) {
+    return {
+        score: result.score,
+        similarityScore: result.rawAcoustic,
+        acousticScore: result.rawAcoustic,
+        components: result.components,
+        weightsUsed: result.weightsUsed,
+        asset: serializeAsset(result.payload)
+    };
+}
+
+function rankingSummary(ranking) {
+    return {
+        mode: ranking.mode,
+        topK: ranking.topK,
+        signals: ranking.signals,
+        baseWeights: ranking.baseWeights,
+        candidateCount: ranking.candidateCount,
+        results: ranking.results.map(serializeResult)
+    };
+}
+
+// GET /api/assets/:id/similar?topK=10&mode=R4[&tags=...&bpmMin=...&key=A:minor]
 export async function getSimilarAssets(req, res) {
     try {
-        const results = await findSimilarAssets(req.params.id, req.query.topK ?? 5);
-
-        const serializedResults = results.map((result) => ({
-            similarityScore: result.similarityScore,
-            asset: serializeAsset(result.asset)
-        }));
+        const { topK, mode, ...filters } = req.query;
+        const ranking = await findSimilarAssets(req.params.id, { topK, mode, filters }, req.user);
 
         return res.status(200).json({
             sourceAssetId: req.params.id,
-            results: serializedResults
+            source: {
+                sampleId: ranking.source.sampleId,
+                title: ranking.source.title,
+                tags: formatAssetTags(ranking.source.tags),
+                descriptor: serializeDescriptor(ranking.source.descriptor)
+            },
+            ...rankingSummary(ranking)
         });
     } catch (error) {
         return sendError(res, error);
+    }
+}
+
+function parseJsonField(value, name) {
+    if (value === undefined || value === "") return {};
+    try {
+        const parsed = JSON.parse(value);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+    } catch {
+        // fall through
+    }
+    throw httpError(400, `${name} must be a JSON object.`);
+}
+
+// POST /api/assets/similar/upload  (multipart: audio, mode, topK, tags, filters)
+export async function getSimilarToRecording(req, res) {
+    try {
+        const ranking = await findSimilarToRecording(
+            req.file,
+            {
+                topK: req.body?.topK,
+                mode: req.body?.mode,
+                tags: req.body?.tags,
+                filters: parseJsonField(req.body?.filters, "filters")
+            },
+            req.user
+        );
+
+        return res.status(200).json({
+            query: ranking.query,
+            ...rankingSummary(ranking)
+        });
+    } catch (error) {
+        // The service deletes the temporary file; this covers errors
+        // raised before the service was reached.
+        if (req.file?.path) {
+            await fs.unlink(req.file.path).catch(() => {});
+        }
+        return sendError(res, error, 500);
     }
 }

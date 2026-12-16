@@ -5,18 +5,19 @@ import api from "../api/api";
 import WaveformPlayer from "../components/WaveformPlayer";
 import TagSelector from "../components/TagSelector";
 import TagList from "../components/TagList";
+import AssetDescriptors from "../components/AssetDescriptors";
 
 function Upload() {
   const [title, setTitle] = useState("");
   const [audioFile, setAudioFile] = useState(null);
-  const [tags, setTags] = useState([]);
-  // Changing the key re-creates the file input, so the same file can be
-  // chosen again after an upload (browsers skip "change" otherwise).
-  const [fileInputKey, setFileInputKey] = useState(0);
   const [message, setMessage] = useState("");
   const [uploadedAsset, setUploadedAsset] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [tags, setTags] = useState([]);
+  // Changing the key re-creates the file input, so the same file can be
+  // chosen again after an upload (browsers skip "change" otherwise).
+  const [fileInputKey, setFileInputKey] = useState(0);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -151,12 +152,11 @@ function Upload() {
           </div>
 
           <div>
-            <p className="block font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">
-              Contextual Tags (optional)
-            </p>
+            <p className="cyber-label mb-1">Contextual Tags (optional)</p>
             <p className="text-xs text-on-surface-variant mb-3">
               Choose up to three per category. Tags help others find the
-              sample by source, role, style and mood.
+              sample by source, role, style and mood. Tempo and key are
+              detected automatically.
             </p>
             <TagSelector value={tags} onChange={setTags} idPrefix="upload-tags" />
           </div>
@@ -187,9 +187,10 @@ function Upload() {
           </div>
 
           {[
-            "Validate upload type",
+            "Validate type, content and duplicates",
             "Store local asset file",
             "Extract technical metadata",
+            "VGGish embedding + tempo and key",
             "Create searchable database record"
           ].map((item) => (
             <div
@@ -212,8 +213,9 @@ function Upload() {
             {uploadedAsset.title}
           </h2>
 
-          <div className="mb-4">
-            <TagList tags={uploadedAsset.tags} emptyText="No tags selected." />
+          <div className="mb-4 space-y-2">
+            <AssetDescriptors descriptor={uploadedAsset.descriptor} />
+            <TagList tags={uploadedAsset.tags} emptyText="No tags selected" />
           </div>
 
           <WaveformPlayer

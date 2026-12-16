@@ -16,6 +16,7 @@ import api from "../api/api";
 import WaveformPlayer from "../components/WaveformPlayer";
 import TagSelector from "../components/TagSelector";
 import TagList from "../components/TagList";
+import AssetDescriptors from "../components/AssetDescriptors";
 import { downloadAsset } from "../utils/downloadAsset";
 
 function Assets() {
@@ -225,9 +226,7 @@ function Assets() {
                   </div>
 
                   <div>
-                    <p className="block font-mono text-[10px] text-on-surface-variant uppercase mb-2">
-                      Contextual Tags
-                    </p>
+                    <p className="cyber-label mb-2">Contextual Tags</p>
                     <TagSelector
                       value={editTags}
                       onChange={setEditTags}
@@ -277,6 +276,8 @@ function Assets() {
 
                       </div>
                     </div>
+
+                    <AssetDescriptors descriptor={asset.descriptor} compact />
 
                     <TagList tags={asset.tags} emptyText="No tags" />
 

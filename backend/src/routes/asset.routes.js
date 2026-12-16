@@ -11,6 +11,7 @@ import {
     downloadAsset,
     listDownloadedAssets,
     getSimilarAssets,
+    getSimilarToRecording,
     streamAsset,
     editAssetTags
 } from "../controllers/asset.controller.js";
@@ -74,6 +75,17 @@ router.post(
     uploadAudio.single("audio"),
     handleUploadError,
     uploadAsset
+);
+
+// Batch 3: similarity search from an uploaded recording. The file is
+// analysed and deleted again; it is never added to the library.
+router.post(
+    "/similar/upload",
+    authenticate,
+    uploadLimiter,
+    uploadAudio.single("audio"),
+    handleUploadError,
+    getSimilarToRecording
 );
 
 // Existing asset routes.
