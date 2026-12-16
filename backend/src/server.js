@@ -9,6 +9,8 @@ import authRoutes from "./routes/auth.routes.js";
 import { authenticate, authorizeRoles } from "./middleware/auth.middleware.js";
 import assetRoutes from "./routes/asset.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
+import metaRoutes from "./routes/meta.routes.js";
+import { syncVocabulary } from "./services/tag.service.js";
 import {
     warmupAnalysisWorker,
     shutdownAnalysisWorker
@@ -39,6 +41,7 @@ app.use(express.json({ limit: "100kb" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/assets", assetRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/meta", metaRoutes);
 
 app.get("/health", (req, res) => {
     res.json({
@@ -84,6 +87,11 @@ const PORT = process.env.PORT || 5000;
 
 const server = app.listen(PORT, () => {
     console.log(`AudioSin API running on port ${PORT}`);
+
+    // Make sure the controlled tag vocabulary exists in the database.
+    syncVocabulary()
+        .then((count) => console.log(`[Vocabulary] ${count} controlled tags synchronised.`))
+        .catch((error) => console.error("[Vocabulary] Sync failed:", error.message));
 
     // Load VGGish once in the background so the first upload is fast.
     warmupAnalysisWorker();

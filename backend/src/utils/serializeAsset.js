@@ -1,8 +1,12 @@
+import { formatAssetTags } from "./tags.js";
+
 // Converts a database asset into a safe API representation.
 // Removed from every response:
 //  - filePath: internal server storage location
 //  - the raw 128-value embedding vector (large, not needed by the UI)
 //  - any user field other than id, email and role (e.g. password hash)
+//  - contentHash (internal duplicate check)
+// Tags are returned as a flat list: [{ key, category, value, label }].
 
 function serializeUser(user) {
     if (!user) {
@@ -22,7 +26,7 @@ export function serializeAsset(asset) {
     }
 
     // eslint-disable-next-line no-unused-vars
-    const { filePath, embedding, user, ...rest } = asset;
+    const { filePath, embedding, user, contentHash, tags, ...rest } = asset;
 
     const serialized = {
         ...rest,
@@ -34,6 +38,10 @@ export function serializeAsset(asset) {
             }
             : null
     };
+
+    if (tags !== undefined) {
+        serialized.tags = formatAssetTags(tags);
+    }
 
     if (user !== undefined) {
         serialized.user = serializeUser(user);

@@ -25,6 +25,11 @@ export async function getAllAssets() {
           email: true,
           userRole: true
         }
+      },
+      tags: {
+        include: {
+          tag: true
+        }
       }
     },
     orderBy: {

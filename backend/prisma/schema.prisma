@@ -19,6 +19,26 @@ enum ActionType {
   DOWNLOAD
   LOGIN
   DELETE
+  UPDATE
+}
+
+// Batch 2: categories of the controlled contextual vocabulary.
+enum TagCategory {
+  SOUND_SOURCE
+  FUNCTIONAL_ROLE
+  GENRE_STYLE
+  MOOD
+}
+
+// Reliability state of an automatically extracted descriptor
+// (used from Batch 3: tempo and musical key).
+enum DescriptorStatus {
+  PENDING
+  PROCESSING
+  AVAILABLE
+  UNRELIABLE
+  NOT_APPLICABLE
+  FAILED
 }
 
 model User {
@@ -64,6 +84,9 @@ model AudioAsset {
 
   embedding Json?
 
+  // SHA-256 of the uploaded file, used to reject exact duplicates.
+  contentHash String?
+
   licenseType String @default("CC0 1.0 Universal")
 
   uploadedBy String
@@ -74,6 +97,11 @@ model AudioAsset {
 
   downloads DownloadHistory[]
 
+  tags AssetTag[]
+
+  descriptor AudioDescriptor?
+
+  @@index([contentHash])
   @@map("audio_assets")
 }
 
@@ -106,3 +134,56 @@ model DownloadHistory {
   @@map("download_history")
 }
 
+// Controlled vocabulary. Values come from src/config/vocabulary.js and are
+// synchronised into this table when the backend starts.
+model ContextTag {
+  id       String      @id @default(uuid())
+  category TagCategory
+  value    String
+  label    String
+
+  assets AssetTag[]
+
+  @@unique([category, value])
+  @@map("context_tags")
+}
+
+// Tags selected by the uploader for an asset (many-to-many).
+model AssetTag {
+  assetId   String
+  tagId     String
+  createdAt DateTime @default(now())
+
+  asset AudioAsset @relation(fields: [assetId], references: [sampleId], onDelete: Cascade)
+  tag   ContextTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([assetId, tagId])
+  @@index([tagId])
+  @@map("asset_tags")
+}
+
+// Automatically extracted musical descriptors (filled from Batch 3).
+model AudioDescriptor {
+  assetId String @id
+
+  bpm             Float?
+  tempoConfidence Float?
+  tempoStatus     DescriptorStatus @default(PENDING)
+
+  keyTonic    String?
+  keyMode     String?
+  keyStrength Float?
+  keyStatus   DescriptorStatus @default(PENDING)
+
+  analysisBackend String?
+  analysisMs      Int?
+  errorMessage    String?
+  analyzedAt      DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  asset AudioAsset @relation(fields: [assetId], references: [sampleId], onDelete: Cascade)
+
+  @@index([tempoStatus, bpm])
+  @@index([keyStatus, keyTonic, keyMode])
+  @@map("audio_descriptors")
+}

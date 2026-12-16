@@ -11,7 +11,8 @@ import {
     downloadAsset,
     listDownloadedAssets,
     getSimilarAssets,
-    streamAsset
+    streamAsset,
+    editAssetTags
 } from "../controllers/asset.controller.js";
 
 import {
@@ -113,6 +114,13 @@ router.get(
     "/:id",
     authenticate,
     getAsset
+);
+
+// Batch 2: replace the contextual tags of an asset (owner or admin).
+router.put(
+    "/:id/tags",
+    authenticate,
+    editAssetTags
 );
 
 router.patch(

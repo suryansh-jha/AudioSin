@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import api from "../api/api";
 import WaveformPlayer from "../components/WaveformPlayer";
+import TagSelector from "../components/TagSelector";
+import TagList from "../components/TagList";
 import { downloadAsset } from "../utils/downloadAsset";
 
 function Assets() {
@@ -22,6 +24,7 @@ function Assets() {
   const [editingAssetId, setEditingAssetId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
   const [editLicenseType, setEditLicenseType] = useState("");
+  const [editTags, setEditTags] = useState([]);
   const [downloadedAssets, setDownloadedAssets] = useState([]);
   const [activeTab, setActiveTab] = useState("uploaded");
 
@@ -49,6 +52,7 @@ function Assets() {
     setEditingAssetId(asset.sampleId);
     setEditTitle(asset.title);
     setEditLicenseType(asset.licenseType);
+    setEditTags((asset.tags || []).map((tag) => tag.key));
     setMessage("");
   }
 
@@ -56,6 +60,7 @@ function Assets() {
     setEditingAssetId(null);
     setEditTitle("");
     setEditLicenseType("");
+    setEditTags([]);
   }
 
   async function saveEdit(assetId) {
@@ -64,6 +69,8 @@ function Assets() {
         title: editTitle,
         licenseType: editLicenseType
       });
+
+      await api.put(`/assets/${assetId}/tags`, { tags: editTags });
 
       setMessage("Asset updated successfully.");
       cancelEdit();
@@ -217,6 +224,17 @@ function Assets() {
                     />
                   </div>
 
+                  <div>
+                    <p className="block font-mono text-[10px] text-on-surface-variant uppercase mb-2">
+                      Contextual Tags
+                    </p>
+                    <TagSelector
+                      value={editTags}
+                      onChange={setEditTags}
+                      idPrefix={`edit-tags-${asset.sampleId}`}
+                    />
+                  </div>
+
                   <div className="flex gap-2">
                     <button
                       onClick={() => saveEdit(asset.sampleId)}
@@ -259,6 +277,8 @@ function Assets() {
 
                       </div>
                     </div>
+
+                    <TagList tags={asset.tags} emptyText="No tags" />
 
                     <WaveformPlayer assetId={asset.sampleId} duration={asset.duration} />
                   </div>

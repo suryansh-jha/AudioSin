@@ -10,7 +10,8 @@ import {
     updateAsset,
     getDownloadableAsset,
     getMyDownloadedAssets,
-    findSimilarAssets
+    findSimilarAssets,
+    setAssetTags
 } from "../services/asset.service.js";
 
 import prisma from "../config/prisma.js";
@@ -79,6 +80,7 @@ export async function uploadAsset(req, res) {
         const asset = await createAudioAsset({
             file: req.file,
             title: req.body?.title,
+            tags: req.body?.tags,
             userId: req.user.id
         });
 
@@ -99,13 +101,23 @@ export async function uploadAsset(req, res) {
 
         await cleanupFailedUpload(req.file);
 
-        const statusCode = error.statusCode === 400 ? 400 : 500;
+        // 400: invalid request, 409: duplicate file. Anything else is an
+        // internal problem and gets a generic message.
+        const statusCode = [400, 409].includes(error.statusCode)
+            ? error.statusCode
+            : 500;
+
+        if (statusCode === 500) {
+            return res.status(500).json({
+                message: "Audio upload could not be completed."
+            });
+        }
 
         return res.status(statusCode).json({
-            message:
-                statusCode === 400
-                    ? error.message
-                    : "Audio upload could not be completed."
+            message: error.message,
+            ...(error.existingAssetId
+                ? { existingAssetId: error.existingAssetId }
+                : {})
         });
     }
 }
@@ -145,6 +157,18 @@ export async function editAsset(req, res) {
         const asset = await updateAsset(req.params.id, req.user, req.body ?? {});
         return res.status(200).json({
             message: "Audio asset updated successfully.",
+            asset: serializeAsset(asset)
+        });
+    } catch (error) {
+        return sendError(res, error);
+    }
+}
+
+export async function editAssetTags(req, res) {
+    try {
+        const asset = await setAssetTags(req.params.id, req.user, req.body?.tags);
+        return res.status(200).json({
+            message: "Tags updated successfully.",
             asset: serializeAsset(asset)
         });
     } catch (error) {

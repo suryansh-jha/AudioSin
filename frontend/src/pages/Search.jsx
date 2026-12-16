@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import WaveformPlayer from "../components/WaveformPlayer";
+import TagSelector from "../components/TagSelector";
+import TagList from "../components/TagList";
 import {
   ArrowLeft,
   Search as SearchIcon,
@@ -29,6 +31,8 @@ function Search() {
   const [query, setQuery] = useState("");
   const [minDuration, setMinDuration] = useState("");
   const [maxDuration, setMaxDuration] = useState("");
+  const [filterTags, setFilterTags] = useState([]);
+  const [showTagFilters, setShowTagFilters] = useState(false);
   const [assets, setAssets] = useState([]);
   const [message, setMessage] = useState("");
 
@@ -89,6 +93,8 @@ function Search() {
       if (query) params.append("query", query);
       if (minDuration) params.append("minDuration", minDuration);
       if (maxDuration) params.append("maxDuration", maxDuration);
+      // OR within a category, AND between categories (handled by the API).
+      if (filterTags.length > 0) params.append("tags", filterTags.join(","));
 
       const response = await api.get(`/assets/search?${params.toString()}`);
       setAssets(response.data.assets);
@@ -210,6 +216,45 @@ function Search() {
             />
           </div>
 
+          <div className="lg:col-span-12 border-t border-outline-variant pt-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowTagFilters((open) => !open)}
+                aria-expanded={showTagFilters}
+                className="font-mono text-xs text-brand-cyan hover:text-brand-green"
+              >
+                {showTagFilters ? "HIDE TAG FILTERS" : "FILTER BY TAGS"}
+                {filterTags.length > 0 && ` (${filterTags.length} selected)`}
+              </button>
+
+              {filterTags.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setFilterTags([])}
+                  className="font-mono text-xs text-on-surface-variant hover:text-red-400"
+                >
+                  CLEAR TAGS
+                </button>
+              )}
+            </div>
+
+            {showTagFilters && (
+              <div className="mt-4">
+                <p className="text-xs text-on-surface-variant mb-3">
+                  Results match any selected tag within a category and all
+                  selected categories.
+                </p>
+                <TagSelector
+                  value={filterTags}
+                  onChange={setFilterTags}
+                  limit={false}
+                  idPrefix="filter-tags"
+                />
+              </div>
+            )}
+          </div>
+
           <button
             type="submit"
             className="lg:col-span-2 bg-brand-green text-brand-dark font-mono text-xs font-bold tracking-widest px-5 py-3 rounded-lg hover:bg-brand-green/90 inline-flex items-center justify-center gap-2"
@@ -289,6 +334,10 @@ function Search() {
                 <p className="font-mono text-[10px] text-brand-cyan mt-2">
                   {asset.embedding ? "AI READY" : "NO EMBEDDING"}
                 </p>
+
+                <div className="mt-2">
+                  <TagList tags={asset.tags} />
+                </div>
               </button>
             ))}
           </div>
@@ -327,6 +376,10 @@ function Search() {
                           <span className="font-mono text-[10px] text-brand-cyan">
                             {(result.similarityScore * 100).toFixed(1)}%
                           </span>
+                        </div>
+
+                        <div className="mt-2">
+                          <TagList tags={result.asset.tags} />
                         </div>
                       </div>
 
@@ -395,6 +448,10 @@ function Search() {
                     <p className="font-mono text-[10px] text-on-surface-variant">
                       {asset.stringSku}
                     </p>
+
+                    <div className="mt-2">
+                      <TagList tags={asset.tags} />
+                    </div>
 
                     <button
                       onClick={() => downloadAsset(asset)}
