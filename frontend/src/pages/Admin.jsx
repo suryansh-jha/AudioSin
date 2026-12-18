@@ -10,6 +10,7 @@ import {
   Clock,
   Sparkles
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import api from "../api/api";
 
 function formatDate(value) {
@@ -73,6 +74,13 @@ function Admin() {
               operational workspace. This view is restricted to administrator
               accounts through role-based access control.
             </p>
+
+            <Link
+              to="/admin/judge"
+              className="inline-flex items-center gap-2 mt-4 font-mono text-xs text-brand-dark bg-brand-green px-4 py-2 rounded-lg hover:bg-brand-green/90"
+            >
+              RELEVANCE JUDGING (EVALUATION)
+            </Link>
           </div>
 
           <div className="bg-brand-dark border border-brand-green/30 rounded-xl p-4 min-w-48">

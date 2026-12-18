@@ -21,7 +21,9 @@ import { parseSearchFilters, buildAssetWhere } from "../utils/searchFilters.js";
 import { parseTagInput, validateTagKeys, formatAssetTags } from "../utils/tags.js";
 import { rankingDescriptor, toDescriptorRecord, serializeDescriptor } from "../utils/descriptorData.js";
 
-function toRankable(asset) {
+// Exported for the evaluation scripts, so they rank with exactly the
+// same code as the website.
+export function toRankable(asset) {
     const descriptor = rankingDescriptor(asset.descriptor);
 
     return {
@@ -42,7 +44,8 @@ function parseOptions(options) {
     };
 }
 
-async function rankAgainstLibrary(query, { topK, mode, filters }, excludeId) {
+// Candidate pool: every asset with an embedding that matches the filters.
+export async function loadCandidates(filters = {}, excludeId = null) {
     const where = buildAssetWhere(filters);
 
     const assets = await prisma.audioAsset.findMany({
@@ -54,11 +57,17 @@ async function rankAgainstLibrary(query, { topK, mode, filters }, excludeId) {
         include: ASSET_INCLUDE
     });
 
-    const candidates = assets
+    return assets
         .filter((asset) => Array.isArray(asset.embedding?.vector))
         .map(toRankable);
+}
 
-    const results = rankCandidates(query, candidates, { mode, topK });
+// weights: optional override, used only by the evaluation scripts
+// (weight-sensitivity analysis). The API always uses BASE_WEIGHTS.
+async function rankAgainstLibrary(query, { topK, mode, filters, weights }, excludeId) {
+    const candidates = await loadCandidates(filters, excludeId);
+
+    const results = rankCandidates(query, candidates, { mode, topK, weights });
 
     return {
         mode,
@@ -153,4 +162,19 @@ export async function findSimilarToRecording(file, options = {}, user = null) {
     } finally {
         await fs.unlink(file.path).catch(() => {});
     }
+}
+
+// Analyses a query recording WITHOUT deleting it (evaluation scripts).
+// Returns the rankable query and its descriptor record.
+export async function analyzeQueryFile(filePath, rawTags = []) {
+    const tags = validateTagKeys(parseTagInput(rawTags));
+    await validateAudioContent(filePath);
+    const { embedding, descriptors } = await analyzeAudio(filePath);
+    const descriptorRecord = toDescriptorRecord(descriptors);
+    const usable = rankingDescriptor(descriptorRecord);
+
+    return {
+        query: { id: "query", vector: embedding.vector, tags, bpm: usable.bpm, key: usable.key },
+        descriptor: descriptorRecord
+    };
 }

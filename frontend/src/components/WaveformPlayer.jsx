@@ -12,7 +12,9 @@ function formatTime(seconds) {
   return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
 }
 
-function WaveformPlayer({ assetId, duration }) {
+// streamUrl: optional API path (used for evaluation query recordings);
+// defaults to the authenticated stream of a library asset.
+function WaveformPlayer({ assetId, duration, streamUrl }) {
   const containerRef = useRef(null);
   const wavesurferRef = useRef(null);
 
@@ -22,7 +24,8 @@ function WaveformPlayer({ assetId, duration }) {
   const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
-    if (!containerRef.current || !assetId) return;
+    const url = streamUrl || (assetId ? `/assets/${assetId}/stream` : null);
+    if (!containerRef.current || !url) return;
 
     // Audio is fetched through the authenticated stream endpoint
     // (the public /uploads folder no longer exists) and handed to
@@ -63,7 +66,7 @@ function WaveformPlayer({ assetId, duration }) {
     });
 
     api
-      .get(`/assets/${assetId}/stream`, {
+      .get(url, {
         responseType: "blob",
         signal: controller.signal
       })
@@ -87,7 +90,7 @@ function WaveformPlayer({ assetId, duration }) {
       setIsPlaying(false);
       setCurrentTime(0);
     };
-  }, [assetId]);
+  }, [assetId, streamUrl]);
 
   function togglePlayback() {
     if (!wavesurferRef.current || !isReady) return;

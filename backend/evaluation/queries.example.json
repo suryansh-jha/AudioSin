@@ -1,0 +1,13 @@
+[
+  {
+    "id": "q01",
+    "assetId": "PASTE-A-SAMPLE-ID-FROM-library.csv",
+    "note": "Drum loop, ~120 BPM, dark mood"
+  },
+  {
+    "id": "q02",
+    "file": "queries/my_reference_loop.wav",
+    "tags": ["SOUND_SOURCE:drums", "FUNCTIONAL_ROLE:rhythm"],
+    "note": "External reference recording, not in the library"
+  }
+]

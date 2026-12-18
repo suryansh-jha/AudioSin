@@ -1,0 +1,4 @@
+sample_id,title,reference_bpm,reference_key,filename_bpm_hint,filename_key_hint,notes
+PASTE-SAMPLE-ID,Drum loop 128,128,none,128,,no pitched content
+PASTE-SAMPLE-ID,Pad A minor,none,A:minor,,A:minor,sustained pad without beat
+PASTE-SAMPLE-ID,Bass loop,95,F:minor,95,F:minor,checked by ear against a tuner

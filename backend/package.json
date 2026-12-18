@@ -10,7 +10,13 @@
     "test:python": "ai/venv/bin/python -m unittest discover -s ai/tests",
     "test:e2e": "node test-e2e/api.e2e.mjs",
     "assets:hashes": "node scripts/backfillContentHashes.js",
-    "analysis:backfill": "node scripts/backfillDescriptors.js"
+    "analysis:backfill": "node scripts/backfillDescriptors.js",
+    "eval:library": "node scripts/evaluation/exportLibrary.js",
+    "eval:pool": "node scripts/evaluation/buildPool.js",
+    "eval:retrieval": "node scripts/evaluation/evaluateRetrieval.js",
+    "eval:descriptors": "node scripts/evaluation/evaluateDescriptors.js",
+    "eval:benchmark": "node scripts/evaluation/benchmark.js",
+    "assets:import": "node scripts/importSamples.js"
   },
   "keywords": [],
   "author": "",
@@ -27,7 +33,6 @@
     "multer": "^2.2.0",
     "pg": "^8.21.0",
     "pgvector": "^0.3.0",
-    "prisma": "^6.19.3",
     "uuid": "^14.0.0",
     "validator": "^13.15.35"
   },
@@ -35,6 +40,7 @@
   "devDependencies": {
     "eslint": "^10.5.0",
     "nodemon": "^3.1.14",
-    "prettier": "^3.8.4"
+    "prettier": "^3.8.4",
+    "prisma": "^6.19.3"
   }
 }

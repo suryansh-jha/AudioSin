@@ -7,6 +7,7 @@ import Upload from "./pages/Upload";
 import Assets from "./pages/Assets";
 import Search from "./pages/Search";
 import Admin from "./pages/Admin";
+import Judge from "./pages/Judge";
 import AppShell from "./components/AppShell";
 
 function ProtectedRoute({ children }) {
@@ -70,6 +71,15 @@ function App() {
           element={
             <ProtectedRoute>
               <Admin />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/judge"
+          element={
+            <ProtectedRoute>
+              <Judge />
             </ProtectedRoute>
           }
         />
