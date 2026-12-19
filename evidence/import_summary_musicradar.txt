@@ -1,0 +1,5 @@
+MusicRadar assets: 205
+With embedding: 205
+With tags: 205
+Tempo status: { UNRELIABLE: 36, NOT_APPLICABLE: 140, AVAILABLE: 29 }
+Key status: { AVAILABLE: 177, UNRELIABLE: 28 }

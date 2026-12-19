@@ -1,0 +1,112 @@
+[
+  {
+    "id": "q01",
+    "assetId": "3822e7a8-b29a-498f-8c18-69ca0b5f8641",
+    "note": "Drum loop - Jungle BeatA 158 01"
+  },
+  {
+    "id": "q02",
+    "assetId": "6e4a2107-f289-4830-a273-5cdfd740729d",
+    "note": "Drum loop - Jungle BeatB 160 01"
+  },
+  {
+    "id": "q03",
+    "assetId": "6185f90d-d2f7-4701-90ee-a5fa1ec5aa42",
+    "note": "Drum loop - Jungle BeatC 164 01"
+  },
+  {
+    "id": "q04",
+    "assetId": "cf6aed51-976b-4ccc-8b15-fbdca8562710",
+    "note": "Drum loop - Jungle BeatD 166 01"
+  },
+  {
+    "id": "q05",
+    "assetId": "c6fd6817-25cd-4eb2-8353-67e6ae1b766d",
+    "note": "Drum loop - Jungle BeatA 168 01"
+  },
+  {
+    "id": "q06",
+    "assetId": "85bc5d6d-c6d6-42d4-a671-52faf5c1946b",
+    "note": "Drum loop - Jungle BeatB 170 01"
+  },
+  {
+    "id": "q07",
+    "assetId": "9b999cef-cf73-4b10-9b7f-013999726c4b",
+    "note": "Drum loop - Jungle BeatC 172 01"
+  },
+  {
+    "id": "q08",
+    "assetId": "87922586-a93a-4272-8253-5afd515c3c01",
+    "note": "Bass loop - Jungle BassA 158 Bmin"
+  },
+  {
+    "id": "q09",
+    "assetId": "23facf80-4e97-4101-9775-1022561f61d3",
+    "note": "Bass loop - Jungle BassB 160 D"
+  },
+  {
+    "id": "q10",
+    "assetId": "d339d6c0-978c-4bca-8447-fbd200f1dab7",
+    "note": "Bass loop - Jungle BassC 164 A"
+  },
+  {
+    "id": "q11",
+    "assetId": "6ae07469-6fb6-4053-b410-4aaa2fd2c520",
+    "note": "Bass loop - Jungle BassD 166 Cmin"
+  },
+  {
+    "id": "q12",
+    "assetId": "205a7e09-1af1-4b67-b987-b3f4d4853de0",
+    "note": "Bass loop - Jungle BassA 168 C"
+  },
+  {
+    "id": "q13",
+    "assetId": "3e3f82fe-4dfa-46f6-af31-14170396ee02",
+    "note": "Bass loop - Jungle BassB 170 D"
+  },
+  {
+    "id": "q14",
+    "assetId": "07fd13eb-383f-447d-a4f8-8fb3a1daa5ba",
+    "note": "Bass loop - Jungle BassC 172 C"
+  },
+  {
+    "id": "q15",
+    "assetId": "a31131a5-7c60-49da-a20c-03446fd94a74",
+    "note": "Bass one-shot - Jungle BassA Multi A0"
+  },
+  {
+    "id": "q16",
+    "assetId": "7c9808a8-ce23-45f8-8f03-ffb4ddfb7023",
+    "note": "Bass one-shot - Jungle BassB Multi B0"
+  },
+  {
+    "id": "q17",
+    "assetId": "e02a50c7-a6dc-47e5-9d3a-0802c08fcf45",
+    "note": "Bass one-shot - Jungle BassC Multi C0"
+  },
+  {
+    "id": "q18",
+    "assetId": "32d36885-8a73-4e10-a9d6-bc6aae6cfabe",
+    "note": "Bass one-shot - Jungle BassD Multi C2"
+  },
+  {
+    "id": "q19",
+    "assetId": "f07d77e4-cf32-4b56-afef-bbb704dd6ca2",
+    "note": "Synth one-shot - Jungle EmmPad Amin9"
+  },
+  {
+    "id": "q20",
+    "assetId": "b51999b2-ef43-4a57-80b4-25305a079362",
+    "note": "Synth one-shot - Jungle JayPad Emin7"
+  },
+  {
+    "id": "q21",
+    "assetId": "ab5ace13-c5c5-4dc2-bd75-aa15c69e61b3",
+    "note": "Synth one-shot - Jungle OccentPad Gmin7"
+  },
+  {
+    "id": "q22",
+    "assetId": "8e541716-fef7-42ab-8551-60492d84301e",
+    "note": "Synth one-shot - Jungle WaveStrings C9"
+  }
+]
