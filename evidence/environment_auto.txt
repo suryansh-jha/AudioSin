@@ -1,0 +1,13 @@
+commit: 4135958 (feature/p02-secure-uploads)
+uncommitted files: 33
+os: Linux 6.8.0-1073-azure x86_64
+cpu: AMD EPYC 7763 64-Core Processor x2
+memory: 7.8Gi
+node: v22.16.0  npm: 10.9.2
+python (analysis): Python 3.14.10
+ffmpeg: ffmpeg version 5.1.9-0+deb12u1
+torch/torchvggish: installed, torch 2.12.1+cu130
+essentia: installed 2.1-beta6-dev
+AUDIOSIN_ANALYSIS_MOCK in shell: not set
+AUDIOSIN_ANALYSIS_MOCK in backend/.env: not set
+AUDIOSIN_DISABLE_ESSENTIA: not set

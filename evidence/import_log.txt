@@ -1,0 +1,154 @@
+
+> backend@1.0.0 assets:import
+> node scripts/importSamples.js --dir evaluation/library/raw/_import --user test@gmail.com --csv evaluation/library/import.csv
+
+142 audio file(s) in evaluation/library/raw/_import
+[   INFO   ] MusicExtractorSVM: no classifier models were configured by default
+[analysis_worker] VGGISH_TORCHVGGISH loaded in 87510 ms; descriptors: essentia
+[Analysis] Worker ready in 87510 ms (model=VGGISH_TORCHVGGISH, descriptors=essentia)
+Analysis: model=VGGISH_TORCHVGGISH, descriptors=essentia
+
+[1/142] P1-0002 808 style bass 1.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[2/142] P1-0003 808 style bass 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[3/142] P1-0004 808 style bass 3.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[4/142] P1-0005 808 style bass 4.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[5/142] P1-0006 dread 1.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[6/142] P1-0007 dread 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[7/142] P1-0008 percussive 1.wav  OK  tempo=UNRELIABLE 103.4  key=AVAILABLE C minor  tags=3
+[8/142] P1-0009 percussive 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[9/142] P1-0010 reese 1.wav  OK  tempo=UNRELIABLE 110.0  key=AVAILABLE C major  tags=3
+[10/142] P1-0011 reese 2.wav  OK  tempo=UNRELIABLE 110.6  key=AVAILABLE C major  tags=3
+[11/142] P1-0012 amen ringmodule.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE G# minor  tags=3
+[12/142] P1-0013 amen.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A# major  tags=3
+[13/142] P1-0014 apache.wav  OK  tempo=UNRELIABLE 110.0  key=AVAILABLE D# major  tags=3
+[14/142] P1-0015 assembly line.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[15/142] P1-0016 both eyes open.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[16/142] P1-0017 hot pants ringmodule.wav  OK  tempo=NOT_APPLICABLE  key=UNRELIABLE A minor  tags=3
+[17/142] P1-0018 sesame street.wav  OK  tempo=NOT_APPLICABLE  key=UNRELIABLE C major  tags=3
+[18/142] P1-0019 sweet pea.wav  OK  tempo=NOT_APPLICABLE  key=UNRELIABLE F minor  tags=3
+[19/142] P1-0020 think 1.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE D# minor  tags=3
+[20/142] P1-0021 think 2.wav  OK  tempo=UNRELIABLE 108.8  key=AVAILABLE D# minor  tags=3
+[21/142] P1-0022 chord 1.wav  OK  tempo=AVAILABLE 163.4  key=AVAILABLE F minor  tags=2
+[22/142] P1-0023 chord 10.wav  OK  tempo=AVAILABLE 87.8  key=AVAILABLE C# major  tags=2
+[23/142] P1-0024 chord 11.wav  OK  tempo=AVAILABLE 144.4  key=AVAILABLE F major  tags=2
+[24/142] P1-0025 chord 12.wav  OK  tempo=AVAILABLE 144.5  key=AVAILABLE F major  tags=2
+[25/142] P1-0026 chord 13.wav  OK  tempo=AVAILABLE 184.6  key=AVAILABLE D minor  tags=2
+[26/142] P1-0027 chord 14.wav  OK  tempo=AVAILABLE 115.7  key=AVAILABLE D minor  tags=2
+[27/142] P1-0028 chord 2.wav  OK  tempo=AVAILABLE 116.9  key=AVAILABLE G major  tags=2
+[28/142] P1-0029 chord 3.wav  OK  tempo=AVAILABLE 103.0  key=AVAILABLE C major  tags=2
+[29/142] P1-0030 chord 4.wav  OK  tempo=AVAILABLE 113.6  key=AVAILABLE F major  tags=2
+[30/142] P1-0031 chord 5.wav  OK  tempo=AVAILABLE 96.9  key=AVAILABLE F minor  tags=2
+[31/142] P1-0032 chord 6.wav  OK  tempo=AVAILABLE 88.3  key=AVAILABLE D# minor  tags=2
+[32/142] P1-0033 chord 7.wav  OK  tempo=AVAILABLE 116.8  key=AVAILABLE E minor  tags=2
+[33/142] P1-0034 chord 8.wav  OK  tempo=AVAILABLE 93.6  key=AVAILABLE E minor  tags=2
+[34/142] P1-0035 chord 9.wav  OK  tempo=AVAILABLE 103.2  key=AVAILABLE C# major  tags=2
+[35/142] P1-0038 fx 1.wav  OK  tempo=UNRELIABLE 101.8  key=AVAILABLE C major  tags=2
+[36/142] P1-0039 fx 10.wav  OK  tempo=AVAILABLE 164.5  key=AVAILABLE D major  tags=2
+[37/142] P1-0040 fx 2.wav  OK  tempo=UNRELIABLE 147.7  key=AVAILABLE C major  tags=2
+[38/142] P1-0041 fx 3.wav  OK  tempo=UNRELIABLE 99.9  key=AVAILABLE C minor  tags=2
+[39/142] P1-0042 fx 4.wav  OK  tempo=NOT_APPLICABLE  key=UNRELIABLE B minor  tags=2
+[40/142] P1-0043 fx 5.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=2
+[41/142] P1-0044 fx 6.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=2
+[42/142] P1-0045 fx 7.wav  OK  tempo=UNRELIABLE 119.8  key=AVAILABLE C minor  tags=2
+[43/142] P1-0046 fx 8.wav  OK  tempo=NOT_APPLICABLE  key=UNRELIABLE G major  tags=2
+[44/142] P1-0047 fx 9.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE F major  tags=2
+[45/142] P1-0050 piano chord 1.wav  OK  tempo=UNRELIABLE 172.3  key=AVAILABLE C major  tags=3
+[46/142] P1-0051 piano chord 2.wav  OK  tempo=UNRELIABLE 120.2  key=AVAILABLE A minor  tags=3
+[47/142] P1-0052 piano chord 3.wav  OK  tempo=UNRELIABLE 84.7  key=AVAILABLE F minor  tags=3
+[48/142] P1-0053 piano chord 4.wav  OK  tempo=UNRELIABLE 136.0  key=AVAILABLE F major  tags=3
+[49/142] P1-0054 piano chord 5.wav  OK  tempo=UNRELIABLE 161.5  key=AVAILABLE F minor  tags=3
+[50/142] P1-0055 piano.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE G# major  tags=2
+[51/142] P1-0056 rhodes chord 1.wav  OK  tempo=UNRELIABLE 110.6  key=AVAILABLE F minor  tags=3
+[52/142] P1-0057 rhodes chord 2.wav  OK  tempo=UNRELIABLE 122.7  key=AVAILABLE F minor  tags=3
+[53/142] P1-0058 rhodes chord 3.wav  OK  tempo=AVAILABLE 140.4  key=AVAILABLE F major  tags=3
+[54/142] P1-0059 rhodes chord 4.wav  OK  tempo=AVAILABLE 128.4  key=AVAILABLE F minor  tags=3
+[55/142] P1-0060 rhodes.wav  OK  tempo=UNRELIABLE 155.4  key=AVAILABLE F major  tags=2
+[56/142] P1-0061 bleep.wav  OK  tempo=NOT_APPLICABLE  key=NOT_APPLICABLE  tags=3
+[57/142] P1-0062 piano + string.wav  OK  tempo=AVAILABLE 99.0  key=AVAILABLE C minor  tags=5
+[58/142] P1-0063 rave synth 2.wav  OK  tempo=UNRELIABLE 118.1  key=AVAILABLE A# major  tags=3
+[59/142] P1-0064 rave synth 3.wav  OK  tempo=UNRELIABLE 144.0  key=AVAILABLE C major  tags=3
+[60/142] P1-0065 rave synth 4.wav  OK  tempo=UNRELIABLE 94.5  key=AVAILABLE C minor  tags=3
+[61/142] P1-0066 rave synth 5.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[62/142] P1-0067 rave synth 6.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[63/142] P1-0068 rave synth.wav  OK  tempo=UNRELIABLE 133.2  key=AVAILABLE F major  tags=3
+[64/142] P1-0069 stab 1.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A major  tags=3
+[65/142] P1-0070 stab 10.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE F# minor  tags=3
+[66/142] P1-0071 stab 11.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[67/142] P1-0072 stab 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A minor  tags=3
+[68/142] P1-0073 stab 3.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE F minor  tags=3
+[69/142] P1-0074 stab 4.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A minor  tags=3
+[70/142] P1-0075 stab 5.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE F major  tags=3
+[71/142] P1-0076 stab 6.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A minor  tags=3
+[72/142] P1-0077 stab 7.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C# major  tags=3
+[73/142] P1-0078 stab 8.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C# major  tags=3
+[74/142] P1-0079 stab 9.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C# major  tags=3
+[75/142] P1-0080 wonky synth.wav  OK  tempo=UNRELIABLE 161.5  key=AVAILABLE F minor  tags=3
+[76/142] P2-0004 808 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[77/142] P2-0005 808 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[78/142] P2-0006 808 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[79/142] P2-0007 808 4 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[80/142] P2-0008 Bass Stab 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=4
+[81/142] P2-0009 Bass Stab 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=4
+[82/142] P2-0010 Dread Bass 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[83/142] P2-0011 Dread Bass 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[84/142] P2-0012 Reese Bass 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 79.8  key=AVAILABLE C major  tags=3
+[85/142] P2-0013 Reese Bass 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 164.1  key=AVAILABLE F major  tags=3
+[86/142] P2-0014 Amen 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 78.6  key=AVAILABLE D# minor  tags=3
+[87/142] P2-0015 Amen 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 82.7  key=UNRELIABLE A# major  tags=3
+[88/142] P2-0016 Amen 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 111.2  key=UNRELIABLE A# minor  tags=3
+[89/142] P2-0017 Do the Do Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[90/142] P2-0018 Funky Drummer Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 82.9  key=AVAILABLE A minor  tags=3
+[91/142] P2-0019 NT Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 164.6  key=UNRELIABLE C minor  tags=3
+[92/142] P2-0020 Ode to Billie Joe Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 112.4  key=AVAILABLE F major  tags=3
+[93/142] P2-0021 Scorpio Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 128.7  key=AVAILABLE G# minor  tags=3
+[94/142] P2-0022 Sesame Street Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 163.2  key=UNRELIABLE F major  tags=3
+[95/142] P2-0023 Think Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE D# major  tags=3
+[96/142] P2-0024 Chord 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 108.1  key=AVAILABLE A major  tags=2
+[97/142] P2-0025 Chord 10 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 95.1  key=AVAILABLE G major  tags=2
+[98/142] P2-0026 Chord 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 99.0  key=AVAILABLE E minor  tags=2
+[99/142] P2-0027 Chord 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 99.5  key=AVAILABLE A minor  tags=2
+[100/142] P2-0028 Chord 4 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 129.4  key=AVAILABLE G minor  tags=2
+[101/142] P2-0029 Chord 5 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 124.8  key=AVAILABLE C major  tags=2
+[102/142] P2-0030 Chord 6 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 135.8  key=AVAILABLE C major  tags=2
+[103/142] P2-0031 Chord 7 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 147.7  key=AVAILABLE E minor  tags=2
+[104/142] P2-0032 Chord 8 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 121.6  key=AVAILABLE G# major  tags=2
+[105/142] P2-0033 Chord 9 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 70.3  key=AVAILABLE F major  tags=2
+[106/142] P2-0034 FX 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 133.0  key=AVAILABLE F minor  tags=2
+[107/142] P2-0035 FX 10 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 178.2  key=AVAILABLE C major  tags=2
+[108/142] P2-0036 FX 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 115.7  key=AVAILABLE E minor  tags=2
+[109/142] P2-0037 FX 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 128.6  key=UNRELIABLE F minor  tags=2
+[110/142] P2-0038 FX 4 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 96.0  key=AVAILABLE E minor  tags=2
+[111/142] P2-0039 FX 5 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=UNRELIABLE D major  tags=2
+[112/142] P2-0040 FX 6 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 96.0  key=AVAILABLE D minor  tags=2
+[113/142] P2-0041 FX 7 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 108.7  key=AVAILABLE G major  tags=2
+[114/142] P2-0042 FX 8 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 105.8  key=AVAILABLE C major  tags=2
+[115/142] P2-0043 FX 9 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 90.4  key=AVAILABLE C major  tags=2
+[116/142] P2-0044 Piano 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 166.7  key=AVAILABLE D minor  tags=2
+[117/142] P2-0045 Piano 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 128.0  key=AVAILABLE G major  tags=2
+[118/142] P2-0046 Piano 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 178.2  key=AVAILABLE C major  tags=2
+[119/142] P2-0047 Piano 4 Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 120.8  key=AVAILABLE D minor  tags=2
+[120/142] P2-0048 Rhodes 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 124.0  key=AVAILABLE A minor  tags=2
+[121/142] P2-0049 Rhodes 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 138.9  key=AVAILABLE F major  tags=2
+[122/142] P2-0050 Rhodes 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 143.6  key=AVAILABLE F major  tags=2
+[123/142] P2-0051 Rhodes 4 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 111.2  key=AVAILABLE F major  tags=2
+[124/142] P2-0052 Vibes 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 155.4  key=AVAILABLE F major  tags=2
+[125/142] P2-0053 Vibes 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=AVAILABLE 184.6  key=AVAILABLE F major  tags=2
+[126/142] P2-0054 Bleep 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=NOT_APPLICABLE  tags=3
+[127/142] P2-0055 Bleep 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[128/142] P2-0056 Conga Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C# major  tags=4
+[129/142] P2-0057 Hoover 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A major  tags=3
+[130/142] P2-0058 Hoover 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE D major  tags=3
+[131/142] P2-0059 Hoover 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A minor  tags=3
+[132/142] P2-0060 Logdrum Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A# minor  tags=3
+[133/142] P2-0061 Piano One Note Gremino Jungle Samplepack vol 2.wav  OK  tempo=UNRELIABLE 184.6  key=UNRELIABLE C minor  tags=4
+[134/142] P2-0062 Rave Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C major  tags=3
+[135/142] P2-0063 Stab 1 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE F# major  tags=3
+[136/142] P2-0064 Stab 2 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE B minor  tags=3
+[137/142] P2-0065 Stab 3 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE G# major  tags=3
+[138/142] P2-0066 Stab 4 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE F minor  tags=3
+[139/142] P2-0067 Stab 5 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE C minor  tags=3
+[140/142] P2-0068 Stab 6 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A major  tags=3
+[141/142] P2-0069 Stab 7 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE D minor  tags=3
+[142/142] P2-0070 Stab 8 Gremino Jungle Samplepack vol 2.wav  OK  tempo=NOT_APPLICABLE  key=AVAILABLE A# major  tags=3
+
+Imported 142, duplicates skipped 0, failed 0.

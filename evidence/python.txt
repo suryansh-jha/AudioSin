@@ -1,0 +1,10 @@
+
+> backend@1.0.0 test:python
+> ai/venv/bin/python -m unittest discover -s ai/tests
+
+[   INFO   ] MusicExtractorSVM: no classifier models were configured by default
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 2.670s
+
+OK

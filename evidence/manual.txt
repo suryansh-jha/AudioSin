@@ -1,0 +1,15 @@
+{
+  "actionType": "DOWNLOAD",
+  "activityContext": "Downloaded audio asset: BR check"
+}
+tags, descriptor rows: 0 0
+stream after delete: HTTP 404
+
+BR-08.2 PASS: download logged (DOWNLOAD, 'Downloaded audio asset: BR check')
+BR-09.3 PASS: after delete, tag and descriptor rows 0 0, stream HTTP 404
+SR-09.2 PASS: registration limited to 10/h, then HTTP 429
+SR-03.2 PASS: non-admin token on /api/admin/logs -> HTTP 403
+BR-01.1 PASS: 3-character password rejected (HTTP 400)
+{"stringSku":"AS-AUD-2026-3E46C94F","licenseType":"CC0 1.0 Universal","duration":3,"sampleRate":44100,"bitDepth":16}
+BR-03.3 PASS: SKU format and default CC0 licence
+BR-04.1 PASS: duration 3 s, 44100 Hz, 16 bit match FFprobe

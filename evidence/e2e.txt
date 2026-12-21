@@ -1,0 +1,118 @@
+
+> backend@1.0.0 test:e2e
+> node test-e2e/api.e2e.mjs
+
+
+--- Server and public file exposure ---
+PASS backend health endpoint responds
+PASS public /uploads route is gone  (HTTP 404)
+PASS test accounts can log in
+
+--- Valid uploads (Batch 1) ---
+PASS valid WAV upload returns 201  (1410 ms)
+PASS response does not expose the storage path
+PASS response does not expose the raw embedding vector
+PASS response does not expose the content hash
+PASS second upload is fast (model already loaded)  (927 ms)
+PASS valid MP3 upload returns 201  (836 ms)
+PASS valid FLAC upload returns 201  (711 ms)
+PASS 0.3 s one-shot is accepted (padded for VGGish)
+PASS three simultaneous uploads all succeed
+
+--- Rejected uploads (Batch 1 + 2) ---
+PASS fake WAV is rejected  (HTTP 500)
+PASS unsupported extension is rejected with 400
+PASS MIME/extension mismatch is rejected with 400
+PASS one-character title is rejected with 400
+PASS upload without a file is rejected with 400
+PASS upload without a token is rejected with 401
+PASS identical file uploaded again is rejected with 409  (HTTP 409)
+PASS upload with an unknown tag is rejected with 400
+PASS free-text tags are rejected with 400
+PASS 4 tags in one category are rejected with 400
+PASS rejected uploads leave no files behind  (42 -> 42)
+
+--- Controlled vocabulary and tags (Batch 2) ---
+PASS vocabulary requires login
+PASS vocabulary has 4 categories and a limit of 3
+PASS upload stores the selected tags  (Drums, Rhythm / groove, Dark)
+PASS 3 tags in one category are accepted
+PASS filter: drums OR percussion returns all three  (E2E tagged drums calm | E2E tagged drums dark | E2E tagged percussion calm)
+PASS filter: drums AND calm returns only the matching asset  (E2E tagged drums calm)
+PASS filter: (drums OR percussion) AND dark  (E2E tagged drums dark)
+PASS search with an unknown tag returns 400
+PASS search with an invalid duration returns 400
+PASS owner can replace tags
+PASS another user cannot change tags (403)  (HTTP 403)
+PASS tag edit with 4 values in a category returns 400
+PASS tags can be cleared
+PASS library list includes tags
+
+--- Tempo and key descriptors (Batch 3) ---
+PASS 120 BPM loop: tempo AVAILABLE and within 2 BPM  (AVAILABLE 119.99 (essentia))
+PASS descriptor response hides internal error details
+PASS 90 BPM loop: tempo within 2 BPM  (90.04)
+PASS chord progression: key estimated as A minor  (AVAILABLE A minor (strength 0.8723))
+PASS 0.3 s one-shot: tempo and key NOT_APPLICABLE (no invented values)  (NOT_APPLICABLE/NOT_APPLICABLE)
+PASS BPM filter 115-125 finds only the 120 BPM loop  (E2E click loop 120)
+PASS BPM filter 130-140 finds nothing
+PASS key filter A minor finds the chord progression  (E2E WAV tone | E2E chords A minor)
+PASS invalid key filter returns 400
+PASS inverted BPM range returns 400
+
+--- Hybrid ranking R1-R4 (Batch 3) ---
+PASS all four modes return 200
+PASS all modes rank the same candidate pool  (candidates=33)
+PASS R1 results are ordered by raw acoustic (cosine) similarity
+PASS R1 score is the per-query normalised acoustic score (best = 1)
+PASS similarityScore keeps the raw cosine (backward compatible)
+PASS each mode reports exactly its signals
+PASS weights actually used always sum to 1
+PASS R4 uses tempo when both loops have a reliable BPM  (tempo=0)
+PASS missing signals are left out, not scored as 0
+PASS response includes the query's tags and descriptors
+PASS filters are applied before ranking  (2 candidates)
+PASS invalid mode returns 400
+PASS without mode the API keeps the old behaviour (R1, top 10)
+
+--- Similarity from an uploaded recording (Batch 3) ---
+PASS uploaded query returns ranked results  (HTTP 200)
+PASS query recording is analysed (tempo ~118 BPM)  (118.04)
+PASS the closest loop by tempo ranks first in R4  (E2E click loop 120 | E2E tagged drums dark | E2E click loop 90)
+PASS query recording is not added to the library
+PASS query recording file is deleted afterwards  (48 -> 48)
+PASS non-audio query file is rejected with 400  (HTTP 400)
+PASS rejected query file is deleted too
+PASS query without a file returns 400
+
+--- Authenticated streaming and download (Batch 1) ---
+PASS stream without a token is rejected with 401
+PASS signed-in user can stream library audio  (audio/wav)
+PASS streamed bytes match the uploaded file
+PASS stream is not cached
+PASS streaming an unknown asset returns 404
+PASS download works
+PASS download history loads
+PASS download history never contains password hashes
+
+--- Similarity (P01 regression) ---
+PASS similarity search respects topK=2
+PASS similarity results do not expose vectors or paths
+PASS similarity results include tags
+PASS invalid topK returns 400
+
+--- Ownership ---
+PASS another user cannot delete the asset (403)  (HTTP 403)
+PASS another user cannot edit the asset (403)  (HTTP 403)
+PASS owner can edit the title
+
+--- Login rate limiting ---
+PASS repeated failed logins are rate limited (429)
+PASS other accounts can still log in
+
+--- Cleanup ---
+PASS test assets deleted  (14/14)
+PASS deleted asset can no longer be streamed
+PASS a deleted file can be uploaded again (no stale duplicate)
+
+88/88 checks passed.

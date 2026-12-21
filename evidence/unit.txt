@@ -1,0 +1,598 @@
+
+> backend@1.0.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# [analysis_worker] MOCK embedding enabled. Do not use these results for evaluation.
+# [   INFO   ] MusicExtractorSVM: no classifier models were configured by default
+# [analysis_worker] MOCK_EMBEDDING loaded in 1210 ms; descriptors: essentia
+# [Analysis] Worker ready in 1210 ms (model=MOCK_EMBEDDING, descriptors=essentia)
+# Subtest: worker starts once and reports its model and descriptor backend
+ok 1 - worker starts once and reports its model and descriptor backend
+  ---
+  duration_ms: 1365.563276
+  type: 'test'
+  ...
+# Subtest: WAV, MP3 and FLAC all produce 128-dimensional embeddings
+ok 2 - WAV, MP3 and FLAC all produce 128-dimensional embeddings
+  ---
+  duration_ms: 1212.255583
+  type: 'test'
+  ...
+# Subtest: very short clips are padded and still embedded
+ok 3 - very short clips are padded and still embedded
+  ---
+  duration_ms: 162.655084
+  type: 'test'
+  ...
+# Subtest: the same file gives the same embedding
+ok 4 - the same file gives the same embedding
+  ---
+  duration_ms: 281.973024
+  type: 'test'
+  ...
+# Subtest: concurrent requests are queued and all succeed
+ok 5 - concurrent requests are queued and all succeed
+  ---
+  duration_ms: 933.861859
+  type: 'test'
+  ...
+# Subtest: analyzeAudio returns embedding and tempo/key in one request
+ok 6 - analyzeAudio returns embedding and tempo/key in one request
+  ---
+  duration_ms: 586.952619
+  type: 'test'
+  ...
+# Subtest: short one-shots get NOT_APPLICABLE tempo, not a made-up BPM
+ok 7 - short one-shots get NOT_APPLICABLE tempo, not a made-up BPM
+  ---
+  duration_ms: 186.507967
+  type: 'test'
+  ...
+# Subtest: a non-audio file is rejected without stopping the worker
+ok 8 - a non-audio file is rejected without stopping the worker
+  ---
+  duration_ms: 250.525006
+  type: 'test'
+  ...
+# Subtest: a missing file is rejected with an operation-specific message
+ok 9 - a missing file is rejected with an operation-specific message
+  ---
+  duration_ms: 2.305843
+  type: 'test'
+  ...
+# [analysis_worker] MOCK embedding enabled. Do not use these results for evaluation.
+# [   INFO   ] MusicExtractorSVM: no classifier models were configured by default
+# [analysis_worker] MOCK_EMBEDDING loaded in 1052 ms; descriptors: essentia
+# [Analysis] Worker ready in 1052 ms (model=MOCK_EMBEDDING, descriptors=essentia)
+# Subtest: the worker restarts automatically after it stops
+ok 10 - the worker restarts automatically after it stops
+  ---
+  duration_ms: 1381.345175
+  type: 'test'
+  ...
+# Subtest: CSV: quotes, commas, line breaks, CRLF and BOM
+ok 11 - CSV: quotes, commas, line breaks, CRLF and BOM
+  ---
+  duration_ms: 1.868597
+  type: 'test'
+  ...
+# Subtest: CSV: objects and round trip
+ok 12 - CSV: objects and round trip
+  ---
+  duration_ms: 0.842702
+  type: 'test'
+  ...
+# Subtest: gain is 2^rel - 1
+ok 13 - gain is 2^rel - 1
+  ---
+  duration_ms: 0.302695
+  type: 'test'
+  ...
+# Subtest: Precision@k counts relevance >= 1 and divides by k
+ok 14 - Precision@k counts relevance >= 1 and divides by k
+  ---
+  duration_ms: 0.204762
+  type: 'test'
+  ...
+# Subtest: DCG and NDCG match a hand calculation
+ok 15 - DCG and NDCG match a hand calculation
+  ---
+  duration_ms: 0.284211
+  type: 'test'
+  ...
+# Subtest: NDCG is 1 for the ideal order and null without relevant items
+ok 16 - NDCG is 1 for the ideal order and null without relevant items
+  ---
+  duration_ms: 0.19314
+  type: 'test'
+  ...
+# Subtest: relevant items that no system retrieved lower NDCG (IDCG uses all judgements)
+ok 17 - relevant items that no system retrieved lower NDCG (IDCG uses all judgements)
+  ---
+  duration_ms: 1.035403
+  type: 'test'
+  ...
+# Subtest: evaluateRanking treats unjudged results as 0 and counts them
+ok 18 - evaluateRanking treats unjudged results as 0 and counts them
+  ---
+  duration_ms: 0.334595
+  type: 'test'
+  ...
+# Subtest: mean, median and percentile
+ok 19 - mean, median and percentile
+  ---
+  duration_ms: 0.432157
+  type: 'test'
+  ...
+# Subtest: seeded random numbers are reproducible
+ok 20 - seeded random numbers are reproducible
+  ---
+  duration_ms: 0.447696
+  type: 'test'
+  ...
+# Subtest: paired comparison: wins/ties/losses and exact sign-flip p-value
+ok 21 - paired comparison: wins/ties/losses and exact sign-flip p-value
+  ---
+  duration_ms: 11.901089
+  type: 'test'
+  ...
+# Subtest: paired comparison: a consistent improvement is significant
+ok 22 - paired comparison: a consistent improvement is significant
+  ---
+  duration_ms: 25.560571
+  type: 'test'
+  ...
+# Subtest: paired comparison: identical systems give p = 1
+ok 23 - paired comparison: identical systems give p = 1
+  ---
+  duration_ms: 3.994715
+  type: 'test'
+  ...
+# Subtest: paired comparison uses Monte Carlo above 16 queries and stays reproducible
+ok 24 - paired comparison uses Monte Carlo above 16 queries and stays reproducible
+  ---
+  duration_ms: 107.796728
+  type: 'test'
+  ...
+# Subtest: tempo Accuracy 1 uses a 4 % tolerance
+ok 25 - tempo Accuracy 1 uses a 4 % tolerance
+  ---
+  duration_ms: 0.187921
+  type: 'test'
+  ...
+# Subtest: tempo Accuracy 2 accepts half, double and triple tempo
+ok 26 - tempo Accuracy 2 accepts half, double and triple tempo
+  ---
+  duration_ms: 0.16091
+  type: 'test'
+  ...
+# Subtest: key relations follow the MIREX / mir_eval definitions
+ok 27 - key relations follow the MIREX / mir_eval definitions
+  ---
+  duration_ms: 0.278199
+  type: 'test'
+  ...
+# Subtest: MIREX weighted key score
+ok 28 - MIREX weighted key score
+  ---
+  duration_ms: 0.123991
+  type: 'test'
+  ...
+# Subtest: BPM hints from typical pack filenames
+ok 29 - BPM hints from typical pack filenames
+  ---
+  duration_ms: 0.59487
+  type: 'test'
+  ...
+# Subtest: key hints: explicit mode, flats to sharps, bare tonic marked uncertain
+ok 30 - key hints: explicit mode, flats to sharps, bare tonic marked uncertain
+  ---
+  duration_ms: 0.291754
+  type: 'test'
+  ...
+# Subtest: R4 base weights are 0.50 / 0.20 / 0.15 / 0.15 and sum to 1
+ok 31 - R4 base weights are 0.50 / 0.20 / 0.15 / 0.15 and sum to 1
+  ---
+  duration_ms: 1.813795
+  type: 'test'
+  ...
+# Subtest: each mode adds exactly one signal to the previous mode
+ok 32 - each mode adds exactly one signal to the previous mode
+  ---
+  duration_ms: 0.268481
+  type: 'test'
+  ...
+# Subtest: parseRankingMode
+ok 33 - parseRankingMode
+  ---
+  duration_ms: 0.46069
+  type: 'test'
+  ...
+# Subtest: acoustic score is cosine clamped to [0, 1]
+ok 34 - acoustic score is cosine clamped to [0, 1]
+  ---
+  duration_ms: 0.218368
+  type: 'test'
+  ...
+# Subtest: context score is the Jaccard overlap, null without tags
+ok 35 - context score is the Jaccard overlap, null without tags
+  ---
+  duration_ms: 0.215141
+  type: 'test'
+  ...
+# Subtest: tempo score: equal = 1, 5 % off = 0.5, >= 10 % off = 0
+ok 36 - tempo score: equal = 1, 5 % off = 0.5, >= 10 % off = 0
+  ---
+  duration_ms: 0.199914
+  type: 'test'
+  ...
+# Subtest: tempo score treats half and double tempo as equivalent
+ok 37 - tempo score treats half and double tempo as equivalent
+  ---
+  duration_ms: 0.191738
+  type: 'test'
+  ...
+# Subtest: tempo score is null when a tempo is missing
+ok 38 - tempo score is null when a tempo is missing
+  ---
+  duration_ms: 0.136464
+  type: 'test'
+  ...
+# Subtest: R1 equals the acoustic score
+ok 39 - R1 equals the acoustic score
+  ---
+  duration_ms: 0.554595
+  type: 'test'
+  ...
+# Subtest: R4 combines all four signals with the base weights
+ok 40 - R4 combines all four signals with the base weights
+  ---
+  duration_ms: 0.516564
+  type: 'test'
+  ...
+# Subtest: missing signals are left out and the remaining weights renormalised
+ok 41 - missing signals are left out and the remaining weights renormalised
+  ---
+  duration_ms: 0.237463
+  type: 'test'
+  ...
+# Subtest: a missing signal is not a penalty: untagged beats mismatching tags
+ok 42 - a missing signal is not a penalty: untagged beats mismatching tags
+  ---
+  duration_ms: 1.112726
+  type: 'test'
+  ...
+# Subtest: R2 uses vggish:context = 0.5:0.2 (renormalised)
+ok 43 - R2 uses vggish:context = 0.5:0.2 (renormalised)
+  ---
+  duration_ms: 0.145441
+  type: 'test'
+  ...
+# Subtest: ranking sorts by score and breaks ties by acoustic score then id
+ok 44 - ranking sorts by score and breaks ties by acoustic score then id
+  ---
+  duration_ms: 10.881055
+  type: 'test'
+  ...
+# Subtest: ranking is deterministic
+ok 45 - ranking is deterministic
+  ---
+  duration_ms: 0.743758
+  type: 'test'
+  ...
+# Subtest: min-max normalisation maps best to 1 and worst to 0
+ok 46 - min-max normalisation maps best to 1 and worst to 0
+  ---
+  duration_ms: 0.226813
+  type: 'test'
+  ...
+# Subtest: R1 order is exactly the cosine order (normalisation is monotonic)
+ok 47 - R1 order is exactly the cosine order (normalisation is monotonic)
+  ---
+  duration_ms: 0.547703
+  type: 'test'
+  ...
+# Subtest: normalisation makes the 50 % acoustic weight effective with compressed VGGish scores
+ok 48 - normalisation makes the 50 % acoustic weight effective with compressed VGGish scores
+  ---
+  duration_ms: 0.34801
+  type: 'test'
+  ...
+# Subtest: parseKey accepts common spellings and converts flats to sharps
+ok 49 - parseKey accepts common spellings and converts flats to sharps
+  ---
+  duration_ms: 2.831604
+  type: 'test'
+  ...
+# Subtest: parseKey rejects invalid keys with 400
+ok 50 - parseKey rejects invalid keys with 400
+  ---
+  duration_ms: 0.459989
+  type: 'test'
+  ...
+# Subtest: same key scores 1.0
+ok 51 - same key scores 1.0
+  ---
+  duration_ms: 0.292816
+  type: 'test'
+  ...
+# Subtest: relative major/minor scores 0.8 in both directions
+ok 52 - relative major/minor scores 0.8 in both directions
+  ---
+  duration_ms: 0.157794
+  type: 'test'
+  ...
+# Subtest: circle-of-fifths neighbours (same mode) score 0.6
+ok 53 - circle-of-fifths neighbours (same mode) score 0.6
+  ---
+  duration_ms: 0.157053
+  type: 'test'
+  ...
+# Subtest: parallel major/minor scores 0.4
+ok 54 - parallel major/minor scores 0.4
+  ---
+  duration_ms: 0.131225
+  type: 'test'
+  ...
+# Subtest: unrelated keys score 0
+ok 55 - unrelated keys score 0
+  ---
+  duration_ms: 0.234738
+  type: 'test'
+  ...
+# Subtest: missing keys give null (signal unavailable, not 0)
+ok 56 - missing keys give null (signal unavailable, not 0)
+  ---
+  duration_ms: 0.133009
+  type: 'test'
+  ...
+# Subtest: the score is symmetric for all 24 x 24 key pairs
+ok 57 - the score is symmetric for all 24 x 24 key pairs
+  ---
+  duration_ms: 0.820992
+  type: 'test'
+  ...
+# Subtest: formatKey
+ok 58 - formatKey
+  ---
+  duration_ms: 0.403653
+  type: 'test'
+  ...
+# Subtest: empty filters give an empty where
+ok 59 - empty filters give an empty where
+  ---
+  duration_ms: 2.294712
+  type: 'test'
+  ...
+# Subtest: BPM range and key only match AVAILABLE descriptors
+ok 60 - BPM range and key only match AVAILABLE descriptors
+  ---
+  duration_ms: 0.482059
+  type: 'test'
+  ...
+# Subtest: title, duration and tag filters are combined with AND
+ok 61 - title, duration and tag filters are combined with AND
+  ---
+  duration_ms: 0.404425
+  type: 'test'
+  ...
+# Subtest: invalid filter values are rejected with 400
+ok 62 - invalid filter values are rejected with 400
+  ---
+  duration_ms: 0.629485
+  type: 'test'
+  ...
+# Subtest: descriptor record keeps valid worker output
+ok 63 - descriptor record keeps valid worker output
+  ---
+  duration_ms: 0.324526
+  type: 'test'
+  ...
+# Subtest: malformed worker output can never be stored as AVAILABLE
+ok 64 - malformed worker output can never be stored as AVAILABLE
+  ---
+  duration_ms: 0.202318
+  type: 'test'
+  ...
+# Subtest: only AVAILABLE descriptors are used for ranking
+ok 65 - only AVAILABLE descriptors are used for ranking
+  ---
+  duration_ms: 0.183382
+  type: 'test'
+  ...
+# Subtest: serialized descriptors hide error messages and add a key label
+ok 66 - serialized descriptors hide error messages and add a key label
+  ---
+  duration_ms: 0.26787
+  type: 'test'
+  ...
+# Subtest: serializer removes the storage path
+ok 67 - serializer removes the storage path
+  ---
+  duration_ms: 1.14659
+  type: 'test'
+  ...
+# Subtest: serializer removes the raw embedding vector but keeps metadata
+ok 68 - serializer removes the raw embedding vector but keeps metadata
+  ---
+  duration_ms: 0.87912
+  type: 'test'
+  ...
+# Subtest: serializer never returns a password hash
+ok 69 - serializer never returns a password hash
+  ---
+  duration_ms: 0.202518
+  type: 'test'
+  ...
+# Subtest: serializer converts BigInt size to string
+ok 70 - serializer converts BigInt size to string
+  ---
+  duration_ms: 0.283339
+  type: 'test'
+  ...
+# Subtest: serializer marks assets without an embedding
+ok 71 - serializer marks assets without an embedding
+  ---
+  duration_ms: 0.253003
+  type: 'test'
+  ...
+# Subtest: stored files inside the upload directory are accepted
+ok 72 - stored files inside the upload directory are accepted
+  ---
+  duration_ms: 0.302545
+  type: 'test'
+  ...
+# Subtest: path traversal outside the upload directory is rejected
+ok 73 - path traversal outside the upload directory is rejected
+  ---
+  duration_ms: 1.181886
+  type: 'test'
+  ...
+# Subtest: rate limiter allows requests up to the limit, then returns 429
+ok 74 - rate limiter allows requests up to the limit, then returns 429
+  ---
+  duration_ms: 0.444399
+  type: 'test'
+  ...
+# Subtest: rate limiter keys are independent
+ok 75 - rate limiter keys are independent
+  ---
+  duration_ms: 0.436815
+  type: 'test'
+  ...
+# Subtest: vocabulary has the four agreed categories
+ok 76 - vocabulary has the four agreed categories
+  ---
+  duration_ms: 1.760826
+  type: 'test'
+  ...
+# Subtest: vocabulary values are unique and safe to use as keys
+ok 77 - vocabulary values are unique and safe to use as keys
+  ---
+  duration_ms: 0.471961
+  type: 'test'
+  ...
+# Subtest: parseTagInput accepts empty values
+ok 78 - parseTagInput accepts empty values
+  ---
+  duration_ms: 0.301112
+  type: 'test'
+  ...
+# Subtest: parseTagInput accepts JSON (form field), arrays and comma lists (query)
+ok 79 - parseTagInput accepts JSON (form field), arrays and comma lists (query)
+  ---
+  duration_ms: 0.182211
+  type: 'test'
+  ...
+# Subtest: parseTagInput rejects malformed input with 400
+ok 80 - parseTagInput rejects malformed input with 400
+  ---
+  duration_ms: 0.773203
+  type: 'test'
+  ...
+# Subtest: validateTagKeys accepts known tags and removes duplicates
+ok 81 - validateTagKeys accepts known tags and removes duplicates
+  ---
+  duration_ms: 0.280203
+  type: 'test'
+  ...
+# Subtest: validateTagKeys rejects unknown categories and values (no free text)
+ok 82 - validateTagKeys rejects unknown categories and values (no free text)
+  ---
+  duration_ms: 0.335095
+  type: 'test'
+  ...
+# Subtest: validateTagKeys allows 3 tags per category but not 4
+ok 83 - validateTagKeys allows 3 tags per category but not 4
+  ---
+  duration_ms: 0.285202
+  type: 'test'
+  ...
+# Subtest: the 3-tag limit is per category
+ok 84 - the 3-tag limit is per category
+  ---
+  duration_ms: 1.247508
+  type: 'test'
+  ...
+# Subtest: search filters may use more than 3 values per category
+ok 85 - search filters may use more than 3 values per category
+  ---
+  duration_ms: 0.464697
+  type: 'test'
+  ...
+# Subtest: filter clauses: OR within a category, AND between categories
+ok 86 - filter clauses: OR within a category, AND between categories
+  ---
+  duration_ms: 0.297615
+  type: 'test'
+  ...
+# Subtest: asset tags are returned as a flat list in category order
+ok 87 - asset tags are returned as a flat list in category order
+  ---
+  duration_ms: 0.200394
+  type: 'test'
+  ...
+# Subtest: serializer returns tags and hides the content hash
+ok 88 - serializer returns tags and hides the content hash
+  ---
+  duration_ms: 0.186488
+  type: 'test'
+  ...
+# Subtest: uses five results by default
+ok 89 - uses five results by default
+  ---
+  duration_ms: 0.911851
+  type: 'test'
+  ...
+# Subtest: accepts ten results
+ok 90 - accepts ten results
+  ---
+  duration_ms: 0.17128
+  type: 'test'
+  ...
+# Subtest: accepts the maximum of 100
+ok 91 - accepts the maximum of 100
+  ---
+  duration_ms: 0.188181
+  type: 'test'
+  ...
+# Subtest: rejects zero
+ok 92 - rejects zero
+  ---
+  duration_ms: 0.269823
+  type: 'test'
+  ...
+# Subtest: rejects negative values
+ok 93 - rejects negative values
+  ---
+  duration_ms: 0.196477
+  type: 'test'
+  ...
+# Subtest: rejects non-numeric values
+ok 94 - rejects non-numeric values
+  ---
+  duration_ms: 0.15517
+  type: 'test'
+  ...
+# Subtest: rejects excessive values
+ok 95 - rejects excessive values
+  ---
+  duration_ms: 0.207186
+  type: 'test'
+  ...
+# Subtest: rejects fractional values
+ok 96 - rejects fractional values
+  ---
+  duration_ms: 0.141985
+  type: 'test'
+  ...
+1..96
+# tests 96
+# suites 0
+# pass 96
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7239.9605

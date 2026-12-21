@@ -1,0 +1,683 @@
+== IMPORTER ==
+// =====================================================
+// npm run assets:import -- --dir <folder> --user <email> [--csv <file>] [--dry-run]
+// -----------------------------------------------------
+// Bulk-imports WAV/MP3/FLAC files (e.g. the evaluation library) through
+// the SAME pipeline as the upload page: content validation, duplicate
+// check, metadata, VGGish embedding, tempo/key and tags. It bypasses
+// only HTTP and the upload rate limit (30 uploads / 10 min per user).
+//
+// --csv  optional file with columns: filename,title,tags
+//        tags = tag keys separated by spaces or "|", e.g.
+//        "SOUND_SOURCE:drums FUNCTIONAL_ROLE:rhythm MOOD:dark"
+//        Files not listed get the filename as title and no tags.
+// The source files are copied; the originals are not changed.
+// =====================================================
+
+import "dotenv/config";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+import prisma from "../src/config/prisma.js";
+import { UPLOAD_DIR } from "../src/config/paths.js";
+import { createAudioAsset } from "../src/services/asset.service.js";
+import { warmupAnalysisWorker, shutdownAnalysisWorker } from "../src/services/aiEmbedding.service.js";
+import { parseCsvObjects } from "../src/utils/csv.js";
+
+const ALLOWED = new Set([".wav", ".mp3", ".flac"]);
+const MAX_BYTES = Number(process.env.MAX_FILE_SIZE_MB || 50) * 1024 * 1024;
+
+function arg(name) {
+    const i = process.argv.indexOf(`--${name}`);
+    if (i === -1) return undefined;
+    const v = process.argv[i + 1];
+    return v === undefined || v.startsWith("--") ? true : v;
+}
+
+function fail(message) {
+    console.error(`ERROR: ${message}`);
+    process.exit(1);
+}
+
+const dir = arg("dir");
+const email = arg("user");
+const csvFile = arg("csv");
+const dryRun = Boolean(arg("dry-run"));
+
+if (typeof dir !== "string" || !fs.existsSync(dir)) fail("--dir <folder> is required and must exist.");
+if (typeof email !== "string") fail("--user <email> of an existing account is required.");
+
+const meta = new Map();
+if (typeof csvFile === "string") {
+    if (!fs.existsSync(csvFile)) fail(`CSV not found: ${csvFile}`);
+    for (const row of parseCsvObjects(fs.readFileSync(csvFile, "utf8"))) {
+        if (row.filename) meta.set(row.filename, row);
+    }
+}
+
+try {
+    const user = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } });
+    if (!user) fail(`No account with email ${email}.`);
+
+    const files = fs.readdirSync(dir)
+        .filter((f) => ALLOWED.has(path.extname(f).toLowerCase()))
+        .sort();
+    console.log(`${files.length} audio file(s) in ${dir}${dryRun ? " (dry run)" : ""}`);
+
+    if (!dryRun && files.length) {
+        const info = await warmupAnalysisWorker();
+        if (!info) fail("Analysis worker could not start.");
+        console.log(`Analysis: model=${info.model}, descriptors=${info.descriptorBackend}\n`);
+    }
+
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    const counts = { imported: 0, duplicate: 0, failed: 0 };
+
+    for (const [index, name] of files.entries()) {
+        const source = path.join(dir, name);
+        const row = meta.get(name) || {};
+        const title = (row.title || path.parse(name).name.replace(/[_-]+/g, " ")).trim().slice(0, 200);
+        const tags = (row.tags || "").split(/[\s|]+/).filter(Boolean);
+        const label = `[${index + 1}/${files.length}] ${name}`;
+
+        const size = fs.statSync(source).size;
+        if (size > MAX_BYTES) { console.log(`${label}  SKIPPED (larger than upload limit)`); counts.failed += 1; continue; }
+        if (dryRun) { console.log(`${label}  -> "${title}" ${tags.length} tag(s)`); continue; }
+
+        // Same storage naming as the upload middleware.
+        const stored = path.join(path.relative(process.cwd(), UPLOAD_DIR) || ".", `${crypto.randomUUID()}${path.extname(name).toLowerCase()}`);
+        fs.copyFileSync(source, stored);
+
+        try {
+            const asset = await createAudioAsset({
+                file: { path: stored, originalname: name, size },
+                title,
+                tags,
+                userId: user.id
+            });
+            const d = asset.descriptor;
+            console.log(`${label}  OK  tempo=${d?.tempoStatus}${d?.bpm ? ` ${d.bpm.toFixed(1)}` : ""}  key=${d?.keyStatus}${d?.keyTonic ? ` ${d.keyTonic} ${d.keyMode}` : ""}  tags=${tags.length}`);
+            counts.imported += 1;
+        } catch (error) {
+            fs.rmSync(stored, { force: true });
+            if (error.statusCode === 409) { console.log(`${label}  DUPLICATE (${error.message})`); counts.duplicate += 1; }
+            else { console.log(`${label}  FAILED (${error.message})`); counts.failed += 1; }
+        }
+    }
+
+    console.log(`\nImported ${counts.imported}, duplicates skipped ${counts.duplicate}, failed ${counts.failed}.`);
+} finally {
+    shutdownAnalysisWorker();
+    await prisma.$disconnect();
+}
+
+== VOCABULARY ==
+// =====================================================
+// Controlled contextual vocabulary (thesis Section 1.2)
+// -----------------------------------------------------
+// Four categories, chosen to answer different discovery
+// questions:
+//   SOUND_SOURCE     what produces the sound
+//   FUNCTIONAL_ROLE  how it is used in an arrangement
+//   GENRE_STYLE      broad musical setting
+//   MOOD             perceived character (subjective)
+//
+// Uploaders choose from these values only (no free text),
+// with at most MAX_TAGS_PER_CATEGORY values per category.
+// To change the vocabulary, edit this file and restart the
+// backend: new values are added to the database
+// automatically. Removed values stay in the database but
+// are no longer offered or accepted.
+// =====================================================
+
+export const MAX_TAGS_PER_CATEGORY = 3;
+
+export const TAG_CATEGORIES = [
+    { category: "SOUND_SOURCE", label: "Sound source" },
+    { category: "FUNCTIONAL_ROLE", label: "Functional role" },
+    { category: "GENRE_STYLE", label: "Genre / style" },
+    { category: "MOOD", label: "Mood" }
+];
+
+export const VOCABULARY = {
+    SOUND_SOURCE: [
+        ["drums", "Drums"],
+        ["percussion", "Percussion"],
+        ["bass", "Bass"],
+        ["guitar", "Guitar"],
+        ["keys", "Piano / keys"],
+        ["synth", "Synthesizer"],
+        ["strings", "Strings"],
+        ["winds", "Brass / woodwind"],
+        ["vocals", "Vocals"],
+        ["fx", "Sound effect / foley"]
+    ],
+    FUNCTIONAL_ROLE: [
+        ["rhythm", "Rhythm / groove"],
+        ["bassline", "Bassline"],
+        ["melody", "Melody"],
+        ["chords", "Chords / harmony"],
+        ["lead", "Lead"],
+        ["pad", "Pad"],
+        ["texture", "Texture / ambience"],
+        ["transition", "Transition / riser"],
+        ["hit", "One-shot hit"],
+        ["fill", "Fill / break"]
+    ],
+    GENRE_STYLE: [
+        ["hip_hop", "Hip hop"],
+        ["trap", "Trap"],
+        ["house", "House"],
+        ["techno", "Techno"],
+        ["drum_and_bass", "Drum and bass"],
+        ["pop", "Pop"],
+        ["rock", "Rock"],
+        ["ambient", "Ambient"],
+        ["cinematic", "Cinematic"],
+        ["lofi", "Lo-fi"]
+    ],
+    MOOD: [
+        ["dark", "Dark"],
+        ["bright", "Bright"],
+        ["energetic", "Energetic"],
+        ["calm", "Calm"],
+        ["aggressive", "Aggressive"],
+        ["melancholic", "Melancholic"],
+        ["uplifting", "Uplifting"],
+        ["tense", "Tense"],
+        ["dreamy", "Dreamy"],
+        ["warm", "Warm"]
+    ]
+};
+
+// Flat list of { key, category, value, label }, e.g. key "MOOD:dark".
+export const VOCABULARY_ENTRIES = TAG_CATEGORIES.flatMap(({ category }) =>
+    VOCABULARY[category].map(([value, label]) => ({
+        key: `${category}:${value}`,
+        category,
+        value,
+        label
+    }))
+);
+
+export const VOCABULARY_KEYS = new Set(VOCABULARY_ENTRIES.map((entry) => entry.key));
+
+== TAG UTILS ==
+// Pure helpers for contextual tags (no database access, unit-tested).
+// A tag is identified by a key "CATEGORY:value", e.g. "MOOD:dark".
+
+import {
+    MAX_TAGS_PER_CATEGORY,
+    VOCABULARY_KEYS,
+    TAG_CATEGORIES
+} from "../config/vocabulary.js";
+import { httpError } from "./httpError.js";
+
+const CATEGORY_ORDER = TAG_CATEGORIES.map((c) => c.category);
+const MAX_INPUT_TAGS = 50;
+
+// Accepts what the client may send:
+//  - undefined / "" / null         -> []
+//  - an array of keys              -> as is
+//  - a JSON string with an array   (multipart form field)
+//  - a comma-separated string      (query parameter)
+export function parseTagInput(raw) {
+    if (raw === undefined || raw === null || raw === "") {
+        return [];
+    }
+
+    let list = raw;
+
+    if (typeof raw === "string") {
+        const text = raw.trim();
+
+        if (text.startsWith("[")) {
+            try {
+                list = JSON.parse(text);
+            } catch {
+                throw httpError(400, "Tags must be a JSON array of tag keys.");
+            }
+        } else {
+            list = text.split(",");
+        }
+    }
+
+    if (!Array.isArray(list)) {
+        throw httpError(400, "Tags must be a list of tag keys.");
+    }
+
+    if (list.length > MAX_INPUT_TAGS) {
+        throw httpError(400, "Too many tags.");
+    }
+
+    return list.map((item) => {
+        if (typeof item !== "string") {
+            throw httpError(400, "Each tag must be a text key such as MOOD:dark.");
+        }
+        return item.trim();
+    }).filter(Boolean);
+}
+
+// Groups keys by category: { MOOD: ["dark"], ... }
+export function groupTagKeys(keys) {
+    const groups = {};
+
+    for (const key of keys) {
+        const [category, value] = key.split(":");
+        (groups[category] ||= []).push(value);
+    }
+
+    return groups;
+}
+
+// Checks keys against the vocabulary. Removes duplicates.
+// limitPerCategory=false is used for search filters (any number allowed).
+export function validateTagKeys(keys, { limitPerCategory = true } = {}) {
+    const unique = [...new Set(keys)];
+    const unknown = unique.filter((key) => !VOCABULARY_KEYS.has(key));
+
+    if (unknown.length > 0) {
+        throw httpError(400, `Unknown tag: ${unknown[0]}`);
+    }
+
+    if (limitPerCategory) {
+        for (const [category, values] of Object.entries(groupTagKeys(unique))) {
+            if (values.length > MAX_TAGS_PER_CATEGORY) {
+                throw httpError(
+                    400,
+                    `At most ${MAX_TAGS_PER_CATEGORY} tags can be selected for ${category}.`
+                );
+            }
+        }
+    }
+
+    return unique;
+}
+
+// Prisma "where" clauses for tag filtering:
+// OR within one category, AND between categories.
+// Example: drums OR percussion, AND dark
+export function buildTagFilterClauses(keys) {
+    return Object.entries(groupTagKeys(keys)).map(([category, values]) => ({
+        tags: {
+            some: {
+                tag: {
+                    category,
+                    value: { in: values }
+                }
+            }
+        }
+    }));
+}
+
+// Converts the Prisma include result into a simple sorted list.
+export function formatAssetTags(assetTags) {
+    return (assetTags || [])
+        .map(({ tag }) => ({
+            key: `${tag.category}:${tag.value}`,
+            category: tag.category,
+            value: tag.value,
+            label: tag.label
+        }))
+        .sort((a, b) =>
+            CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) ||
+            a.label.localeCompare(b.label)
+        );
+}
+
+== TAG SERVICE ==
+import prisma from "../config/prisma.js";
+import {
+    VOCABULARY_ENTRIES,
+    TAG_CATEGORIES,
+    MAX_TAGS_PER_CATEGORY
+} from "../config/vocabulary.js";
+
+// Adds new vocabulary values to context_tags and keeps labels up to date.
+// Called once at server start. Existing tag links are never removed.
+export async function syncVocabulary() {
+    await prisma.contextTag.createMany({
+        data: VOCABULARY_ENTRIES.map(({ category, value, label }) => ({
+            category,
+            value,
+            label
+        })),
+        skipDuplicates: true
+    });
+
+    for (const { category, value, label } of VOCABULARY_ENTRIES) {
+        await prisma.contextTag.updateMany({
+            where: { category, value, NOT: { label } },
+            data: { label }
+        });
+    }
+
+    return VOCABULARY_ENTRIES.length;
+}
+
+// Vocabulary in the shape the frontend needs.
+export function getVocabulary() {
+    return {
+        maxPerCategory: MAX_TAGS_PER_CATEGORY,
+        categories: TAG_CATEGORIES.map(({ category, label }) => ({
+            category,
+            label,
+            tags: VOCABULARY_ENTRIES
+                .filter((entry) => entry.category === category)
+                .map(({ key, value, label: tagLabel }) => ({ key, value, label: tagLabel }))
+        }))
+    };
+}
+
+// Resolves validated keys ("MOOD:dark") to context_tags ids.
+export async function findTagIds(keys, client = prisma) {
+    if (keys.length === 0) {
+        return [];
+    }
+
+    const pairs = keys.map((key) => {
+        const [category, value] = key.split(":");
+        return { category, value };
+    });
+
+    const tags = await client.contextTag.findMany({
+        where: { OR: pairs },
+        select: { id: true }
+    });
+
+    if (tags.length !== keys.length) {
+        throw new Error("Tag vocabulary is not synchronised. Restart the backend.");
+    }
+
+    return tags.map((tag) => tag.id);
+}
+
+== ASSET SERVICE EXPORTS ==
+33:function generateSku(sampleId) {
+39:async function findDuplicate(contentHash, client = prisma) {
+46:function duplicateError(existing) {
+54:export async function createAudioAsset({ file, title, userId, tags }) {
+140:export async function getUserAssets(userId) {
+152:export async function getAssetById(assetId, user) {
+174:export async function deleteAsset(assetId, user) {
+212:export async function searchAssets(user, rawFilters) {
+224:export async function updateAsset(assetId, user, updateData) {
+269:export async function setAssetTags(assetId, user, rawTags) {
+300:export async function getDownloadableAsset(assetId) {
+314:export async function getMyDownloadedAssets(userId) {
+
+== UPLOAD MIDDLEWARE ==
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+import crypto from "crypto";
+
+// Upload configuration
+const uploadDir = process.env.UPLOAD_DIR || "uploads";
+
+const maxFileSizeMb = Number(
+    process.env.MAX_FILE_SIZE_MB || 50
+);
+
+const maxFileSizeBytes =
+    maxFileSizeMb * 1024 * 1024;
+
+// Supported formats and their expected MIME types
+const allowedFormats = {
+    ".wav": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+    ],
+
+    ".mp3": [
+        "audio/mpeg",
+        "audio/mp3"
+    ],
+
+    ".flac": [
+        "audio/flac",
+        "audio/x-flac"
+    ]
+};
+
+// Ensure the upload directory exists
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, {
+        recursive: true
+    });
+}
+
+// Configure file storage
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, uploadDir);
+    },
+
+    filename: (req, file, cb) => {
+        const extension = path
+            .extname(file.originalname)
+            .toLowerCase();
+
+        // Generate a unique filename independent
+        // of the user-supplied filename.
+        const uniqueName =
+            `${crypto.randomUUID()}${extension}`;
+
+        cb(null, uniqueName);
+    }
+});
+
+// Validate declared file type
+function fileFilter(req, file, cb) {
+    const extension = path
+        .extname(file.originalname)
+        .toLowerCase();
+
+    const expectedMimeTypes = allowedFormats[extension];
+
+    // Reject unsupported extensions
+    if (!expectedMimeTypes) {
+        return cb(
+            new Error("Unsupported audio file extension."),
+            false
+        );
+    }
+
+    // Require MIME type to match the extension
+    if (!expectedMimeTypes.includes(file.mimetype)) {
+        return cb(
+            new Error(
+                "File MIME type does not match its extension."
+            ),
+            false
+        );
+    }
+
+    cb(null, true);
+}
+
+// Export upload middleware
+export const uploadAudio = multer({
+    storage,
+    fileFilter,
+
+    limits: {
+        fileSize: maxFileSizeBytes,
+        files: 1
+    }
+});
+
+== ASSET ROUTES ==
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+
+    return res.status(500).json({
+        message: "Audio upload could not be completed."
+    });
+}
+
+// Upload route.
+router.post(
+    "/upload",
+    authenticate,
+    uploadLimiter,
+    uploadAudio.single("audio"),
+    handleUploadError,
+    uploadAsset
+);
+
+// Batch 3: similarity search from an uploaded recording. The file is
+// analysed and deleted again; it is never added to the library.
+router.post(
+    "/similar/upload",
+    authenticate,
+    uploadLimiter,
+    uploadAudio.single("audio"),
+    handleUploadError,
+    getSimilarToRecording
+);
+
+// Existing asset routes.
+router.get("/", authenticate, listAssets);
+
+router.get(
+    "/search",
+    authenticate,
+    searchAssetList
+);
+
+router.get(
+    "/downloads/me",
+    authenticate,
+    listDownloadedAssets
+);
+
+router.get(
+    "/:id/download",
+    authenticate,
+    downloadAsset
+);
+
+// P02-B: authenticated audio preview (replaces public /uploads).
+router.get(
+    "/:id/stream",
+    authenticate,
+    streamAsset
+);
+
+router.get(
+    "/:id/similar",
+    authenticate,
+    getSimilarAssets
+);
+
+router.get(
+    "/:id",
+    authenticate,
+    getAsset
+);
+
+// Batch 2: replace the contextual tags of an asset (owner or admin).
+router.put(
+    "/:id/tags",
+    authenticate,
+    editAssetTags
+);
+
+router.patch(
+    "/:id",
+    authenticate,
+    editAsset
+);
+
+router.delete(
+    "/:id",
+    authenticate,
+    removeAsset
+);
+
+export default router;
+
+== MODELS ==
+model AudioAsset {
+  sampleId String @id @default(uuid())
+
+  stringSku String @unique
+
+  title String
+
+  originalFilename String
+
+  filePath String
+
+  fileSizeInBytes BigInt
+
+  duration Float
+
+  sampleRate Int
+
+  bitDepth Int
+
+  embedding Json?
+
+  // SHA-256 of the uploaded file, used to reject exact duplicates.
+  contentHash String?
+
+  licenseType String @default("CC0 1.0 Universal")
+
+  uploadedBy String
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [uploadedBy], references: [id], onDelete: Cascade)
+
+  downloads DownloadHistory[]
+
+  tags AssetTag[]
+
+  descriptor AudioDescriptor?
+
+  @@index([contentHash])
+  @@map("audio_assets")
+}
+model ContextTag {
+  id       String      @id @default(uuid())
+  category TagCategory
+  value    String
+  label    String
+
+  assets AssetTag[]
+
+  @@unique([category, value])
+  @@map("context_tags")
+}
+
+== CURRENT ASSETS ==
+22
+087d0d8f-6511-4551-abf5-6b6b72b4d9ef | lofi-drums | 2026-12-16T07:02:31.974Z
+90ce342c-e142-4ac1-b8a1-df8a0d7bb88e | violin loop | 2026-12-16T07:04:42.002Z
+8f691dc2-dfc3-4663-ab66-70599343fdc9 | synth_one_shot | 2026-11-23T17:44:08.406Z
+c48a8cbd-802a-4e03-a3ba-1f8b470fdd36 | sad-pad | 2026-12-16T07:06:24.063Z
+339cae8b-0da5-4fab-9f65-37cfe526b78e | synthoneshot | 2026-11-23T17:44:08.400Z
+cc97b9f8-4bef-4cbe-a0e5-410628b67109 | synth_one_shot | 2026-11-23T17:43:44.237Z
+61dc1aaa-5da0-4cc2-82a0-986cb84308b2 | synth_one_shot | 2026-11-23T17:44:08.400Z
+e9aec7c5-07ac-4ac7-8837-69d07f3b1374 | synth222 | 2026-11-23T17:54:52.886Z
+eddffa10-ba46-4df6-bccb-74c9e049f7d9 | chariot-vocal-rev | 2026-12-10T12:55:18.053Z
+33ff1bf0-07aa-41bd-be53-492ff5c90dfb | chariot-vocal-rev | 2026-12-10T12:55:19.737Z
+08cb3db4-715c-4e80-8e02-f49726653794 | testp02 | 2026-12-11T09:44:54.580Z
+b58c118f-33a3-41fb-a4a8-c09f9c7aa965 | test | 2026-12-11T09:59:07.389Z
+9a549634-47e5-45af-b3ad-a8efffdeb4ac | test | 2026-12-11T10:05:03.895Z
+82ab6eb5-17df-4e84-a118-0b0bfc329def | P02 Performance Test | 2026-12-13T14:06:03.924Z
+b4d79f1b-6046-4b7d-ae84-d6c8d2526839 | clap | 2026-12-18T11:08:04.191Z
+d02e9d9b-8f03-4b15-87ba-0611428c067e | test | 2026-12-14T05:59:12.407Z
+41c40606-3745-4541-9a99-e148c9a214e6 | atm_key_press | 2026-12-18T11:23:31.826Z
+e7aceb76-b78a-44cf-94ee-0cb4998c5507 | synth_one_shot | 2026-11-23T17:43:43.537Z
+b6223c86-d2f9-43c7-be13-ed6db73614e6 | P02 Upload Test | 2026-12-11T09:41:48.670Z
+b0e219ba-51df-465b-a4bd-3ef3f594a945 | test | 2026-12-11T09:59:10.546Z
+0cc75551-ac5f-4ff9-8270-cb06617c1104 | P02 Valid Upload Regression | 2026-12-13T14:02:53.878Z
+3d46a4bb-367a-49cd-9d6e-a47450f0fa58 | jerk-style-arpeggio | 2026-12-14T08:28:50.460Z

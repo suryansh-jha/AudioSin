@@ -5,7 +5,7 @@
 # Runs the automated tests and checks, gathers the evidence you have
 # already collected, and writes ONE report:
 #
-#     evidence/EVIDENCE_REPORT.md      <- upload this file to Copilot
+#     evidence/EVIDENCE_REPORT.md      <- generated evidence report
 #
 # Usage (from anywhere inside the repository):
 #     bash scripts/collect_evidence.sh                # everything
@@ -261,7 +261,7 @@ record SCREENSHOTS INFO "${shots:-0} image files in evidence/screenshots (15 nee
 {
   echo "# AudioSin evidence report"
   echo
-  echo "Upload this file to Copilot. It contains counts and summaries only; secrets are redacted."
+  echo "This report contains counts and summaries only; secrets are redacted."
   echo
   echo "## Summary"
   echo
@@ -283,4 +283,4 @@ record SCREENSHOTS INFO "${shots:-0} image files in evidence/screenshots (15 nee
 rm -f "$REPORT.body"
 echo
 echo "Report written: $REPORT"
-echo "Size: $(du -h "$REPORT" | cut -f1). Download it (right-click > Download) and upload it to Copilot."
+echo "Size: $(du -h "$REPORT" | cut -f1). Report written to evidence/."
