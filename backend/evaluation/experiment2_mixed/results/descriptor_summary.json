@@ -1,0 +1,228 @@
+{
+  "environment": {
+    "date": "2026-12-19T11:10:06.639Z",
+    "gitCommit": "4135958",
+    "node": "v22.16.0",
+    "platform": "Linux 6.8.0-1073-azure (x64)",
+    "cpu": "AMD EPYC 7763 64-Core Processor x2",
+    "memoryGb": 8,
+    "embeddingModel": null,
+    "descriptorBackend": null
+  },
+  "backends": [
+    "essentia"
+  ],
+  "tempo": {
+    "labelled": 112,
+    "statusCounts": {
+      "AVAILABLE": 0,
+      "UNRELIABLE": 32,
+      "NOT_APPLICABLE": 80,
+      "FAILED": 0
+    },
+    "reliable": {
+      "n": 0,
+      "acc1": null,
+      "acc2": null,
+      "medianAbsError": null
+    },
+    "allEstimates": {
+      "n": 32,
+      "acc1": 0.53125,
+      "acc2": 0.53125
+    },
+    "endToEnd": {
+      "acc1": 0,
+      "acc2": 0
+    },
+    "noneLabels": {
+      "n": 93,
+      "falseReliable": 0.3118279569892473
+    },
+    "thresholds": [
+      {
+        "threshold": 0,
+        "coverage": 1,
+        "accuracy": 0.53125,
+        "kept": 32,
+        "noneStillReliable": 0.3548387096774194
+      },
+      {
+        "threshold": 2.83,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.2903225806451613
+      },
+      {
+        "threshold": 2.891,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.24731182795698925
+      },
+      {
+        "threshold": 2.921,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.22580645161290322
+      },
+      {
+        "threshold": 3.048,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.1935483870967742
+      },
+      {
+        "threshold": 3.175,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.13978494623655913
+      },
+      {
+        "threshold": 3.269,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.10752688172043011
+      },
+      {
+        "threshold": 3.474,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.07526881720430108
+      },
+      {
+        "threshold": 3.632,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.043010752688172046
+      },
+      {
+        "threshold": 3.866,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0.010752688172043012
+      }
+    ]
+  },
+  "key": {
+    "labelled": 56,
+    "statusCounts": {
+      "AVAILABLE": 54,
+      "UNRELIABLE": 2,
+      "NOT_APPLICABLE": 0,
+      "FAILED": 0
+    },
+    "reliable": {
+      "n": 54,
+      "exact": 0.24074074074074073,
+      "mirex": 0.3518518518518518,
+      "relations": {
+        "same": 13,
+        "fifth": 2,
+        "relative": 4,
+        "parallel": 19,
+        "other": 16
+      }
+    },
+    "allEstimates": {
+      "n": 56,
+      "exact": 0.23214285714285715,
+      "mirex": 0.3446428571428571,
+      "relations": {
+        "same": 13,
+        "fifth": 2,
+        "relative": 5,
+        "parallel": 19,
+        "other": 17
+      }
+    },
+    "endToEnd": {
+      "exact": 0.23214285714285715
+    },
+    "noneLabels": {
+      "n": 56,
+      "falseReliable": 0.5892857142857143
+    },
+    "thresholds": [
+      {
+        "threshold": 0.229,
+        "coverage": 1,
+        "accuracy": 0.23214285714285715,
+        "kept": 56,
+        "noneStillReliable": 1
+      },
+      {
+        "threshold": 0.41,
+        "coverage": 0.9821428571428571,
+        "accuracy": 0.23636363636363636,
+        "kept": 55,
+        "noneStillReliable": 0.7857142857142857
+      },
+      {
+        "threshold": 0.497,
+        "coverage": 0.9642857142857143,
+        "accuracy": 0.24074074074074073,
+        "kept": 54,
+        "noneStillReliable": 0.6071428571428571
+      },
+      {
+        "threshold": 0.565,
+        "coverage": 0.9464285714285714,
+        "accuracy": 0.22641509433962265,
+        "kept": 53,
+        "noneStillReliable": 0.4107142857142857
+      },
+      {
+        "threshold": 0.653,
+        "coverage": 0.875,
+        "accuracy": 0.24489795918367346,
+        "kept": 49,
+        "noneStillReliable": 0.26785714285714285
+      },
+      {
+        "threshold": 0.725,
+        "coverage": 0.7857142857142857,
+        "accuracy": 0.2727272727272727,
+        "kept": 44,
+        "noneStillReliable": 0.14285714285714285
+      },
+      {
+        "threshold": 0.774,
+        "coverage": 0.625,
+        "accuracy": 0.34285714285714286,
+        "kept": 35,
+        "noneStillReliable": 0.08928571428571429
+      },
+      {
+        "threshold": 0.813,
+        "coverage": 0.44642857142857145,
+        "accuracy": 0.32,
+        "kept": 25,
+        "noneStillReliable": 0.05357142857142857
+      },
+      {
+        "threshold": 0.844,
+        "coverage": 0.21428571428571427,
+        "accuracy": 0.4166666666666667,
+        "kept": 12,
+        "noneStillReliable": 0.03571428571428571
+      },
+      {
+        "threshold": 0.924,
+        "coverage": 0,
+        "accuracy": null,
+        "kept": 0,
+        "noneStillReliable": 0
+      }
+    ]
+  },
+  "problems": []
+}

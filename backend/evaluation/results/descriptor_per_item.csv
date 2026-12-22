@@ -1,0 +1,370 @@
+sample_id,title,duration_s,tempo_status,bpm,tempo_confidence,key_status,key,key_strength,backend,reference_bpm,tempo_result,reference_key,key_result
+e7aceb76-b78a-44cf-94ee-0cb4998c5507,synth_one_shot,7.67,AVAILABLE,165.55,2.4701,AVAILABLE,C minor,0.8446,essentia,,,,
+cc97b9f8-4bef-4cbe-a0e5-410628b67109,synth_one_shot,7.67,AVAILABLE,165.55,2.4701,AVAILABLE,C minor,0.8446,essentia,,,,
+339cae8b-0da5-4fab-9f65-37cfe526b78e,synthoneshot,6.98,AVAILABLE,112.17,3.815,AVAILABLE,C minor,0.8429,essentia,,,,
+61dc1aaa-5da0-4cc2-82a0-986cb84308b2,synth_one_shot,7.67,AVAILABLE,165.55,2.4701,AVAILABLE,C minor,0.8446,essentia,,,,
+8f691dc2-dfc3-4663-ab66-70599343fdc9,synth_one_shot,7.67,AVAILABLE,165.55,2.4701,AVAILABLE,C minor,0.8446,essentia,,,,
+e9aec7c5-07ac-4ac7-8837-69d07f3b1374,synth222,6.98,AVAILABLE,112.13,3.7069,AVAILABLE,C major,0.8432,essentia,,,,
+eddffa10-ba46-4df6-bccb-74c9e049f7d9,chariot-vocal-rev,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+33ff1bf0-07aa-41bd-be53-492ff5c90dfb,chariot-vocal-rev,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+b6223c86-d2f9-43c7-be13-ed6db73614e6,P02 Upload Test,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+08cb3db4-715c-4e80-8e02-f49726653794,testp02,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+b58c118f-33a3-41fb-a4a8-c09f9c7aa965,test,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+b0e219ba-51df-465b-a4bd-3ef3f594a945,test,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+9a549634-47e5-45af-b3ad-a8efffdeb4ac,test,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+0cc75551-ac5f-4ff9-8270-cb06617c1104,P02 Valid Upload Regression,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+82ab6eb5-17df-4e84-a118-0b0bfc329def,P02 Performance Test,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+d02e9d9b-8f03-4b15-87ba-0611428c067e,test,14.77,UNRELIABLE,97.35,1.0542,AVAILABLE,F minor,0.5887,essentia,,,,
+3d46a4bb-367a-49cd-9d6e-a47450f0fa58,jerk-style-arpeggio,12.31,AVAILABLE,104,2.5032,AVAILABLE,E minor,0.7494,essentia,,,,
+087d0d8f-6511-4551-abf5-6b6b72b4d9ef,lofi-drums,2.82,NOT_APPLICABLE,,,AVAILABLE,F minor,0.6609,essentia,,,,
+90ce342c-e142-4ac1-b8a1-df8a0d7bb88e,violin loop,12.50,AVAILABLE,161.5,2.5319,AVAILABLE,C major,0.9041,essentia,,,,
+c48a8cbd-802a-4e03-a3ba-1f8b470fdd36,sad-pad,10.65,AVAILABLE,184.57,2.505,AVAILABLE,B minor,0.7477,essentia,,,,
+b4d79f1b-6046-4b7d-ae84-d6c8d2526839,clap,1.46,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7166,essentia,,,,
+41c40606-3745-4541-9a99-e148c9a214e6,atm_key_press,1.03,NOT_APPLICABLE,,,UNRELIABLE,F minor,0.4378,essentia,,,,
+22be493a-a837-4b4a-9dfc-fef9f6b067a3,808 style bass 1,2.40,NOT_APPLICABLE,,,AVAILABLE,C major,0.7837,essentia,,,,
+4b94f381-1be4-4e3d-a467-0efc348be720,808 style bass 2,2.38,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7726,essentia,,,,
+b2a49eba-bb08-4e7b-81df-8a739e2ecf0c,808 style bass 3,1.50,NOT_APPLICABLE,,,AVAILABLE,C minor,0.6055,essentia,,,,
+e18d3fc0-2a9a-49ca-af02-8b6f22a9aa21,808 style bass 4,2.76,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7401,essentia,,,,
+b57252b7-32b2-450e-af81-6b342f650d5d,dread 1,1.01,NOT_APPLICABLE,,,AVAILABLE,C major,0.7647,essentia,,,,
+1ec211ed-f763-49f3-8afc-567e879fadfb,dread 2,1.27,NOT_APPLICABLE,,,AVAILABLE,C major,0.7988,essentia,,,,
+4fbae184-d138-4708-9556-c9b5c8ede90f,percussive 1,4.41,UNRELIABLE,103.36,0,AVAILABLE,C minor,0.7706,essentia,,,,
+a45919d8-6654-4214-a3e9-6fc56763280e,percussive 2,1.26,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8016,essentia,,,,
+5d5281b6-4fa7-4b1b-a3fb-81c7c44ae858,reese 1,3.51,UNRELIABLE,109.98,0,AVAILABLE,C major,0.8419,essentia,,,,
+4373d9b4-b910-4c39-be99-31a45863f182,reese 2,3.50,UNRELIABLE,110.61,0,AVAILABLE,C major,0.8791,essentia,,,,
+d1f451a3-8223-4faa-94dd-36e59821b2cd,amen ringmodule,2.94,NOT_APPLICABLE,,,AVAILABLE,G# minor,0.5704,essentia,,,,
+9b0ffa0e-7cc5-466d-a20e-25e58d6747eb,amen,2.91,NOT_APPLICABLE,,,AVAILABLE,A# major,0.6891,essentia,,,,
+a124a281-e0a8-49a7-9d96-e67235a91d80,apache,3.26,UNRELIABLE,109.98,0,AVAILABLE,D# major,0.6383,essentia,,,,
+5cc011f3-5645-4d37-9b8f-838786dc73f1,assembly line,2.91,NOT_APPLICABLE,,,AVAILABLE,C minor,0.6666,essentia,,,,
+db615c77-ae6c-439f-be0e-2d4c2ee423be,both eyes open,2.73,NOT_APPLICABLE,,,AVAILABLE,C minor,0.6524,essentia,,,,
+0276d6e3-bad0-418f-9c8e-a5332e1287df,hot pants ringmodule,2.90,NOT_APPLICABLE,,,UNRELIABLE,A minor,0.3347,essentia,,,,
+df58d3a2-65ee-4df5-b911-77b070cbff3d,sesame street,2.82,NOT_APPLICABLE,,,UNRELIABLE,C major,0.438,essentia,,,,
+d6d7abd1-fac4-4437-a927-b35f0e972746,sweet pea,2.92,NOT_APPLICABLE,,,UNRELIABLE,F minor,0.4951,essentia,,,,
+2b8ec36a-4499-4e94-9ceb-71939dc740ef,think 1,2.96,NOT_APPLICABLE,,,AVAILABLE,D# minor,0.5882,essentia,,,,
+3a08c0f3-9a3b-48e6-aa68-44d1878c9ddc,think 2,3.11,UNRELIABLE,108.81,0,AVAILABLE,D# minor,0.5297,essentia,,,,
+0cedbb1f-7e07-42d7-bb2d-3b766e465544,chord 1,9.51,AVAILABLE,163.39,1.9251,AVAILABLE,F minor,0.8463,essentia,,,,
+8f9fde8f-d3a5-4690-8c7a-817103944176,chord 10,10.28,AVAILABLE,87.76,1.9052,AVAILABLE,C# major,0.8618,essentia,,,,
+16e2142e-25b7-4db8-bfcc-7fb3dbeb9123,chord 11,9.68,AVAILABLE,144.39,2.0194,AVAILABLE,F major,0.7548,essentia,,,,
+3caa4e7f-23fd-4e2b-baa9-c26a69ee8242,chord 12,9.80,AVAILABLE,144.47,1.8528,AVAILABLE,F major,0.7679,essentia,,,,
+e0a476a3-12d8-4c17-bedf-46f6eebc4227,chord 13,10.15,AVAILABLE,184.57,1.8046,AVAILABLE,D minor,0.8534,essentia,,,,
+b6876a92-7daf-428b-bd86-0b474aca83c7,chord 14,9.67,AVAILABLE,115.66,2.1801,AVAILABLE,D minor,0.9047,essentia,,,,
+efff701e-0686-4777-9cc4-1b7f7e420955,chord 2,10.50,AVAILABLE,116.93,2.0822,AVAILABLE,G major,0.7648,essentia,,,,
+382352c8-89bd-4451-bba3-6611b0fe1b8c,chord 3,9.44,AVAILABLE,102.95,1.9899,AVAILABLE,C major,0.7611,essentia,,,,
+93038901-5fc4-4170-baab-77f4950acded,chord 4,11.07,AVAILABLE,113.6,1.6641,AVAILABLE,F major,0.8697,essentia,,,,
+7bf934cb-7d4a-49d6-9139-b20d7ca8af36,chord 5,11.17,AVAILABLE,96.91,1.6761,AVAILABLE,F minor,0.8323,essentia,,,,
+0af1ffe2-84da-48f2-b72e-bf2cb514e017,chord 6,11.95,AVAILABLE,88.28,1.6277,AVAILABLE,D# minor,0.9314,essentia,,,,
+deca733d-e62e-4910-a37b-8e570ee02b05,chord 7,9.01,AVAILABLE,116.8,1.8521,AVAILABLE,E minor,0.7233,essentia,,,,
+d01ae713-50ff-4b12-81ec-85ffe0c2eabf,chord 8,9.02,AVAILABLE,93.57,2.4588,AVAILABLE,E minor,0.7323,essentia,,,,
+159819af-621f-4130-a497-28729a75b9c3,chord 9,10.09,AVAILABLE,103.16,1.6177,AVAILABLE,C# major,0.8594,essentia,,,,
+786e739b-78f5-4269-8d3a-3f52e5447052,fx 1,4.00,UNRELIABLE,101.75,0,AVAILABLE,C major,0.8724,essentia,,,,
+cfef1eb7-9e0d-45aa-85dd-cec72ae6343f,fx 10,6.19,AVAILABLE,164.48,3.7572,AVAILABLE,D major,0.6283,essentia,,,,
+2c95043a-b9b9-4592-a942-0d8f66f64cda,fx 2,3.90,UNRELIABLE,147.66,0,AVAILABLE,C major,0.8562,essentia,,,,
+5f4b2a78-5187-44fb-b4fd-7a8359979a5b,fx 3,4.17,UNRELIABLE,99.89,0,AVAILABLE,C minor,0.8316,essentia,,,,
+e7c8234a-842d-478d-98bf-57943da8bd30,fx 4,2.89,NOT_APPLICABLE,,,UNRELIABLE,B minor,0.2974,essentia,,,,
+0663adda-0d07-482e-a10e-7d0b2efe29b4,fx 5,1.91,NOT_APPLICABLE,,,AVAILABLE,C minor,0.5074,essentia,,,,
+bad0abbc-47ea-4061-884a-6015ffc5c3ce,fx 6,2.55,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8797,essentia,,,,
+85e84ba3-a0a7-490f-919e-19e6301cd735,fx 7,4.03,UNRELIABLE,119.75,0,AVAILABLE,C minor,0.5504,essentia,,,,
+6129bac9-4f8f-437e-a8a9-42b378a96b76,fx 8,2.53,NOT_APPLICABLE,,,UNRELIABLE,G major,0.4188,essentia,,,,
+303e7b6e-1669-40b9-903f-3dab8da33859,fx 9,2.29,NOT_APPLICABLE,,,AVAILABLE,F major,0.8466,essentia,,,,
+f46bfbef-24de-4321-8bcd-8285ed72f6c5,piano chord 1,3.81,UNRELIABLE,172.27,0,AVAILABLE,C major,0.8107,essentia,,,,
+17c27522-c1c5-4b8c-b418-c1988d135e15,piano chord 2,3.06,UNRELIABLE,120.19,0,AVAILABLE,A minor,0.8371,essentia,,,,
+34f53d06-862c-44ba-b153-db5e9d893e2e,piano chord 3,3.49,UNRELIABLE,84.72,0,AVAILABLE,F minor,0.8667,essentia,,,,
+8d01627e-ad51-4b15-9dfa-a1f1759b322d,piano chord 4,3.42,UNRELIABLE,136,0,AVAILABLE,F major,0.9045,essentia,,,,
+dad0c6ec-9c4c-44b7-a81e-7a253e341d53,piano chord 5,4.90,UNRELIABLE,161.5,0,AVAILABLE,F minor,0.8591,essentia,,,,
+3bdf8fbd-0ac4-41cb-91c7-01749da8561f,piano,2.96,NOT_APPLICABLE,,,AVAILABLE,G# major,0.8619,essentia,,,,
+32c9c0b0-b5fb-42e6-a4de-b869804c1726,rhodes chord 1,4.69,UNRELIABLE,110.64,0,AVAILABLE,F minor,0.8303,essentia,,,,
+a39ce756-7848-4afd-8941-562940529cb0,rhodes chord 2,4.90,UNRELIABLE,122.69,0,AVAILABLE,F minor,0.7167,essentia,,,,
+a685f43c-2dee-49f1-8cd4-4d171e646b02,rhodes chord 3,6.74,AVAILABLE,140.36,3.3,AVAILABLE,F major,0.8923,essentia,,,,
+ba952d92-536b-4857-a573-ef3091d19fa7,rhodes chord 4,7.36,AVAILABLE,128.42,3.2205,AVAILABLE,F minor,0.8139,essentia,,,,
+ccd752cb-2ba1-4028-a46e-9d1159ff8b92,rhodes,5.06,UNRELIABLE,155.45,0,AVAILABLE,F major,0.7579,essentia,,,,
+dd8fe246-81d0-41a4-a009-9cf76ad970eb,bleep,0.17,NOT_APPLICABLE,,,NOT_APPLICABLE,,,essentia,,,,
+f29074fe-cb78-455b-b7c1-104301cb4f23,piano + string,7.93,AVAILABLE,99.05,3.313,AVAILABLE,C minor,0.688,essentia,,,,
+a6cc23af-bc56-4ab0-a55d-7edc1cd8616d,rave synth 2,4.44,UNRELIABLE,118.14,0,AVAILABLE,A# major,0.8788,essentia,,,,
+cbada76e-8b72-4a30-a6aa-918779bc8d03,rave synth 3,4.51,UNRELIABLE,144.01,0,AVAILABLE,C major,0.8891,essentia,,,,
+27cc87d8-c67c-450e-8cc8-52d2e88e69a3,rave synth 4,5.14,UNRELIABLE,94.54,0,AVAILABLE,C minor,0.8191,essentia,,,,
+db31187e-8a2d-4f5a-aa03-7d94ed3566a7,rave synth 5,2.92,NOT_APPLICABLE,,,AVAILABLE,C major,0.8385,essentia,,,,
+1b72cb3b-4096-4384-a06c-aafdb1faf47c,rave synth 6,2.90,NOT_APPLICABLE,,,AVAILABLE,C minor,0.831,essentia,,,,
+680bbbfd-059e-41f1-bb7c-d4c7ccc501ea,rave synth,3.01,UNRELIABLE,133.21,0,AVAILABLE,F major,0.8837,essentia,,,,
+b68606f0-3f70-438f-a6c8-eba07e5b40f9,stab 1,0.81,NOT_APPLICABLE,,,AVAILABLE,A major,0.854,essentia,,,,
+2a0149a0-3008-4815-a20f-35b9119236ab,stab 10,0.90,NOT_APPLICABLE,,,AVAILABLE,F# minor,0.8014,essentia,,,,
+09c6aa73-9187-4dbd-8dda-f0d5b68938ae,stab 11,1.45,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7628,essentia,,,,
+c030f78f-734f-4ef1-a6f4-cab276f639c0,stab 2,0.88,NOT_APPLICABLE,,,AVAILABLE,A minor,0.7902,essentia,,,,
+e59b9470-7716-4a67-b8ca-cbcf84881a0c,stab 3,0.95,NOT_APPLICABLE,,,AVAILABLE,F minor,0.7724,essentia,,,,
+1acb1b3c-dfa2-4721-9d0c-8ae5443cd130,stab 4,2.07,NOT_APPLICABLE,,,AVAILABLE,A minor,0.706,essentia,,,,
+7531c42d-0845-4a72-97a4-79a012819279,stab 5,1.21,NOT_APPLICABLE,,,AVAILABLE,F major,0.7439,essentia,,,,
+ff37451b-c9ef-4268-abff-daad077e1503,stab 6,0.88,NOT_APPLICABLE,,,AVAILABLE,A minor,0.8173,essentia,,,,
+62689b5e-36ce-424a-ac7f-b4c407bddfa4,stab 7,1.54,NOT_APPLICABLE,,,AVAILABLE,C# major,0.8379,essentia,,,,
+0ba0b2d3-f8e5-47ee-b10f-723396543291,stab 8,0.64,NOT_APPLICABLE,,,AVAILABLE,C# major,0.909,essentia,,,,
+9e200c84-0b51-40e8-b279-5236648b09c2,stab 9,0.90,NOT_APPLICABLE,,,AVAILABLE,C# major,0.7762,essentia,,,,
+a58c0d4c-ce42-4730-b341-37d10e41e126,wonky synth,4.42,UNRELIABLE,161.5,0,AVAILABLE,F minor,0.7334,essentia,,,,
+972f4b59-9ee1-46fc-96d0-017fc7314052,808 1 (vol 2),2.56,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7808,essentia,,,,
+5e34cdde-d691-4ab2-92bc-0a654d40662e,808 2 (vol 2),2.83,NOT_APPLICABLE,,,AVAILABLE,C minor,0.688,essentia,,,,
+6b0f9966-ce10-4785-ac87-28a7e9350253,808 3 (vol 2),2.59,NOT_APPLICABLE,,,AVAILABLE,C major,0.8538,essentia,,,,
+591431c3-3917-4b1b-a4e8-b3163f057953,808 4 (vol 2),1.12,NOT_APPLICABLE,,,AVAILABLE,C major,0.8295,essentia,,,,
+2b932aa8-04f7-4fe9-83c7-91c7636dd1a9,Bass Stab 1 (vol 2),0.67,NOT_APPLICABLE,,,AVAILABLE,C major,0.8451,essentia,,,,
+8d36090c-93d6-4c9f-8ead-04d4e89e2263,Bass Stab 2 (vol 2),0.55,NOT_APPLICABLE,,,AVAILABLE,C major,0.8143,essentia,,,,
+b7f424e7-49c9-4050-9596-0c87f4d974d0,Dread Bass 1 (vol 2),1.25,NOT_APPLICABLE,,,AVAILABLE,C major,0.8222,essentia,,,,
+d2bc0907-bb9f-4672-b880-39afd1c3dbe2,Dread Bass 2 (vol 2),0.86,NOT_APPLICABLE,,,AVAILABLE,C major,0.7743,essentia,,,,
+53bb4b85-1a42-40e3-b83f-62a395b311ea,Reese Bass 1 (vol 2),3.97,UNRELIABLE,79.83,0,AVAILABLE,C major,0.8636,essentia,,,,
+1bc041c0-649d-4260-8fd1-5e2284c5cb94,Reese Bass 2 (vol 2),3.97,UNRELIABLE,164.1,0,AVAILABLE,F major,0.884,essentia,,,,
+c0d78d86-dc05-4354-9aa0-f93cba88cac9,Amen 1 (vol 2),6.82,AVAILABLE,78.59,5,AVAILABLE,D# minor,0.7024,essentia,,,,
+4d74a26c-7712-47a2-b6f3-7d4df682740b,Amen 2 (vol 2),4.16,UNRELIABLE,82.69,0,UNRELIABLE,A# major,0.4225,essentia,,,,
+4d589a07-e091-4412-ad00-0a2e5af54de5,Amen 3 (vol 2),3.04,UNRELIABLE,111.18,0,UNRELIABLE,A# minor,0.4345,essentia,,,,
+3daac694-220d-43d9-8f90-359ec217580e,Do the Do (vol 2),1.77,NOT_APPLICABLE,,,AVAILABLE,C major,0.5203,essentia,,,,
+5d3903f4-4446-427e-b9e8-3725f0a5bfd6,Funky Drummer (vol 2),3.14,UNRELIABLE,82.94,0,AVAILABLE,A minor,0.5342,essentia,,,,
+4196c071-bdba-4c43-9cac-000094acfdb3,NT (vol 2),4.14,UNRELIABLE,164.62,0,UNRELIABLE,C minor,0.488,essentia,,,,
+0a4f5ed4-a3bf-41b2-b8fb-574c4b07ae9b,Ode to Billie Joe (vol 2),4.22,UNRELIABLE,112.38,0,AVAILABLE,F major,0.8392,essentia,,,,
+aae65a23-1685-46cf-99b2-77cb44f14015,Scorpio (vol 2),6.15,UNRELIABLE,128.7,0.5,AVAILABLE,G# minor,0.8166,essentia,,,,
+d409585d-ea9e-45f4-a9e9-5bfe15edba7a,Sesame Street (vol 2),6.39,AVAILABLE,163.24,3.5484,UNRELIABLE,F major,0.3534,essentia,,,,
+457b7b18-2de7-4415-bb19-e51df62c1c05,Think (vol 2),1.96,NOT_APPLICABLE,,,AVAILABLE,D# major,0.802,essentia,,,,
+ef6fba4c-dbcc-4835-a3a6-21d420f613b4,Chord 1 (vol 2),14.85,UNRELIABLE,108.13,1.0344,AVAILABLE,A major,0.8928,essentia,,,,
+0730f5cc-1a55-4e53-a7c5-f977959b444d,Chord 10 (vol 2),7.28,AVAILABLE,95.13,2.8162,AVAILABLE,G major,0.8139,essentia,,,,
+9ed477ea-4c5e-4937-b2ab-c41e488201e0,Chord 2 (vol 2),8.89,AVAILABLE,98.98,2.4381,AVAILABLE,E minor,0.7735,essentia,,,,
+81530fb0-60fe-43fe-831d-caa3424c7eeb,Chord 3 (vol 2),12.65,UNRELIABLE,99.45,1.4661,AVAILABLE,A minor,0.8164,essentia,,,,
+424db69d-6011-498c-9b22-ef12a92f11a4,Chord 4 (vol 2),13.04,UNRELIABLE,129.36,1.2766,AVAILABLE,G minor,0.8263,essentia,,,,
+c83a0177-71ed-4b5c-b321-a3a3606d4fcb,Chord 5 (vol 2),4.92,UNRELIABLE,124.76,0,AVAILABLE,C major,0.7901,essentia,,,,
+a53d7f36-4435-499e-b8f6-c7ed5fea342e,Chord 6 (vol 2),20.05,UNRELIABLE,135.82,0.7311,AVAILABLE,C major,0.8398,essentia,,,,
+b9f51c4c-f1dd-47cd-bbda-5facbd8ce511,Chord 7 (vol 2),4.87,UNRELIABLE,147.66,0,AVAILABLE,E minor,0.8769,essentia,,,,
+bb3d68ed-8faa-4b09-a5f1-cd2f3561dc88,Chord 8 (vol 2),9.67,AVAILABLE,121.62,1.8277,AVAILABLE,G# major,0.8448,essentia,,,,
+358a4d18-c89f-4f84-b662-dfb336824abc,Chord 9 (vol 2),9.44,AVAILABLE,70.27,2.1792,AVAILABLE,F major,0.8872,essentia,,,,
+67e6c274-2ea1-42d0-881a-f725de4f5187,FX 1 (vol 2),4.52,UNRELIABLE,132.97,0,AVAILABLE,F minor,0.8426,essentia,,,,
+7f143557-e252-4d89-884c-c9199d7edc84,FX 10 (vol 2),5.08,UNRELIABLE,178.21,0,AVAILABLE,C major,0.5928,essentia,,,,
+fac02458-38ec-4c7b-815a-567d135e4092,FX 2 (vol 2),5.62,UNRELIABLE,115.73,0,AVAILABLE,E minor,0.6313,essentia,,,,
+03dc0308-0b38-4bb4-b052-ade5a3b89150,FX 3 (vol 2),3.33,UNRELIABLE,128.57,0,UNRELIABLE,F minor,0.3996,essentia,,,,
+8d73e4d9-77c4-4a68-84dc-2b6209384073,FX 4 (vol 2),5.40,UNRELIABLE,95.97,0,AVAILABLE,E minor,0.7208,essentia,,,,
+e90baede-3bb4-4c47-a2ae-5e152b7b77e3,FX 5 (vol 2),2.59,NOT_APPLICABLE,,,UNRELIABLE,D major,0.4341,essentia,,,,
+9852e252-f3d9-4b70-acc0-b853d9a37591,FX 6 (vol 2),4.92,UNRELIABLE,96,0,AVAILABLE,D minor,0.6264,essentia,,,,
+f9c3c935-3840-42ba-b303-bb71fe066d5b,FX 7 (vol 2),4.74,UNRELIABLE,108.65,0,AVAILABLE,G major,0.8186,essentia,,,,
+d072f72a-a201-41bd-9fc0-31cbec697388,FX 8 (vol 2),9.68,AVAILABLE,105.82,2.2041,AVAILABLE,C major,0.8497,essentia,,,,
+8df1dd50-5715-494d-a2f8-c34f2c0755c8,FX 9 (vol 2),5.37,UNRELIABLE,90.41,0,AVAILABLE,C major,0.8628,essentia,,,,
+e655bdcb-36bd-4c4b-837e-033be10fea3b,Piano 1 (vol 2),4.34,UNRELIABLE,166.71,0,AVAILABLE,D minor,0.8724,essentia,,,,
+840c2639-a18c-4179-a501-e33b63eb5d50,Piano 2 (vol 2),10.11,AVAILABLE,128.02,3.2165,AVAILABLE,G major,0.7723,essentia,,,,
+db1c60c8-74eb-4207-8da7-372863670956,Piano 3 (vol 2),5.70,UNRELIABLE,178.21,0.4,AVAILABLE,C major,0.8503,essentia,,,,
+512e2742-2c26-4b66-bdb4-d788de0ccd72,Piano 4 (vol 2),5.45,UNRELIABLE,120.82,0,AVAILABLE,D minor,0.8739,essentia,,,,
+123c4704-e394-4fcd-ad28-601f3fee93a8,Rhodes 1 (vol 2),8.10,AVAILABLE,124.05,2.3983,AVAILABLE,A minor,0.8549,essentia,,,,
+862bebc4-567e-45b2-a7f0-8d8baef34583,Rhodes 2 (vol 2),8.99,AVAILABLE,138.88,2.2009,AVAILABLE,F major,0.7903,essentia,,,,
+d37b5392-e2d3-4a97-8faa-7d66c47e92ee,Rhodes 3 (vol 2),9.01,AVAILABLE,143.62,1.9214,AVAILABLE,F major,0.7916,essentia,,,,
+50281e7e-6610-4f65-a153-05bb922ba744,Rhodes 4 (vol 2),6.86,AVAILABLE,111.17,2.9527,AVAILABLE,F major,0.8191,essentia,,,,
+af8c1bd7-19e2-42f2-be65-35ded8d4c5ed,Vibes 1 (vol 2),6.11,AVAILABLE,155.45,2.4,AVAILABLE,F major,0.8118,essentia,,,,
+a0bf5c78-1e7a-465b-9356-aa83cf680707,Vibes 2 (vol 2),5.88,AVAILABLE,184.57,4,AVAILABLE,F major,0.7919,essentia,,,,
+cd2f2e55-8c17-4cd3-9a4c-3af522d7abd0,Bleep 1 (vol 2),0.17,NOT_APPLICABLE,,,NOT_APPLICABLE,,,essentia,,,,
+92b02535-59c3-46bd-a87e-4a957e73b2d5,Bleep 2 (vol 2),2.94,NOT_APPLICABLE,,,AVAILABLE,C major,0.8888,essentia,,,,
+3da56afd-58b6-45b5-8fe7-0c90795eb7a9,Conga (vol 2),0.73,NOT_APPLICABLE,,,AVAILABLE,C# major,0.7359,essentia,,,,
+c111535a-a7b3-4531-94c9-5597797fcfd7,Hoover 1 (vol 2),2.62,NOT_APPLICABLE,,,AVAILABLE,A major,0.5643,essentia,,,,
+360355ab-14a1-47fe-9f5e-4684643c58fa,Hoover 2 (vol 2),1.39,NOT_APPLICABLE,,,AVAILABLE,D major,0.6228,essentia,,,,
+a1e372a4-0f0c-4e85-969c-b0ec2e42b9cc,Hoover 3 (vol 2),1.14,NOT_APPLICABLE,,,AVAILABLE,A minor,0.8965,essentia,,,,
+a3f40229-767e-4881-a800-3c31e64bd840,Logdrum (vol 2),1.47,NOT_APPLICABLE,,,AVAILABLE,A# minor,0.8026,essentia,,,,
+dcca002a-af54-49d5-99be-3bf9c87c4a23,Piano One Note (vol 2),4.01,UNRELIABLE,184.57,0,UNRELIABLE,C minor,0.3878,essentia,,,,
+7954f866-109f-47b7-8f50-74f2384e44ac,Rave (vol 2),2.54,NOT_APPLICABLE,,,AVAILABLE,C major,0.8847,essentia,,,,
+ff1a94ce-b53f-4f45-a5b3-354b7e88c954,Stab 1 (vol 2),0.77,NOT_APPLICABLE,,,AVAILABLE,F# major,0.8289,essentia,,,,
+27ae88fe-2b79-4674-9a37-652cd12db26a,Stab 2 (vol 2),1.01,NOT_APPLICABLE,,,AVAILABLE,B minor,0.8676,essentia,,,,
+05c374e3-29c9-499d-bf78-83b5f8724cdd,Stab 3 (vol 2),1.25,NOT_APPLICABLE,,,AVAILABLE,G# major,0.7813,essentia,,,,
+7bcffc72-aafe-4916-b076-781e46661ad0,Stab 4 (vol 2),1.48,NOT_APPLICABLE,,,AVAILABLE,F minor,0.8407,essentia,,,,
+f579f89f-11e7-4c67-ac73-86fbb4129b50,Stab 5 (vol 2),1.68,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8848,essentia,,,,
+1d757ba9-03bb-49ba-b3e1-658e0cc6ee9c,Stab 6 (vol 2),2.00,NOT_APPLICABLE,,,AVAILABLE,A major,0.851,essentia,,,,
+b95a3463-7498-4d69-ad02-22adc87ed44b,Stab 7 (vol 2),2.43,NOT_APPLICABLE,,,AVAILABLE,D minor,0.8469,essentia,,,,
+f8f9619e-5a78-4b8d-a116-181d10c70280,Stab 8 (vol 2),1.37,NOT_APPLICABLE,,,AVAILABLE,A# major,0.8098,essentia,,,,
+87922586-a93a-4272-8253-5afd515c3c01,Jungle BassA 158 Bmin,3.04,UNRELIABLE,156.61,0,AVAILABLE,A# minor,0.7452,essentia,158,correct,B minor,other
+461c88c2-d7ed-43f7-81ba-d663bd0f33b5,Jungle BassA 158 E,3.04,UNRELIABLE,132.51,0,AVAILABLE,D# major,0.5912,essentia,158,wrong,E major,other
+19459919-a7f8-4791-aef4-495b239fe143,Jungle BassB 158 Dmin,3.04,UNRELIABLE,155.68,0,AVAILABLE,C major,0.8139,essentia,158,correct,D minor,other
+2e9acefd-8907-4f73-ac27-dcbffd1eb468,Jungle BassB 158 Gmin,3.04,UNRELIABLE,124.05,0,AVAILABLE,G minor,0.8725,essentia,158,wrong,G minor,same
+c5381a4b-83c1-4739-af47-fac48c3a4e03,Jungle BassC 158 A,3.04,UNRELIABLE,100.71,0,AVAILABLE,A minor,0.8585,essentia,158,wrong,A major,parallel
+fb40d195-f1b1-4be5-944c-caaac214448d,Jungle BassC 158 Dmin,3.04,UNRELIABLE,104.94,0,AVAILABLE,D minor,0.8692,essentia,158,wrong,D minor,same
+06720640-32b3-48a8-99be-1914448d838a,Jungle BassD 158 Bmin,3.04,UNRELIABLE,101.33,0,AVAILABLE,A major,0.8432,essentia,158,wrong,B minor,other
+4a980e4e-dc48-432f-90e8-a3c5895949e8,Jungle BassD 158 Emin,3.04,UNRELIABLE,144.58,0,AVAILABLE,G major,0.7268,essentia,158,wrong,E minor,relative
+3822e7a8-b29a-498f-8c18-69ca0b5f8641,Jungle BeatA 158 01,3.04,UNRELIABLE,156.61,0,AVAILABLE,G# major,0.6935,essentia,158,correct,none,FALSE RELIABLE KEY
+68bd79dc-a13f-4366-8b51-a6ee749bca2d,Jungle BeatA 158 02,3.04,UNRELIABLE,156.61,0,AVAILABLE,G# major,0.6669,essentia,158,correct,none,FALSE RELIABLE KEY
+bbc29336-b0ef-4fff-9d26-eb555395edb4,Jungle BeatB 158 01,3.04,UNRELIABLE,89.62,0,AVAILABLE,G# major,0.6084,essentia,158,wrong,none,FALSE RELIABLE KEY
+fae21337-4913-4c3a-81a2-63cd1160f49f,Jungle BeatB 158 02,3.04,UNRELIABLE,155.45,0,AVAILABLE,G# major,0.5755,essentia,158,correct,none,FALSE RELIABLE KEY
+6991bde9-c3ab-44a3-be1f-bbfb54192a17,Jungle BeatC 158 01,3.04,UNRELIABLE,155.68,0,AVAILABLE,C major,0.6898,essentia,158,correct,none,FALSE RELIABLE KEY
+65a670e7-f63c-4998-a979-284d1dd4abd3,Jungle BeatC 158 02,3.04,UNRELIABLE,125.45,0,AVAILABLE,C major,0.5457,essentia,158,wrong,none,FALSE RELIABLE KEY
+a1e5cb83-b163-476f-a6eb-5f8f16cc8308,Jungle BeatD 158 01,3.04,UNRELIABLE,155.68,0,AVAILABLE,C minor,0.6799,essentia,158,correct,none,FALSE RELIABLE KEY
+b6555afc-5cd7-487d-8ad3-1fcf4ae37a4e,Jungle BeatD 158 02,3.04,UNRELIABLE,155.68,0,AVAILABLE,C major,0.5525,essentia,158,correct,none,FALSE RELIABLE KEY
+f068c4bd-33bd-4645-a832-7fc2841cec52,Jungle BassA 160 C,3.00,UNRELIABLE,147.66,0,AVAILABLE,F# minor,0.5655,essentia,160,wrong,C major,other
+ef3879a8-4004-4ad2-860e-1631c31604e7,Jungle BassA 160 F,3.00,UNRELIABLE,161.5,0,AVAILABLE,G major,0.6751,essentia,160,correct,F major,other
+23facf80-4e97-4101-9775-1022561f61d3,Jungle BassB 160 D,3.00,UNRELIABLE,139.67,0,AVAILABLE,D minor,0.7609,essentia,160,wrong,D major,parallel
+86582662-d8b4-49c0-8146-7d83e6a059be,Jungle BassB 160 G,3.00,UNRELIABLE,161.5,0,AVAILABLE,G minor,0.8516,essentia,160,correct,G major,parallel
+913ec954-5e2a-4ffb-875a-55c0d6851625,Jungle BassC 160 Amin,3.00,UNRELIABLE,99.38,0,AVAILABLE,A minor,0.7987,essentia,160,wrong,A minor,same
+97d10695-7c2e-4c9b-951b-641162e12d2c,Jungle BassC 160 Dmin,3.00,UNRELIABLE,107.12,0,AVAILABLE,D major,0.7254,essentia,160,wrong,D minor,parallel
+5ffbcc90-48e6-4df5-a40e-77f2e0240118,Jungle BassD 160 Amin,3.00,UNRELIABLE,122.09,0,AVAILABLE,G major,0.727,essentia,160,wrong,A minor,other
+a844a9f0-b2a9-46b2-a46c-5aab6796a6c3,Jungle BassD 160 E,3.00,UNRELIABLE,145.61,0,AVAILABLE,E major,0.8299,essentia,160,wrong,E major,same
+bf1272f8-9e78-4867-a95f-f146dfe29dcb,Jungle BeatA 160 01,3.00,UNRELIABLE,161.5,0,AVAILABLE,G# major,0.6371,essentia,160,correct,none,FALSE RELIABLE KEY
+3d0e5af2-3b3f-4f3f-b26a-67afb5217d2a,Jungle BeatA 160 02,3.00,UNRELIABLE,161.5,0,UNRELIABLE,G# major,0.4092,essentia,160,correct,none,ok (no key claimed)
+6e4a2107-f289-4830-a273-5cdfd740729d,Jungle BeatB 160 01,3.00,UNRELIABLE,161.5,0,AVAILABLE,G# major,0.5464,essentia,160,correct,none,FALSE RELIABLE KEY
+9d7637ee-8a91-4bef-bc13-2b1f1efb3c8a,Jungle BeatB 160 02,3.00,UNRELIABLE,161.5,0,AVAILABLE,G# major,0.6494,essentia,160,correct,none,FALSE RELIABLE KEY
+3930f73e-632e-4269-9824-e3f92ce816ed,Jungle BeatC 160 01,3.00,UNRELIABLE,161.5,0,AVAILABLE,C major,0.7436,essentia,160,correct,none,FALSE RELIABLE KEY
+480baa6e-9cbc-43b4-8b5c-97bcf6b18e16,Jungle BeatC 160 02,3.00,UNRELIABLE,161.5,0,AVAILABLE,E minor,0.637,essentia,160,correct,none,FALSE RELIABLE KEY
+141dec36-6d8c-4d73-84c0-b4ddacd07bec,Jungle BeatD 160 01,3.00,UNRELIABLE,106.57,0,AVAILABLE,G minor,0.5566,essentia,160,wrong,none,FALSE RELIABLE KEY
+c3e178e8-470f-4e61-a014-76099e7513da,Jungle BeatD 160 02,3.00,UNRELIABLE,161.5,0,AVAILABLE,C minor,0.5652,essentia,160,correct,none,FALSE RELIABLE KEY
+adc0cafa-9819-4584-9ced-3a6cc76892ea,Jungle BassA 164 Cmin,2.93,NOT_APPLICABLE,,,AVAILABLE,C minor,0.5213,essentia,164,no estimate,C minor,same
+25ec947f-723e-463f-b359-ec2a50444baf,Jungle BassA 164 G,2.93,NOT_APPLICABLE,,,AVAILABLE,F# minor,0.781,essentia,164,no estimate,G major,other
+f65728e0-53a0-46d5-8346-b12a0459447c,Jungle BassB 164 Bmin,2.93,NOT_APPLICABLE,,,AVAILABLE,B major,0.7667,essentia,164,no estimate,B minor,parallel
+00a7d2a9-4bdb-46b8-a9f6-ec303c817391,Jungle BassB 164 E,2.93,NOT_APPLICABLE,,,AVAILABLE,E minor,0.7793,essentia,164,no estimate,E major,parallel
+d339d6c0-978c-4bca-8447-fbd200f1dab7,Jungle BassC 164 A,2.93,NOT_APPLICABLE,,,AVAILABLE,A minor,0.8616,essentia,164,no estimate,A major,parallel
+b507b988-1d41-4560-8905-ab807bdd74a8,Jungle BassC 164 Dmin,2.93,NOT_APPLICABLE,,,AVAILABLE,D minor,0.8056,essentia,164,no estimate,D minor,same
+f0a0ef6b-7784-4622-8815-343b17b2c50b,Jungle BassD 164 Cmin,2.93,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8276,essentia,164,no estimate,C minor,same
+0040cdc9-d5da-445e-8bb2-10cb6b8a5aa8,Jungle BassD 164 F,2.93,NOT_APPLICABLE,,,AVAILABLE,F minor,0.7821,essentia,164,no estimate,F major,parallel
+64e176e3-bbe1-4042-b750-261c10c0e616,Jungle BeatA 164 01,2.93,NOT_APPLICABLE,,,AVAILABLE,G# major,0.6604,essentia,164,no estimate,none,FALSE RELIABLE KEY
+ded1f19f-fd66-4b36-8fad-4733d5726f4a,Jungle BeatA 164 02,2.93,NOT_APPLICABLE,,,AVAILABLE,F minor,0.6635,essentia,164,no estimate,none,FALSE RELIABLE KEY
+8e5683d9-3f40-4ae8-8667-0981346c5c65,Jungle BeatB 164 01,2.93,NOT_APPLICABLE,,,UNRELIABLE,G# minor,0.3623,essentia,164,no estimate,none,ok (no key claimed)
+619f5cfa-91b7-4c06-9d47-269d0109eb6a,Jungle BeatB 164 02,2.93,NOT_APPLICABLE,,,UNRELIABLE,G# major,0.4771,essentia,164,no estimate,none,ok (no key claimed)
+6185f90d-d2f7-4701-90ee-a5fa1ec5aa42,Jungle BeatC 164 01,2.93,NOT_APPLICABLE,,,UNRELIABLE,C major,0.4739,essentia,164,no estimate,none,ok (no key claimed)
+8bdb7eee-22a0-4d71-819a-5ac87e5ff750,Jungle BeatC 164 02,2.93,NOT_APPLICABLE,,,UNRELIABLE,C major,0.4969,essentia,164,no estimate,none,ok (no key claimed)
+6119e254-bdea-460e-ac23-973d0476eb04,Jungle BeatD 164 01,2.93,NOT_APPLICABLE,,,AVAILABLE,G minor,0.5498,essentia,164,no estimate,none,FALSE RELIABLE KEY
+43fe136a-02f0-49b4-a632-6a073b94d92c,Jungle BeatD 164 02,2.93,NOT_APPLICABLE,,,AVAILABLE,C minor,0.6252,essentia,164,no estimate,none,FALSE RELIABLE KEY
+c57262d6-59c1-43d8-b24f-2af522c815c2,Jungle BassA 166 Bmin,2.89,NOT_APPLICABLE,,,AVAILABLE,D# minor,0.6136,essentia,166,no estimate,B minor,other
+b4585fb8-a3c8-4d59-8930-fea65c798074,Jungle BassA 166 E,2.89,NOT_APPLICABLE,,,AVAILABLE,B major,0.7132,essentia,166,no estimate,E major,fifth
+b8800e3b-d1a7-4d3e-97db-2ffc03b899de,Jungle BassB 166 Amin,2.89,NOT_APPLICABLE,,,AVAILABLE,C major,0.822,essentia,166,no estimate,A minor,relative
+b6681630-efab-4548-aec7-ee1fcac7175a,Jungle BassB 166 D,2.89,NOT_APPLICABLE,,,AVAILABLE,D minor,0.8293,essentia,166,no estimate,D major,parallel
+9475823d-712c-4d3d-9855-0ddd200d4336,Jungle BassC 166 Cmin,2.89,NOT_APPLICABLE,,,AVAILABLE,C minor,0.9025,essentia,166,no estimate,C minor,same
+f688d4fc-dbc2-4e20-94bf-755033e465a2,Jungle BassC 166 G,2.89,NOT_APPLICABLE,,,AVAILABLE,G minor,0.8176,essentia,166,no estimate,G major,parallel
+6ae07469-6fb6-4053-b410-4aaa2fd2c520,Jungle BassD 166 Cmin,2.89,NOT_APPLICABLE,,,AVAILABLE,F major,0.8327,essentia,166,no estimate,C minor,other
+f6d0efce-0fee-4384-b4b7-aa4912ca6bb3,Jungle BassD 166 Fmin,2.89,NOT_APPLICABLE,,,AVAILABLE,F major,0.7717,essentia,166,no estimate,F minor,parallel
+f8a59083-02fb-4896-b907-83893caf478a,Jungle BeatA 166 0,2.89,NOT_APPLICABLE,,,UNRELIABLE,D major,0.3875,essentia,166,no estimate,none,ok (no key claimed)
+fa22b17b-c213-4cc4-8022-cd487a9f984f,Jungle BeatA 166 02,2.89,NOT_APPLICABLE,,,UNRELIABLE,D minor,0.4523,essentia,166,no estimate,none,ok (no key claimed)
+a79ac457-2fc0-4c9c-b8be-f4dc89249787,Jungle BeatB 166 01,2.89,NOT_APPLICABLE,,,UNRELIABLE,E minor,0.349,essentia,166,no estimate,none,ok (no key claimed)
+0a69c441-acd5-4002-b68c-25d52b772a90,Jungle BeatB 166 02,2.89,NOT_APPLICABLE,,,AVAILABLE,E minor,0.5073,essentia,166,no estimate,none,FALSE RELIABLE KEY
+ed5530ca-57f5-4c18-baa2-288e4b9fbf24,Jungle BeatC 166 01,2.89,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7384,essentia,166,no estimate,none,FALSE RELIABLE KEY
+f8cbd2aa-0a79-47ee-9dce-15b452a595da,Jungle BeatC 166 02,2.89,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7877,essentia,166,no estimate,none,FALSE RELIABLE KEY
+cf6aed51-976b-4ccc-8b15-fbdca8562710,Jungle BeatD 166 01,2.89,NOT_APPLICABLE,,,UNRELIABLE,D minor,0.3162,essentia,166,no estimate,none,ok (no key claimed)
+9f338cdc-60bf-46ef-95a3-99e40a4b47d2,Jungle BeatD 166 02,2.89,NOT_APPLICABLE,,,UNRELIABLE,G# major,0.4251,essentia,166,no estimate,none,ok (no key claimed)
+205a7e09-1af1-4b67-b987-b3f4d4853de0,Jungle BassA 168 C,2.86,NOT_APPLICABLE,,,AVAILABLE,A minor,0.6739,essentia,168,no estimate,C major,relative
+92124f83-faa8-4003-9aa5-9b53f66cb188,Jungle BassA 168 G,2.86,NOT_APPLICABLE,,,AVAILABLE,F# minor,0.5775,essentia,168,no estimate,G major,other
+6a5623f5-5133-4c27-9004-525c148e456e,Jungle BassB 168 Amin,2.86,NOT_APPLICABLE,,,AVAILABLE,A minor,0.7834,essentia,168,no estimate,A minor,same
+c6411d3a-2b6b-4f86-a4e6-07f00e5b6737,Jungle BassB 168 D,2.86,NOT_APPLICABLE,,,AVAILABLE,D minor,0.8143,essentia,168,no estimate,D major,parallel
+207fbfc5-91a9-4ab1-ba92-908b29622284,Jungle BassC 168 B,2.86,NOT_APPLICABLE,,,AVAILABLE,F# major,0.8483,essentia,168,no estimate,B major,fifth
+98c543dd-5a36-476d-b513-cdae69c6075c,Jungle BassC 168 E,2.86,NOT_APPLICABLE,,,AVAILABLE,E minor,0.8315,essentia,168,no estimate,E major,parallel
+2361b364-dbd2-4c28-8ed0-68805cf534a4,Jungle BassD 168 Cmin,2.86,NOT_APPLICABLE,,,AVAILABLE,C major,0.8184,essentia,168,no estimate,C minor,parallel
+5f4f1931-a51c-4bbd-9e17-fe5046a5a341,Jungle BassD 168 Fmin,2.86,NOT_APPLICABLE,,,AVAILABLE,F major,0.8465,essentia,168,no estimate,F minor,parallel
+c6fd6817-25cd-4eb2-8353-67e6ae1b766d,Jungle BeatA 168 01,2.86,NOT_APPLICABLE,,,AVAILABLE,F major,0.519,essentia,168,no estimate,none,FALSE RELIABLE KEY
+c0fc5ba1-8777-412a-8420-bbba48f4d488,Jungle BeatA 168 02,2.86,NOT_APPLICABLE,,,UNRELIABLE,F major,0.4328,essentia,168,no estimate,none,ok (no key claimed)
+31c1bf95-8d1c-422b-939a-da3143fcc255,Jungle BeatB 168 01,2.86,NOT_APPLICABLE,,,UNRELIABLE,D minor,0.42,essentia,168,no estimate,none,ok (no key claimed)
+ab385bbb-13ab-4f89-ac73-6875334cd2df,Jungle BeatB 168 02,2.86,NOT_APPLICABLE,,,UNRELIABLE,F major,0.4017,essentia,168,no estimate,none,ok (no key claimed)
+d2a8ead4-b434-49af-92d6-046971d81fdd,Jungle BeatC 168 01,2.86,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8133,essentia,168,no estimate,none,FALSE RELIABLE KEY
+b4935535-854a-4ac1-8a8a-5e618f916ad1,Jungle BeatC 168 02,2.86,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8615,essentia,168,no estimate,none,FALSE RELIABLE KEY
+36029764-aa79-47ee-9c62-f6f72ed05259,Jungle BeatD 168 01,2.86,NOT_APPLICABLE,,,UNRELIABLE,D minor,0.2291,essentia,168,no estimate,none,ok (no key claimed)
+cc269cd7-19de-482f-a02a-3435acd2ee57,Jungle BeatD 168 02,2.86,NOT_APPLICABLE,,,UNRELIABLE,G# major,0.4229,essentia,168,no estimate,none,ok (no key claimed)
+0b185d2d-56ff-47ac-83b2-d3aecc02bb19,Jungle BassA 170 C,2.82,NOT_APPLICABLE,,,UNRELIABLE,A minor,0.463,essentia,170,no estimate,C major,relative
+1b969284-18bc-4bc7-80df-58a8f3c85235,Jungle BassA 170 Gmin,2.82,NOT_APPLICABLE,,,AVAILABLE,F# minor,0.7387,essentia,170,no estimate,G minor,other
+3e3f82fe-4dfa-46f6-af31-14170396ee02,Jungle BassB 170 D,2.82,NOT_APPLICABLE,,,AVAILABLE,D major,0.8242,essentia,170,no estimate,D major,same
+13fe736a-b64e-41e7-85a4-2eed7418f2a7,Jungle BassB 170 Gmin,2.82,NOT_APPLICABLE,,,AVAILABLE,A# major,0.6534,essentia,170,no estimate,G minor,relative
+05509820-21aa-4b0b-a449-404e2a2bdd43,Jungle BassC 170 Bmin,2.82,NOT_APPLICABLE,,,AVAILABLE,F# major,0.7741,essentia,170,no estimate,B minor,other
+56fb16d9-bc28-4f65-ae2a-d5b8dfa2fde3,Jungle BassC 170 E,2.82,NOT_APPLICABLE,,,AVAILABLE,E minor,0.9235,essentia,170,no estimate,E major,parallel
+7c2d55da-6348-4ef4-9cbc-ff6b693dd24a,Jungle BassD 170 Dmin,2.82,NOT_APPLICABLE,,,AVAILABLE,G minor,0.7767,essentia,170,no estimate,D minor,other
+98f559b6-47b2-46b1-9114-c5721907bd7a,Jungle BassD 170 G,2.82,NOT_APPLICABLE,,,AVAILABLE,G minor,0.8436,essentia,170,no estimate,G major,parallel
+f3b7b17f-e76e-4902-beaa-9338ad2649a1,Jungle BeatA 170 01,2.82,NOT_APPLICABLE,,,UNRELIABLE,D minor,0.4995,essentia,170,no estimate,none,ok (no key claimed)
+2ecca099-5340-4a3d-9a49-8b867ca4620a,Jungle BeatA 170 02,2.82,NOT_APPLICABLE,,,AVAILABLE,F major,0.558,essentia,170,no estimate,none,FALSE RELIABLE KEY
+85bc5d6d-c6d6-42d4-a671-52faf5c1946b,Jungle BeatB 170 01,2.82,NOT_APPLICABLE,,,UNRELIABLE,E minor,0.3438,essentia,170,no estimate,none,ok (no key claimed)
+0a4a5865-92dd-4465-a728-687317a7753a,Jungle BeatB 170 02,2.82,NOT_APPLICABLE,,,UNRELIABLE,A major,0.488,essentia,170,no estimate,none,ok (no key claimed)
+a3ec5c34-508c-4ca9-bd1e-cf0dff8a1ae2,Jungle BeatC 170 01,2.82,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8022,essentia,170,no estimate,none,FALSE RELIABLE KEY
+07f6ba4b-89cb-4c25-80ce-062715f8cb0b,Jungle BeatC 170 02,2.82,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8497,essentia,170,no estimate,none,FALSE RELIABLE KEY
+1cdcb760-fbbb-4ca8-8cdf-437c26b0428b,Jungle BeatD 170 01,2.82,NOT_APPLICABLE,,,UNRELIABLE,E major,0.2523,essentia,170,no estimate,none,ok (no key claimed)
+ad485285-16a3-4965-b1c4-717a4e8c4226,Jungle BeatD 170 02,2.82,NOT_APPLICABLE,,,UNRELIABLE,D minor,0.2952,essentia,170,no estimate,none,ok (no key claimed)
+a94b519f-2e3d-4d5c-8d39-594aa245b115,Jungle BassA 172 D,2.79,NOT_APPLICABLE,,,UNRELIABLE,C# major,0.3846,essentia,172,no estimate,D major,other
+538063f3-4f1b-410d-ab79-02d6e3db4cbc,Jungle BassA 172 G,2.79,NOT_APPLICABLE,,,AVAILABLE,F# minor,0.6562,essentia,172,no estimate,G major,other
+ef42e3fd-5ab3-43c5-a390-92d7df978911,Jungle BassB 172 C,2.79,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7949,essentia,172,no estimate,C major,parallel
+ae26e677-6bb8-4f2e-b4ae-54b387d616a0,Jungle BassB 172 Fmin,2.79,NOT_APPLICABLE,,,AVAILABLE,F minor,0.8504,essentia,172,no estimate,F minor,same
+07fd13eb-383f-447d-a4f8-8fb3a1daa5ba,Jungle BassC 172 C,2.79,NOT_APPLICABLE,,,AVAILABLE,C major,0.8778,essentia,172,no estimate,C major,same
+9e265e96-b687-457c-8a0a-4d9fc5d48018,Jungle BassC 172 E,2.79,NOT_APPLICABLE,,,AVAILABLE,E minor,0.8811,essentia,172,no estimate,E major,parallel
+df441fff-7209-4e7e-963b-fc4463cab700,Jungle BassD 172 D,2.79,NOT_APPLICABLE,,,AVAILABLE,A minor,0.753,essentia,172,no estimate,D major,other
+dff4487a-88e4-4848-b904-689712c76eca,Jungle BassD 172 G,2.79,NOT_APPLICABLE,,,AVAILABLE,G major,0.7927,essentia,172,no estimate,G major,same
+f95780d3-cb3a-414a-9be4-85bddda27756,Jungle BeatA 172 01,2.79,NOT_APPLICABLE,,,AVAILABLE,D minor,0.5536,essentia,172,no estimate,none,FALSE RELIABLE KEY
+bbd6be00-c311-4a23-919a-b7184a637fc2,Jungle BeatA 172 02,2.79,NOT_APPLICABLE,,,UNRELIABLE,D major,0.4666,essentia,172,no estimate,none,ok (no key claimed)
+84f17ed6-73a9-4780-83f7-86324d58ac09,Jungle BeatB 172 01,2.79,NOT_APPLICABLE,,,UNRELIABLE,E minor,0.4034,essentia,172,no estimate,none,ok (no key claimed)
+f4376a62-6ef5-4879-a725-2215367e5979,Jungle BeatB 172 02,2.79,NOT_APPLICABLE,,,AVAILABLE,E minor,0.532,essentia,172,no estimate,none,FALSE RELIABLE KEY
+9b999cef-cf73-4b10-9b7f-013999726c4b,Jungle BeatC 172 01,2.79,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7343,essentia,172,no estimate,none,FALSE RELIABLE KEY
+ba5f7fc0-9bc3-49f2-baa7-b23911d454b2,Jungle BeatC 172 02,2.79,NOT_APPLICABLE,,,AVAILABLE,C minor,0.7008,essentia,172,no estimate,none,FALSE RELIABLE KEY
+4309c1d7-25d3-4c14-beaf-89973f666817,Jungle BeatD 172 01,2.79,NOT_APPLICABLE,,,AVAILABLE,F major,0.6268,essentia,172,no estimate,none,FALSE RELIABLE KEY
+84df64e0-c341-4083-8604-26f5132efb8f,Jungle BeatD 172 02,2.79,NOT_APPLICABLE,,,UNRELIABLE,F minor,0.4095,essentia,172,no estimate,none,ok (no key claimed)
+a31131a5-7c60-49da-a20c-03446fd94a74,Jungle BassA Multi A0,1.06,NOT_APPLICABLE,,,AVAILABLE,G# minor,0.7478,essentia,none,ok (no BPM claimed),,
+37ed8a01-ad0f-4a67-b9f8-3aba123df29b,Jungle BassA Multi A1,0.60,NOT_APPLICABLE,,,AVAILABLE,G# minor,0.6862,essentia,none,ok (no BPM claimed),,
+888ced7c-001d-4dd2-8ec1-3a18ad1e424a,Jungle BassA Multi B0,0.92,NOT_APPLICABLE,,,UNRELIABLE,A# major,0.4943,essentia,none,ok (no BPM claimed),,
+2439b9ac-d288-45b0-9849-073f4d41fc7f,Jungle BassA Multi B1,0.55,NOT_APPLICABLE,,,AVAILABLE,A# minor,0.7171,essentia,none,ok (no BPM claimed),,
+f50173c3-9518-49f6-b3bf-bf8c8d0c2d91,Jungle BassA Multi C0,1.55,NOT_APPLICABLE,,,AVAILABLE,C minor,0.688,essentia,none,ok (no BPM claimed),,
+72ed23e2-ea36-4318-9646-c4aac8df0ea3,Jungle BassA Multi C1,0.86,NOT_APPLICABLE,,,UNRELIABLE,B major,0.4861,essentia,none,ok (no BPM claimed),,
+b661df70-da74-46dc-ae0c-e1ff02ab4a3c,Jungle BassA Multi C2,0.53,NOT_APPLICABLE,,,AVAILABLE,B minor,0.7032,essentia,none,ok (no BPM claimed),,
+ff99f48e-cb9a-4e71-990c-c6c0a756826e,Jungle BassA Multi D0,1.40,NOT_APPLICABLE,,,AVAILABLE,C minor,0.5999,essentia,none,ok (no BPM claimed),,
+f070b917-bc74-47a4-986e-34154aa72e5c,Jungle BassA Multi D1,0.81,NOT_APPLICABLE,,,AVAILABLE,C# minor,0.5448,essentia,none,ok (no BPM claimed),,
+6a4cd169-49a1-4486-ab00-a3c9d98ab52b,Jungle BassA Multi E0,1.29,NOT_APPLICABLE,,,UNRELIABLE,E minor,0.4013,essentia,none,ok (no BPM claimed),,
+23cb0ac7-bc09-415c-b794-bf221836c8dc,Jungle BassA Multi E1,0.76,NOT_APPLICABLE,,,AVAILABLE,D# minor,0.7016,essentia,none,ok (no BPM claimed),,
+7b126c6b-e713-402b-838f-600c9f18cb0b,Jungle BassA Multi F0,1.25,NOT_APPLICABLE,,,AVAILABLE,E major,0.5427,essentia,none,ok (no BPM claimed),,
+765d1f6c-aa4c-46cd-b3e4-6ea63468921d,Jungle BassA Multi F1,0.76,NOT_APPLICABLE,,,AVAILABLE,E minor,0.6302,essentia,none,ok (no BPM claimed),,
+3ca65bdd-1f8f-48f4-9f3d-edd215748e1e,Jungle BassA Multi G0,1.09,NOT_APPLICABLE,,,AVAILABLE,F# minor,0.688,essentia,none,ok (no BPM claimed),,
+20336c90-536a-44ac-9e14-cbd88408a2da,Jungle BassA Multi G1,0.61,NOT_APPLICABLE,,,AVAILABLE,F# major,0.6777,essentia,none,ok (no BPM claimed),,
+d9926843-0ba0-45d4-8c60-dbef224b29a9,Jungle BassB Multi A0,2.02,NOT_APPLICABLE,,,AVAILABLE,A minor,0.688,essentia,none,ok (no BPM claimed),,
+ae1f539e-203d-4ec9-a212-db21163f2ac9,Jungle BassB Multi A1,2.02,NOT_APPLICABLE,,,AVAILABLE,A minor,0.791,essentia,none,ok (no BPM claimed),,
+7c9808a8-ce23-45f8-8f03-ffb4ddfb7023,Jungle BassB Multi B0,2.02,NOT_APPLICABLE,,,AVAILABLE,B major,0.6907,essentia,none,ok (no BPM claimed),,
+5f464a61-de9d-4bba-9057-be8ed886111c,Jungle BassB Multi B1,2.02,NOT_APPLICABLE,,,AVAILABLE,B minor,0.7987,essentia,none,ok (no BPM claimed),,
+82a8c2e3-19cf-4fa3-9eb9-0ac18a2eb088,Jungle BassB Multi C0,2.02,NOT_APPLICABLE,,,AVAILABLE,C minor,0.688,essentia,none,ok (no BPM claimed),,
+f2ace108-9e69-43e1-a868-4a0ade4950c8,Jungle BassB Multi C1,2.02,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8031,essentia,none,ok (no BPM claimed),,
+e1ad3d42-6d89-4269-8353-f985ffa09060,Jungle BassB Multi C2,2.02,NOT_APPLICABLE,,,AVAILABLE,C minor,0.8003,essentia,none,ok (no BPM claimed),,
+4d458881-f410-4cb9-8bdb-bc2a9e5f95ab,Jungle BassB Multi D0,2.02,NOT_APPLICABLE,,,AVAILABLE,C minor,0.688,essentia,none,ok (no BPM claimed),,
+994eb342-684b-4732-95d7-69df690cef70,Jungle BassB Multi D1,2.02,NOT_APPLICABLE,,,AVAILABLE,D minor,0.8068,essentia,none,ok (no BPM claimed),,
+402de8b1-58df-4d42-85ea-5e95af04eef4,Jungle BassB Multi E0,2.02,NOT_APPLICABLE,,,AVAILABLE,E major,0.7856,essentia,none,ok (no BPM claimed),,
+c150f9d7-84d5-4c58-a380-d8bae3f2b3fb,Jungle BassB Multi E1,2.02,NOT_APPLICABLE,,,AVAILABLE,E minor,0.8051,essentia,none,ok (no BPM claimed),,
+1a4f07a9-fcf4-4f81-83f6-75b988ea488a,Jungle BassB Multi F0,2.02,NOT_APPLICABLE,,,AVAILABLE,F minor,0.7927,essentia,none,ok (no BPM claimed),,
+ba598f4b-eefd-4896-ae8c-6c56e1ec3b48,Jungle BassB Multi F1,2.02,NOT_APPLICABLE,,,AVAILABLE,F minor,0.8011,essentia,none,ok (no BPM claimed),,
+3a0f6196-d435-4804-842a-31b95823581c,Jungle BassB Multi G0,2.02,NOT_APPLICABLE,,,AVAILABLE,G minor,0.688,essentia,none,ok (no BPM claimed),,
+c524f066-08f1-4436-9930-b81b8c736fc7,Jungle BassB Multi G1,2.02,NOT_APPLICABLE,,,AVAILABLE,G minor,0.7883,essentia,none,ok (no BPM claimed),,
+db6e410a-95c8-4ea9-ab90-24708907b5cc,Jungle BassC Multi A0,1.94,NOT_APPLICABLE,,,AVAILABLE,A major,0.8671,essentia,none,ok (no BPM claimed),,
+99b3364b-66d4-42b9-a388-40b30ba61c81,Jungle BassC Multi A1,1.94,NOT_APPLICABLE,,,AVAILABLE,A minor,0.8192,essentia,none,ok (no BPM claimed),,
+cfeb6a76-9b53-41b6-9d4c-3883b4521d90,Jungle BassC Multi B0,1.94,NOT_APPLICABLE,,,AVAILABLE,B major,0.8856,essentia,none,ok (no BPM claimed),,
+6a6006f4-1627-4f9a-aaea-1771a174cdf3,Jungle BassC Multi B1,1.94,NOT_APPLICABLE,,,AVAILABLE,B minor,0.8171,essentia,none,ok (no BPM claimed),,
+e02a50c7-a6dc-47e5-9d3a-0802c08fcf45,Jungle BassC Multi C0,1.94,NOT_APPLICABLE,,,AVAILABLE,C major,0.8915,essentia,none,ok (no BPM claimed),,
+68c9cb73-c03e-4b0b-808f-cea79c8bb255,Jungle BassC Multi C1,1.94,NOT_APPLICABLE,,,AVAILABLE,C major,0.8697,essentia,none,ok (no BPM claimed),,
+ed99082a-77f0-4311-b94c-1d2db8bb9768,Jungle BassC Multi C2,1.94,NOT_APPLICABLE,,,AVAILABLE,C major,0.8592,essentia,none,ok (no BPM claimed),,
+e8937d92-7566-490c-b6c1-8dc42b7314fd,Jungle BassC Multi D0,1.94,NOT_APPLICABLE,,,AVAILABLE,D major,0.8169,essentia,none,ok (no BPM claimed),,
+079a1843-e040-4aec-b2ce-6acb9aa429bd,Jungle BassC Multi D1,1.94,NOT_APPLICABLE,,,AVAILABLE,D major,0.8649,essentia,none,ok (no BPM claimed),,
+abed43d8-e7d8-4eb6-88f0-e0cca3796867,Jungle BassC Multi E0,1.94,NOT_APPLICABLE,,,AVAILABLE,E major,0.8648,essentia,none,ok (no BPM claimed),,
+fa53232e-4661-4c4c-b046-eef80740288a,Jungle BassC Multi E1,1.94,NOT_APPLICABLE,,,AVAILABLE,E major,0.8681,essentia,none,ok (no BPM claimed),,
+89fac0c8-67c8-4e50-a1a7-e63badd876e3,Jungle BassC Multi F0,1.94,NOT_APPLICABLE,,,AVAILABLE,F major,0.8598,essentia,none,ok (no BPM claimed),,
+9d59f80f-585c-4de1-94c6-269d1182828a,Jungle BassC Multi F1,1.94,NOT_APPLICABLE,,,AVAILABLE,F major,0.8684,essentia,none,ok (no BPM claimed),,
+40cec1a6-e30b-4b6f-b175-8185d116bdc2,Jungle BassC Multi G0,1.94,NOT_APPLICABLE,,,AVAILABLE,G major,0.8626,essentia,none,ok (no BPM claimed),,
+7c01b941-13b1-44b9-bbf2-9cf138ae6efc,Jungle BassC Multi G1,1.94,NOT_APPLICABLE,,,AVAILABLE,G minor,0.8319,essentia,none,ok (no BPM claimed),,
+9615fae3-1feb-4293-9476-08c430ae3e18,Jungle BassD Multi A0,2.01,NOT_APPLICABLE,,,AVAILABLE,A major,0.8611,essentia,none,ok (no BPM claimed),,
+9f731f80-f9f5-45d7-916e-a034319c133a,Jungle BassD Multi A1,2.01,NOT_APPLICABLE,,,AVAILABLE,A major,0.8494,essentia,none,ok (no BPM claimed),,
+68bc06c4-dd36-4e8a-8549-6c7442b1a461,Jungle BassD Multi B0,2.01,NOT_APPLICABLE,,,AVAILABLE,B major,0.8589,essentia,none,ok (no BPM claimed),,
+5c28b2de-4dd9-4007-b0d3-3efa05b580f5,Jungle BassD Multi B1,2.01,NOT_APPLICABLE,,,AVAILABLE,B major,0.8454,essentia,none,ok (no BPM claimed),,
+ef69a207-02f3-4d9c-afe5-e35b6d154eaa,Jungle BassD Multi C0,2.01,NOT_APPLICABLE,,,AVAILABLE,C major,0.8762,essentia,none,ok (no BPM claimed),,
+09b64111-0b8c-4b12-a941-408ee2b8298b,Jungle BassD Multi C1,2.01,NOT_APPLICABLE,,,AVAILABLE,C major,0.8732,essentia,none,ok (no BPM claimed),,
+32d36885-8a73-4e10-a9d6-bc6aae6cfabe,Jungle BassD Multi C2,2.01,NOT_APPLICABLE,,,AVAILABLE,C major,0.864,essentia,none,ok (no BPM claimed),,
+6e687cca-638f-4ef0-b0b3-84d4df18d8c4,Jungle BassD Multi D0,2.01,NOT_APPLICABLE,,,AVAILABLE,A minor,0.5156,essentia,none,ok (no BPM claimed),,
+410198ef-477a-48ed-b022-20a40cc1e3db,Jungle BassD Multi D1,2.01,NOT_APPLICABLE,,,AVAILABLE,D major,0.8739,essentia,none,ok (no BPM claimed),,
+bb41cfe1-9895-4229-8f2b-2001238f3900,Jungle BassD Multi E0,2.01,NOT_APPLICABLE,,,AVAILABLE,E major,0.8615,essentia,none,ok (no BPM claimed),,
+bbcdead8-8ddc-4c12-a114-2becb39e80a1,Jungle BassD Multi E1,2.01,NOT_APPLICABLE,,,AVAILABLE,E major,0.8766,essentia,none,ok (no BPM claimed),,
+46398c82-e42a-44fc-9612-d41e2a61d0a9,Jungle BassD Multi F0,2.01,NOT_APPLICABLE,,,AVAILABLE,F major,0.8839,essentia,none,ok (no BPM claimed),,
+94337244-eefc-43b2-8565-5fb11ab3de7b,Jungle BassD Multi F1,2.01,NOT_APPLICABLE,,,AVAILABLE,F major,0.8513,essentia,none,ok (no BPM claimed),,
+ba6650a6-7c30-4fcf-a11f-e7bbe74467bf,Jungle BassD Multi G0,2.01,NOT_APPLICABLE,,,AVAILABLE,G major,0.8588,essentia,none,ok (no BPM claimed),,
+4172bcba-8d8c-4eaa-a927-e8fa00c6d326,Jungle BassD Multi G1,2.01,NOT_APPLICABLE,,,AVAILABLE,G major,0.8475,essentia,none,ok (no BPM claimed),,
+f07d77e4-cf32-4b56-afef-bbb704dd6ca2,Jungle EmmPad Amin9,6.56,AVAILABLE,125.57,3.632,AVAILABLE,A minor,0.8194,essentia,none,FALSE RELIABLE BPM,,
+44cd4fc6-081e-45c3-8e1a-f5c3bf049a9a,Jungle EmmPad Cmin9,6.56,AVAILABLE,111.18,3.866,AVAILABLE,C minor,0.8443,essentia,none,FALSE RELIABLE BPM,,
+020b4b61-6f70-4348-9882-7ad362b7acf6,Jungle EmmPad Emin9,6.56,AVAILABLE,111.19,3.649,AVAILABLE,E minor,0.8686,essentia,none,FALSE RELIABLE BPM,,
+9e64fe42-82d1-42a3-bd8c-034362858286,Jungle EmmPad Gmin9,6.56,AVAILABLE,82.8,3.4735,AVAILABLE,G minor,0.8519,essentia,none,FALSE RELIABLE BPM,,
+ef1d57d3-e0a7-4d8d-87c6-cb4006f7a2f0,Jungle FifthHit Amin7,5.77,UNRELIABLE,115.71,0,AVAILABLE,A major,0.7937,essentia,none,ok (no BPM claimed),,
+30971c40-e1b8-4471-b901-f5c16e014a41,Jungle FifthHit Cmin7,5.77,UNRELIABLE,126.68,0,AVAILABLE,G major,0.9336,essentia,none,ok (no BPM claimed),,
+ccf6196f-079e-4561-920b-35c1e119d0e8,Jungle FifthHit Emin7,5.77,UNRELIABLE,147.33,0,AVAILABLE,G# minor,0.8656,essentia,none,ok (no BPM claimed),,
+c535ec4a-e407-4cd2-a430-c36e7e628f70,Jungle FifthHit Gmin7,5.77,UNRELIABLE,105.21,0,AVAILABLE,B minor,0.8876,essentia,none,ok (no BPM claimed),,
+2b3e2a3b-3517-4125-b7f5-7e71f00fbf8b,Jungle JayPad Amin7,7.13,AVAILABLE,127.1,2.8403,AVAILABLE,A minor,0.8751,essentia,none,FALSE RELIABLE BPM,,
+ec34d520-2f08-40f6-a56f-f8e58dc5549d,Jungle JayPad Cmaj7,7.13,AVAILABLE,101.2,2.9957,AVAILABLE,C major,0.7184,essentia,none,FALSE RELIABLE BPM,,
+b51999b2-ef43-4a57-80b4-25305a079362,Jungle JayPad Emin7,7.13,AVAILABLE,161.5,3.0483,AVAILABLE,G major,0.8228,essentia,none,FALSE RELIABLE BPM,,
+87337e43-50cc-4596-ba7e-b542e2260a7b,Jungle JayPad Fmaj7,7.13,AVAILABLE,95.77,3.5157,AVAILABLE,A minor,0.7477,essentia,none,FALSE RELIABLE BPM,,
+c2bda976-8f86-4f52-b7cc-49a3ff2038e7,Jungle JayPad Gmaj7,7.13,AVAILABLE,96.43,2.8909,AVAILABLE,B minor,0.7504,essentia,none,FALSE RELIABLE BPM,,
+0675e7a7-a612-47c2-a497-45da1bec6fe8,Jungle ModStrings Amaj7,7.21,AVAILABLE,110.23,2.9628,AVAILABLE,A major,0.7669,essentia,none,FALSE RELIABLE BPM,,
+0959c87a-f6c3-4319-9f02-83fde50f82b4,Jungle ModStrings Cmin7,7.21,AVAILABLE,172.27,2.8303,AVAILABLE,D# major,0.8731,essentia,none,FALSE RELIABLE BPM,,
+729dfe85-a6fd-424f-a9e3-4c8d0deba2e6,Jungle ModStrings Emaj7,7.21,AVAILABLE,155.07,2.7503,AVAILABLE,G# minor,0.7473,essentia,none,FALSE RELIABLE BPM,,
+98d8c01f-44fe-4194-a016-c295e7315ba5,Jungle ModStrings Gmaj7,7.21,AVAILABLE,156.09,2.9181,AVAILABLE,B minor,0.7735,essentia,none,FALSE RELIABLE BPM,,
+9745fd52-a6f9-4faa-872c-7b6ae8cc8192,Jungle OccentPad Cmaj7,7.18,AVAILABLE,95.42,2.8562,AVAILABLE,E minor,0.7149,essentia,none,FALSE RELIABLE BPM,,
+1c310b8f-b1ef-4b6c-8f16-dac61baf8bdf,Jungle OccentPad Dmin7,7.18,AVAILABLE,161.5,2.9019,AVAILABLE,F major,0.7915,essentia,none,FALSE RELIABLE BPM,,
+d9727cdd-3f64-4b4f-b770-d200e2f2695a,Jungle OccentPad Fmaj7,7.18,AVAILABLE,148.31,2.7981,AVAILABLE,A minor,0.7915,essentia,none,FALSE RELIABLE BPM,,
+ab5ace13-c5c5-4dc2-bd75-aa15c69e61b3,Jungle OccentPad Gmin7,7.18,AVAILABLE,96.37,3.0624,AVAILABLE,G minor,0.8594,essentia,none,FALSE RELIABLE BPM,,
+60235518-4ae7-45c2-b591-417e0e29f6dd,Jungle SawnModPad Amaj7,6.63,AVAILABLE,101.12,3.5905,AVAILABLE,A major,0.8314,essentia,none,FALSE RELIABLE BPM,,
+bfebb862-e1fb-4144-be7c-127d1967788c,Jungle SawnModPad Eminsus2,6.63,AVAILABLE,117.47,3.4242,AVAILABLE,F# minor,0.7797,essentia,none,FALSE RELIABLE BPM,,
+cc854dab-4f84-4600-b622-f04e6cc4eb8f,Jungle SawnModPad Fmaj7,6.63,AVAILABLE,78.67,3.5905,AVAILABLE,A minor,0.8368,essentia,none,FALSE RELIABLE BPM,,
+5d3d72a5-830d-494f-a2a7-e1bbbbead29f,Jungle SawnModPad Gminsus2,6.63,AVAILABLE,113.61,3.749,AVAILABLE,G minor,0.8531,essentia,none,FALSE RELIABLE BPM,,
+4c96a42d-7e77-4381-8277-608c4bc95d8c,Jungle V String Amin9,6.91,AVAILABLE,95.02,3.3157,AVAILABLE,C major,0.7986,essentia,none,FALSE RELIABLE BPM,,
+d19efc21-24f1-4bd1-a09e-4ebbeb00f753,Jungle V String Bmin9,6.91,AVAILABLE,154.3,3.0915,AVAILABLE,B minor,0.8381,essentia,none,FALSE RELIABLE BPM,,
+706eb5b6-f6fe-445a-ae80-65b3b07db2ce,Jungle V String Dmin9,6.91,AVAILABLE,123.8,2.9212,AVAILABLE,D minor,0.83,essentia,none,FALSE RELIABLE BPM,,
+2adc378a-52ae-4464-b830-2a26df17cdef,Jungle V String Gmin9,6.91,AVAILABLE,137.84,3.2689,AVAILABLE,G minor,0.8107,essentia,none,FALSE RELIABLE BPM,,
+1b8654bc-be1a-42f5-9cbd-ccf7ffe447c7,Jungle WaveStrings Bmin9,6.99,AVAILABLE,99.8,3.0779,AVAILABLE,F# minor,0.7675,essentia,none,FALSE RELIABLE BPM,,
+8e541716-fef7-42ab-8551-60492d84301e,Jungle WaveStrings C9,6.99,AVAILABLE,93.99,3.2412,AVAILABLE,G major,0.8071,essentia,none,FALSE RELIABLE BPM,,
+fcfa44cf-11ff-40c9-ac2b-68f0b87029fc,Jungle WaveStrings Emin9,6.99,AVAILABLE,126.05,3.1745,AVAILABLE,E minor,0.8199,essentia,none,FALSE RELIABLE BPM,,
+1032a09c-1916-42c4-8e79-4750aca2398f,Jungle WaveStrings F9,6.99,AVAILABLE,113.9,3.249,AVAILABLE,C major,0.8561,essentia,none,FALSE RELIABLE BPM,,

@@ -1,0 +1,2231 @@
+{
+  "depth": 10,
+  "createdAt": "2026-12-19T11:11:10.343Z",
+  "queries": [
+    {
+      "id": "q01",
+      "type": "asset",
+      "title": "Jungle BeatA 158 01",
+      "assetId": "3822e7a8-b29a-498f-8c18-69ca0b5f8641",
+      "file": null,
+      "note": "Drum loop - Jungle BeatA 158 01",
+      "items": [
+        {
+          "assetId": "bbd6be00-c311-4a23-919a-b7184a637fc2",
+          "title": "Jungle BeatA 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "6e4a2107-f289-4830-a273-5cdfd740729d",
+          "title": "Jungle BeatB 160 01",
+          "relevance": null
+        },
+        {
+          "assetId": "8e5683d9-3f40-4ae8-8667-0981346c5c65",
+          "title": "Jungle BeatB 164 01",
+          "relevance": null
+        },
+        {
+          "assetId": "a1e5cb83-b163-476f-a6eb-5f8f16cc8308",
+          "title": "Jungle BeatD 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "fa22b17b-c213-4cc4-8022-cd487a9f984f",
+          "title": "Jungle BeatA 166 02",
+          "relevance": null
+        },
+        {
+          "assetId": "f95780d3-cb3a-414a-9be4-85bddda27756",
+          "title": "Jungle BeatA 172 01",
+          "relevance": null
+        },
+        {
+          "assetId": "cf6aed51-976b-4ccc-8b15-fbdca8562710",
+          "title": "Jungle BeatD 166 01",
+          "relevance": null
+        },
+        {
+          "assetId": "f8a59083-02fb-4896-b907-83893caf478a",
+          "title": "Jungle BeatA 166 0",
+          "relevance": null
+        },
+        {
+          "assetId": "64e176e3-bbe1-4042-b750-261c10c0e616",
+          "title": "Jungle BeatA 164 01",
+          "relevance": null
+        },
+        {
+          "assetId": "36029764-aa79-47ee-9c62-f6f72ed05259",
+          "title": "Jungle BeatD 168 01",
+          "relevance": null
+        },
+        {
+          "assetId": "3d0e5af2-3b3f-4f3f-b26a-67afb5217d2a",
+          "title": "Jungle BeatA 160 02",
+          "relevance": null
+        },
+        {
+          "assetId": "619f5cfa-91b7-4c06-9d47-269d0109eb6a",
+          "title": "Jungle BeatB 164 02",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "asset",
+      "title": "Jungle BeatB 160 01",
+      "assetId": "6e4a2107-f289-4830-a273-5cdfd740729d",
+      "file": null,
+      "note": "Drum loop - Jungle BeatB 160 01",
+      "items": [
+        {
+          "assetId": "9d7637ee-8a91-4bef-bc13-2b1f1efb3c8a",
+          "title": "Jungle BeatB 160 02",
+          "relevance": null
+        },
+        {
+          "assetId": "fae21337-4913-4c3a-81a2-63cd1160f49f",
+          "title": "Jungle BeatB 158 02",
+          "relevance": null
+        },
+        {
+          "assetId": "f8a59083-02fb-4896-b907-83893caf478a",
+          "title": "Jungle BeatA 166 0",
+          "relevance": null
+        },
+        {
+          "assetId": "0a69c441-acd5-4002-b68c-25d52b772a90",
+          "title": "Jungle BeatB 166 02",
+          "relevance": null
+        },
+        {
+          "assetId": "a79ac457-2fc0-4c9c-b8be-f4dc89249787",
+          "title": "Jungle BeatB 166 01",
+          "relevance": null
+        },
+        {
+          "assetId": "f4376a62-6ef5-4879-a725-2215367e5979",
+          "title": "Jungle BeatB 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "8e5683d9-3f40-4ae8-8667-0981346c5c65",
+          "title": "Jungle BeatB 164 01",
+          "relevance": null
+        },
+        {
+          "assetId": "8bdb7eee-22a0-4d71-819a-5ac87e5ff750",
+          "title": "Jungle BeatC 164 02",
+          "relevance": null
+        },
+        {
+          "assetId": "bbc29336-b0ef-4fff-9d26-eb555395edb4",
+          "title": "Jungle BeatB 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "f3b7b17f-e76e-4902-beaa-9338ad2649a1",
+          "title": "Jungle BeatA 170 01",
+          "relevance": null
+        },
+        {
+          "assetId": "3822e7a8-b29a-498f-8c18-69ca0b5f8641",
+          "title": "Jungle BeatA 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "619f5cfa-91b7-4c06-9d47-269d0109eb6a",
+          "title": "Jungle BeatB 164 02",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "asset",
+      "title": "Jungle BeatC 164 01",
+      "assetId": "6185f90d-d2f7-4701-90ee-a5fa1ec5aa42",
+      "file": null,
+      "note": "Drum loop - Jungle BeatC 164 01",
+      "items": [
+        {
+          "assetId": "a79ac457-2fc0-4c9c-b8be-f4dc89249787",
+          "title": "Jungle BeatB 166 01",
+          "relevance": null
+        },
+        {
+          "assetId": "85bc5d6d-c6d6-42d4-a671-52faf5c1946b",
+          "title": "Jungle BeatB 170 01",
+          "relevance": null
+        },
+        {
+          "assetId": "6991bde9-c3ab-44a3-be1f-bbfb54192a17",
+          "title": "Jungle BeatC 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "8bdb7eee-22a0-4d71-819a-5ac87e5ff750",
+          "title": "Jungle BeatC 164 02",
+          "relevance": null
+        },
+        {
+          "assetId": "bbc29336-b0ef-4fff-9d26-eb555395edb4",
+          "title": "Jungle BeatB 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "6e4a2107-f289-4830-a273-5cdfd740729d",
+          "title": "Jungle BeatB 160 01",
+          "relevance": null
+        },
+        {
+          "assetId": "f4376a62-6ef5-4879-a725-2215367e5979",
+          "title": "Jungle BeatB 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "0a69c441-acd5-4002-b68c-25d52b772a90",
+          "title": "Jungle BeatB 166 02",
+          "relevance": null
+        },
+        {
+          "assetId": "fae21337-4913-4c3a-81a2-63cd1160f49f",
+          "title": "Jungle BeatB 158 02",
+          "relevance": null
+        },
+        {
+          "assetId": "480baa6e-9cbc-43b4-8b5c-97bcf6b18e16",
+          "title": "Jungle BeatC 160 02",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "asset",
+      "title": "Jungle BeatD 166 01",
+      "assetId": "cf6aed51-976b-4ccc-8b15-fbdca8562710",
+      "file": null,
+      "note": "Drum loop - Jungle BeatD 166 01",
+      "items": [
+        {
+          "assetId": "3822e7a8-b29a-498f-8c18-69ca0b5f8641",
+          "title": "Jungle BeatA 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "64e176e3-bbe1-4042-b750-261c10c0e616",
+          "title": "Jungle BeatA 164 01",
+          "relevance": null
+        },
+        {
+          "assetId": "cc269cd7-19de-482f-a02a-3435acd2ee57",
+          "title": "Jungle BeatD 168 02",
+          "relevance": null
+        },
+        {
+          "assetId": "68bd79dc-a13f-4366-8b51-a6ee749bca2d",
+          "title": "Jungle BeatA 158 02",
+          "relevance": null
+        },
+        {
+          "assetId": "1cdcb760-fbbb-4ca8-8cdf-437c26b0428b",
+          "title": "Jungle BeatD 170 01",
+          "relevance": null
+        },
+        {
+          "assetId": "3d0e5af2-3b3f-4f3f-b26a-67afb5217d2a",
+          "title": "Jungle BeatA 160 02",
+          "relevance": null
+        },
+        {
+          "assetId": "8e5683d9-3f40-4ae8-8667-0981346c5c65",
+          "title": "Jungle BeatB 164 01",
+          "relevance": null
+        },
+        {
+          "assetId": "f95780d3-cb3a-414a-9be4-85bddda27756",
+          "title": "Jungle BeatA 172 01",
+          "relevance": null
+        },
+        {
+          "assetId": "a1e5cb83-b163-476f-a6eb-5f8f16cc8308",
+          "title": "Jungle BeatD 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "36029764-aa79-47ee-9c62-f6f72ed05259",
+          "title": "Jungle BeatD 168 01",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "asset",
+      "title": "Jungle BeatA 168 01",
+      "assetId": "c6fd6817-25cd-4eb2-8353-67e6ae1b766d",
+      "file": null,
+      "note": "Drum loop - Jungle BeatA 168 01",
+      "items": [
+        {
+          "assetId": "68bd79dc-a13f-4366-8b51-a6ee749bca2d",
+          "title": "Jungle BeatA 158 02",
+          "relevance": null
+        },
+        {
+          "assetId": "cf6aed51-976b-4ccc-8b15-fbdca8562710",
+          "title": "Jungle BeatD 166 01",
+          "relevance": null
+        },
+        {
+          "assetId": "bbd6be00-c311-4a23-919a-b7184a637fc2",
+          "title": "Jungle BeatA 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "8e5683d9-3f40-4ae8-8667-0981346c5c65",
+          "title": "Jungle BeatB 164 01",
+          "relevance": null
+        },
+        {
+          "assetId": "84df64e0-c341-4083-8604-26f5132efb8f",
+          "title": "Jungle BeatD 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "0a4a5865-92dd-4465-a728-687317a7753a",
+          "title": "Jungle BeatB 170 02",
+          "relevance": null
+        },
+        {
+          "assetId": "fa22b17b-c213-4cc4-8022-cd487a9f984f",
+          "title": "Jungle BeatA 166 02",
+          "relevance": null
+        },
+        {
+          "assetId": "c0fc5ba1-8777-412a-8420-bbba48f4d488",
+          "title": "Jungle BeatA 168 02",
+          "relevance": null
+        },
+        {
+          "assetId": "36029764-aa79-47ee-9c62-f6f72ed05259",
+          "title": "Jungle BeatD 168 01",
+          "relevance": null
+        },
+        {
+          "assetId": "f95780d3-cb3a-414a-9be4-85bddda27756",
+          "title": "Jungle BeatA 172 01",
+          "relevance": null
+        },
+        {
+          "assetId": "2ecca099-5340-4a3d-9a49-8b867ca4620a",
+          "title": "Jungle BeatA 170 02",
+          "relevance": null
+        },
+        {
+          "assetId": "3822e7a8-b29a-498f-8c18-69ca0b5f8641",
+          "title": "Jungle BeatA 158 01",
+          "relevance": null
+        },
+        {
+          "assetId": "3d0e5af2-3b3f-4f3f-b26a-67afb5217d2a",
+          "title": "Jungle BeatA 160 02",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "asset",
+      "title": "Jungle BeatB 170 01",
+      "assetId": "85bc5d6d-c6d6-42d4-a671-52faf5c1946b",
+      "file": null,
+      "note": "Drum loop - Jungle BeatB 170 01",
+      "items": [
+        {
+          "assetId": "f4376a62-6ef5-4879-a725-2215367e5979",
+          "title": "Jungle BeatB 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "bbd6be00-c311-4a23-919a-b7184a637fc2",
+          "title": "Jungle BeatA 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "fae21337-4913-4c3a-81a2-63cd1160f49f",
+          "title": "Jungle BeatB 158 02",
+          "relevance": null
+        },
+        {
+          "assetId": "0a69c441-acd5-4002-b68c-25d52b772a90",
+          "title": "Jungle BeatB 166 02",
+          "relevance": null
+        },
+        {
+          "assetId": "6e4a2107-f289-4830-a273-5cdfd740729d",
+          "title": "Jungle BeatB 160 01",
+          "relevance": null
+        },
+        {
+          "assetId": "31c1bf95-8d1c-422b-939a-da3143fcc255",
+          "title": "Jungle BeatB 168 01",
+          "relevance": null
+        },
+        {
+          "assetId": "a79ac457-2fc0-4c9c-b8be-f4dc89249787",
+          "title": "Jungle BeatB 166 01",
+          "relevance": null
+        },
+        {
+          "assetId": "619f5cfa-91b7-4c06-9d47-269d0109eb6a",
+          "title": "Jungle BeatB 164 02",
+          "relevance": null
+        },
+        {
+          "assetId": "6185f90d-d2f7-4701-90ee-a5fa1ec5aa42",
+          "title": "Jungle BeatC 164 01",
+          "relevance": null
+        },
+        {
+          "assetId": "8e5683d9-3f40-4ae8-8667-0981346c5c65",
+          "title": "Jungle BeatB 164 01",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "asset",
+      "title": "Jungle BeatC 172 01",
+      "assetId": "9b999cef-cf73-4b10-9b7f-013999726c4b",
+      "file": null,
+      "note": "Drum loop - Jungle BeatC 172 01",
+      "items": [
+        {
+          "assetId": "ab385bbb-13ab-4f89-ac73-6875334cd2df",
+          "title": "Jungle BeatB 168 02",
+          "relevance": null
+        },
+        {
+          "assetId": "65a670e7-f63c-4998-a979-284d1dd4abd3",
+          "title": "Jungle BeatC 158 02",
+          "relevance": null
+        },
+        {
+          "assetId": "31c1bf95-8d1c-422b-939a-da3143fcc255",
+          "title": "Jungle BeatB 168 01",
+          "relevance": null
+        },
+        {
+          "assetId": "b4935535-854a-4ac1-8a8a-5e618f916ad1",
+          "title": "Jungle BeatC 168 02",
+          "relevance": null
+        },
+        {
+          "assetId": "ed5530ca-57f5-4c18-baa2-288e4b9fbf24",
+          "title": "Jungle BeatC 166 01",
+          "relevance": null
+        },
+        {
+          "assetId": "d2a8ead4-b434-49af-92d6-046971d81fdd",
+          "title": "Jungle BeatC 168 01",
+          "relevance": null
+        },
+        {
+          "assetId": "a3ec5c34-508c-4ca9-bd1e-cf0dff8a1ae2",
+          "title": "Jungle BeatC 170 01",
+          "relevance": null
+        },
+        {
+          "assetId": "f8cbd2aa-0a79-47ee-9dce-15b452a595da",
+          "title": "Jungle BeatC 166 02",
+          "relevance": null
+        },
+        {
+          "assetId": "d409585d-ea9e-45f4-a9e9-5bfe15edba7a",
+          "title": "Sesame Street (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "ba5f7fc0-9bc3-49f2-baa7-b23911d454b2",
+          "title": "Jungle BeatC 172 02",
+          "relevance": null
+        },
+        {
+          "assetId": "07f6ba4b-89cb-4c25-80ce-062715f8cb0b",
+          "title": "Jungle BeatC 170 02",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "asset",
+      "title": "Jungle BassA 158 Bmin",
+      "assetId": "87922586-a93a-4272-8253-5afd515c3c01",
+      "file": null,
+      "note": "Bass loop - Jungle BassA 158 Bmin",
+      "items": [
+        {
+          "assetId": "461c88c2-d7ed-43f7-81ba-d663bd0f33b5",
+          "title": "Jungle BassA 158 E",
+          "relevance": null
+        },
+        {
+          "assetId": "2439b9ac-d288-45b0-9849-073f4d41fc7f",
+          "title": "Jungle BassA Multi B1",
+          "relevance": null
+        },
+        {
+          "assetId": "25ec947f-723e-463f-b359-ec2a50444baf",
+          "title": "Jungle BassA 164 G",
+          "relevance": null
+        },
+        {
+          "assetId": "13fe736a-b64e-41e7-85a4-2eed7418f2a7",
+          "title": "Jungle BassB 170 Gmin",
+          "relevance": null
+        },
+        {
+          "assetId": "538063f3-4f1b-410d-ab79-02d6e3db4cbc",
+          "title": "Jungle BassA 172 G",
+          "relevance": null
+        },
+        {
+          "assetId": "ef3879a8-4004-4ad2-860e-1631c31604e7",
+          "title": "Jungle BassA 160 F",
+          "relevance": null
+        },
+        {
+          "assetId": "ae26e677-6bb8-4f2e-b4ae-54b387d616a0",
+          "title": "Jungle BassB 172 Fmin",
+          "relevance": null
+        },
+        {
+          "assetId": "b4585fb8-a3c8-4d59-8930-fea65c798074",
+          "title": "Jungle BassA 166 E",
+          "relevance": null
+        },
+        {
+          "assetId": "a94b519f-2e3d-4d5c-8d39-594aa245b115",
+          "title": "Jungle BassA 172 D",
+          "relevance": null
+        },
+        {
+          "assetId": "0b185d2d-56ff-47ac-83b2-d3aecc02bb19",
+          "title": "Jungle BassA 170 C",
+          "relevance": null
+        },
+        {
+          "assetId": "92124f83-faa8-4003-9aa5-9b53f66cb188",
+          "title": "Jungle BassA 168 G",
+          "relevance": null
+        },
+        {
+          "assetId": "0040cdc9-d5da-445e-8bb2-10cb6b8a5aa8",
+          "title": "Jungle BassD 164 F",
+          "relevance": null
+        },
+        {
+          "assetId": "f068c4bd-33bd-4645-a832-7fc2841cec52",
+          "title": "Jungle BassA 160 C",
+          "relevance": null
+        },
+        {
+          "assetId": "c57262d6-59c1-43d8-b24f-2af522c815c2",
+          "title": "Jungle BassA 166 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "72ed23e2-ea36-4318-9646-c4aac8df0ea3",
+          "title": "Jungle BassA Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "1b969284-18bc-4bc7-80df-58a8f3c85235",
+          "title": "Jungle BassA 170 Gmin",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "asset",
+      "title": "Jungle BassB 160 D",
+      "assetId": "23facf80-4e97-4101-9775-1022561f61d3",
+      "file": null,
+      "note": "Bass loop - Jungle BassB 160 D",
+      "items": [
+        {
+          "assetId": "4a980e4e-dc48-432f-90e8-a3c5895949e8",
+          "title": "Jungle BassD 158 Emin",
+          "relevance": null
+        },
+        {
+          "assetId": "b507b988-1d41-4560-8905-ab807bdd74a8",
+          "title": "Jungle BassC 164 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "a844a9f0-b2a9-46b2-a46c-5aab6796a6c3",
+          "title": "Jungle BassD 160 E",
+          "relevance": null
+        },
+        {
+          "assetId": "0b185d2d-56ff-47ac-83b2-d3aecc02bb19",
+          "title": "Jungle BassA 170 C",
+          "relevance": null
+        },
+        {
+          "assetId": "6a5623f5-5133-4c27-9004-525c148e456e",
+          "title": "Jungle BassB 168 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "72ed23e2-ea36-4318-9646-c4aac8df0ea3",
+          "title": "Jungle BassA Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "86582662-d8b4-49c0-8146-7d83e6a059be",
+          "title": "Jungle BassB 160 G",
+          "relevance": null
+        },
+        {
+          "assetId": "b6681630-efab-4548-aec7-ee1fcac7175a",
+          "title": "Jungle BassB 166 D",
+          "relevance": null
+        },
+        {
+          "assetId": "f65728e0-53a0-46d5-8346-b12a0459447c",
+          "title": "Jungle BassB 164 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "ef42e3fd-5ab3-43c5-a390-92d7df978911",
+          "title": "Jungle BassB 172 C",
+          "relevance": null
+        },
+        {
+          "assetId": "f0a0ef6b-7784-4622-8815-343b17b2c50b",
+          "title": "Jungle BassD 164 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "5f4f1931-a51c-4bbd-9e17-fe5046a5a341",
+          "title": "Jungle BassD 168 Fmin",
+          "relevance": null
+        },
+        {
+          "assetId": "c6411d3a-2b6b-4f86-a4e6-07f00e5b6737",
+          "title": "Jungle BassB 168 D",
+          "relevance": null
+        },
+        {
+          "assetId": "ae26e677-6bb8-4f2e-b4ae-54b387d616a0",
+          "title": "Jungle BassB 172 Fmin",
+          "relevance": null
+        },
+        {
+          "assetId": "f6d0efce-0fee-4384-b4b7-aa4912ca6bb3",
+          "title": "Jungle BassD 166 Fmin",
+          "relevance": null
+        },
+        {
+          "assetId": "00a7d2a9-4bdb-46b8-a9f6-ec303c817391",
+          "title": "Jungle BassB 164 E",
+          "relevance": null
+        },
+        {
+          "assetId": "765d1f6c-aa4c-46cd-b3e4-6ea63468921d",
+          "title": "Jungle BassA Multi F1",
+          "relevance": null
+        },
+        {
+          "assetId": "0040cdc9-d5da-445e-8bb2-10cb6b8a5aa8",
+          "title": "Jungle BassD 164 F",
+          "relevance": null
+        },
+        {
+          "assetId": "2e9acefd-8907-4f73-ac27-dcbffd1eb468",
+          "title": "Jungle BassB 158 Gmin",
+          "relevance": null
+        },
+        {
+          "assetId": "6ae07469-6fb6-4053-b410-4aaa2fd2c520",
+          "title": "Jungle BassD 166 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "a94b519f-2e3d-4d5c-8d39-594aa245b115",
+          "title": "Jungle BassA 172 D",
+          "relevance": null
+        },
+        {
+          "assetId": "3e3f82fe-4dfa-46f6-af31-14170396ee02",
+          "title": "Jungle BassB 170 D",
+          "relevance": null
+        },
+        {
+          "assetId": "7c2d55da-6348-4ef4-9cbc-ff6b693dd24a",
+          "title": "Jungle BassD 170 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "fb40d195-f1b1-4be5-944c-caaac214448d",
+          "title": "Jungle BassC 158 Dmin",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "asset",
+      "title": "Jungle BassC 164 A",
+      "assetId": "d339d6c0-978c-4bca-8447-fbd200f1dab7",
+      "file": null,
+      "note": "Bass loop - Jungle BassC 164 A",
+      "items": [
+        {
+          "assetId": "2361b364-dbd2-4c28-8ed0-68805cf534a4",
+          "title": "Jungle BassD 168 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "0b185d2d-56ff-47ac-83b2-d3aecc02bb19",
+          "title": "Jungle BassA 170 C",
+          "relevance": null
+        },
+        {
+          "assetId": "c5381a4b-83c1-4739-af47-fac48c3a4e03",
+          "title": "Jungle BassC 158 A",
+          "relevance": null
+        },
+        {
+          "assetId": "07fd13eb-383f-447d-a4f8-8fb3a1daa5ba",
+          "title": "Jungle BassC 172 C",
+          "relevance": null
+        },
+        {
+          "assetId": "913ec954-5e2a-4ffb-875a-55c0d6851625",
+          "title": "Jungle BassC 160 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "b507b988-1d41-4560-8905-ab807bdd74a8",
+          "title": "Jungle BassC 164 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "fb40d195-f1b1-4be5-944c-caaac214448d",
+          "title": "Jungle BassC 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "05509820-21aa-4b0b-a449-404e2a2bdd43",
+          "title": "Jungle BassC 170 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "98c543dd-5a36-476d-b513-cdae69c6075c",
+          "title": "Jungle BassC 168 E",
+          "relevance": null
+        },
+        {
+          "assetId": "19459919-a7f8-4791-aef4-495b239fe143",
+          "title": "Jungle BassB 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "205a7e09-1af1-4b67-b987-b3f4d4853de0",
+          "title": "Jungle BassA 168 C",
+          "relevance": null
+        },
+        {
+          "assetId": "56fb16d9-bc28-4f65-ae2a-d5b8dfa2fde3",
+          "title": "Jungle BassC 170 E",
+          "relevance": null
+        },
+        {
+          "assetId": "6a5623f5-5133-4c27-9004-525c148e456e",
+          "title": "Jungle BassB 168 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "df441fff-7209-4e7e-963b-fc4463cab700",
+          "title": "Jungle BassD 172 D",
+          "relevance": null
+        },
+        {
+          "assetId": "207fbfc5-91a9-4ab1-ba92-908b29622284",
+          "title": "Jungle BassC 168 B",
+          "relevance": null
+        },
+        {
+          "assetId": "9e265e96-b687-457c-8a0a-4d9fc5d48018",
+          "title": "Jungle BassC 172 E",
+          "relevance": null
+        },
+        {
+          "assetId": "d2bc0907-bb9f-4672-b880-39afd1c3dbe2",
+          "title": "Dread Bass 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "97d10695-7c2e-4c9b-951b-641162e12d2c",
+          "title": "Jungle BassC 160 Dmin",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "asset",
+      "title": "Jungle BassD 166 Cmin",
+      "assetId": "6ae07469-6fb6-4053-b410-4aaa2fd2c520",
+      "file": null,
+      "note": "Bass loop - Jungle BassD 166 Cmin",
+      "items": [
+        {
+          "assetId": "23facf80-4e97-4101-9775-1022561f61d3",
+          "title": "Jungle BassB 160 D",
+          "relevance": null
+        },
+        {
+          "assetId": "46398c82-e42a-44fc-9612-d41e2a61d0a9",
+          "title": "Jungle BassD Multi F0",
+          "relevance": null
+        },
+        {
+          "assetId": "b6681630-efab-4548-aec7-ee1fcac7175a",
+          "title": "Jungle BassB 166 D",
+          "relevance": null
+        },
+        {
+          "assetId": "f6d0efce-0fee-4384-b4b7-aa4912ca6bb3",
+          "title": "Jungle BassD 166 Fmin",
+          "relevance": null
+        },
+        {
+          "assetId": "19459919-a7f8-4791-aef4-495b239fe143",
+          "title": "Jungle BassB 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "94337244-eefc-43b2-8565-5fb11ab3de7b",
+          "title": "Jungle BassD Multi F1",
+          "relevance": null
+        },
+        {
+          "assetId": "fb40d195-f1b1-4be5-944c-caaac214448d",
+          "title": "Jungle BassC 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "5ffbcc90-48e6-4df5-a40e-77f2e0240118",
+          "title": "Jungle BassD 160 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "7c2d55da-6348-4ef4-9cbc-ff6b693dd24a",
+          "title": "Jungle BassD 170 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "b507b988-1d41-4560-8905-ab807bdd74a8",
+          "title": "Jungle BassC 164 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "4a980e4e-dc48-432f-90e8-a3c5895949e8",
+          "title": "Jungle BassD 158 Emin",
+          "relevance": null
+        },
+        {
+          "assetId": "0040cdc9-d5da-445e-8bb2-10cb6b8a5aa8",
+          "title": "Jungle BassD 164 F",
+          "relevance": null
+        },
+        {
+          "assetId": "9615fae3-1feb-4293-9476-08c430ae3e18",
+          "title": "Jungle BassD Multi A0",
+          "relevance": null
+        },
+        {
+          "assetId": "dff4487a-88e4-4848-b904-689712c76eca",
+          "title": "Jungle BassD 172 G",
+          "relevance": null
+        },
+        {
+          "assetId": "ef42e3fd-5ab3-43c5-a390-92d7df978911",
+          "title": "Jungle BassB 172 C",
+          "relevance": null
+        },
+        {
+          "assetId": "2361b364-dbd2-4c28-8ed0-68805cf534a4",
+          "title": "Jungle BassD 168 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "1bc041c0-649d-4260-8fd1-5e2284c5cb94",
+          "title": "Reese Bass 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "a844a9f0-b2a9-46b2-a46c-5aab6796a6c3",
+          "title": "Jungle BassD 160 E",
+          "relevance": null
+        },
+        {
+          "assetId": "c6411d3a-2b6b-4f86-a4e6-07f00e5b6737",
+          "title": "Jungle BassB 168 D",
+          "relevance": null
+        },
+        {
+          "assetId": "f0a0ef6b-7784-4622-8815-343b17b2c50b",
+          "title": "Jungle BassD 164 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "06720640-32b3-48a8-99be-1914448d838a",
+          "title": "Jungle BassD 158 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "5f4f1931-a51c-4bbd-9e17-fe5046a5a341",
+          "title": "Jungle BassD 168 Fmin",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "asset",
+      "title": "Jungle BassA 168 C",
+      "assetId": "205a7e09-1af1-4b67-b987-b3f4d4853de0",
+      "file": null,
+      "note": "Bass loop - Jungle BassA 168 C",
+      "items": [
+        {
+          "assetId": "92124f83-faa8-4003-9aa5-9b53f66cb188",
+          "title": "Jungle BassA 168 G",
+          "relevance": null
+        },
+        {
+          "assetId": "25ec947f-723e-463f-b359-ec2a50444baf",
+          "title": "Jungle BassA 164 G",
+          "relevance": null
+        },
+        {
+          "assetId": "b8800e3b-d1a7-4d3e-97db-2ffc03b899de",
+          "title": "Jungle BassB 166 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "0b185d2d-56ff-47ac-83b2-d3aecc02bb19",
+          "title": "Jungle BassA 170 C",
+          "relevance": null
+        },
+        {
+          "assetId": "913ec954-5e2a-4ffb-875a-55c0d6851625",
+          "title": "Jungle BassC 160 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "00a7d2a9-4bdb-46b8-a9f6-ec303c817391",
+          "title": "Jungle BassB 164 E",
+          "relevance": null
+        },
+        {
+          "assetId": "c5381a4b-83c1-4739-af47-fac48c3a4e03",
+          "title": "Jungle BassC 158 A",
+          "relevance": null
+        },
+        {
+          "assetId": "c6411d3a-2b6b-4f86-a4e6-07f00e5b6737",
+          "title": "Jungle BassB 168 D",
+          "relevance": null
+        },
+        {
+          "assetId": "df441fff-7209-4e7e-963b-fc4463cab700",
+          "title": "Jungle BassD 172 D",
+          "relevance": null
+        },
+        {
+          "assetId": "a94b519f-2e3d-4d5c-8d39-594aa245b115",
+          "title": "Jungle BassA 172 D",
+          "relevance": null
+        },
+        {
+          "assetId": "c57262d6-59c1-43d8-b24f-2af522c815c2",
+          "title": "Jungle BassA 166 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "ef3879a8-4004-4ad2-860e-1631c31604e7",
+          "title": "Jungle BassA 160 F",
+          "relevance": null
+        },
+        {
+          "assetId": "461c88c2-d7ed-43f7-81ba-d663bd0f33b5",
+          "title": "Jungle BassA 158 E",
+          "relevance": null
+        },
+        {
+          "assetId": "538063f3-4f1b-410d-ab79-02d6e3db4cbc",
+          "title": "Jungle BassA 172 G",
+          "relevance": null
+        },
+        {
+          "assetId": "b4585fb8-a3c8-4d59-8930-fea65c798074",
+          "title": "Jungle BassA 166 E",
+          "relevance": null
+        },
+        {
+          "assetId": "19459919-a7f8-4791-aef4-495b239fe143",
+          "title": "Jungle BassB 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "adc0cafa-9819-4584-9ced-3a6cc76892ea",
+          "title": "Jungle BassA 164 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "6a5623f5-5133-4c27-9004-525c148e456e",
+          "title": "Jungle BassB 168 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "f068c4bd-33bd-4645-a832-7fc2841cec52",
+          "title": "Jungle BassA 160 C",
+          "relevance": null
+        },
+        {
+          "assetId": "d339d6c0-978c-4bca-8447-fbd200f1dab7",
+          "title": "Jungle BassC 164 A",
+          "relevance": null
+        },
+        {
+          "assetId": "6b0f9966-ce10-4785-ac87-28a7e9350253",
+          "title": "808 3 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "23facf80-4e97-4101-9775-1022561f61d3",
+          "title": "Jungle BassB 160 D",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "asset",
+      "title": "Jungle BassB 170 D",
+      "assetId": "3e3f82fe-4dfa-46f6-af31-14170396ee02",
+      "file": null,
+      "note": "Bass loop - Jungle BassB 170 D",
+      "items": [
+        {
+          "assetId": "5ffbcc90-48e6-4df5-a40e-77f2e0240118",
+          "title": "Jungle BassD 160 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "e8937d92-7566-490c-b6c1-8dc42b7314fd",
+          "title": "Jungle BassC Multi D0",
+          "relevance": null
+        },
+        {
+          "assetId": "c6411d3a-2b6b-4f86-a4e6-07f00e5b6737",
+          "title": "Jungle BassB 168 D",
+          "relevance": null
+        },
+        {
+          "assetId": "4a980e4e-dc48-432f-90e8-a3c5895949e8",
+          "title": "Jungle BassD 158 Emin",
+          "relevance": null
+        },
+        {
+          "assetId": "b8800e3b-d1a7-4d3e-97db-2ffc03b899de",
+          "title": "Jungle BassB 166 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "a94b519f-2e3d-4d5c-8d39-594aa245b115",
+          "title": "Jungle BassA 172 D",
+          "relevance": null
+        },
+        {
+          "assetId": "dff4487a-88e4-4848-b904-689712c76eca",
+          "title": "Jungle BassD 172 G",
+          "relevance": null
+        },
+        {
+          "assetId": "410198ef-477a-48ed-b022-20a40cc1e3db",
+          "title": "Jungle BassD Multi D1",
+          "relevance": null
+        },
+        {
+          "assetId": "ae26e677-6bb8-4f2e-b4ae-54b387d616a0",
+          "title": "Jungle BassB 172 Fmin",
+          "relevance": null
+        },
+        {
+          "assetId": "f65728e0-53a0-46d5-8346-b12a0459447c",
+          "title": "Jungle BassB 164 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "6a5623f5-5133-4c27-9004-525c148e456e",
+          "title": "Jungle BassB 168 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "b6681630-efab-4548-aec7-ee1fcac7175a",
+          "title": "Jungle BassB 166 D",
+          "relevance": null
+        },
+        {
+          "assetId": "19459919-a7f8-4791-aef4-495b239fe143",
+          "title": "Jungle BassB 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "86582662-d8b4-49c0-8146-7d83e6a059be",
+          "title": "Jungle BassB 160 G",
+          "relevance": null
+        },
+        {
+          "assetId": "00a7d2a9-4bdb-46b8-a9f6-ec303c817391",
+          "title": "Jungle BassB 164 E",
+          "relevance": null
+        },
+        {
+          "assetId": "06720640-32b3-48a8-99be-1914448d838a",
+          "title": "Jungle BassD 158 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "23facf80-4e97-4101-9775-1022561f61d3",
+          "title": "Jungle BassB 160 D",
+          "relevance": null
+        },
+        {
+          "assetId": "0b185d2d-56ff-47ac-83b2-d3aecc02bb19",
+          "title": "Jungle BassA 170 C",
+          "relevance": null
+        },
+        {
+          "assetId": "97d10695-7c2e-4c9b-951b-641162e12d2c",
+          "title": "Jungle BassC 160 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "2e9acefd-8907-4f73-ac27-dcbffd1eb468",
+          "title": "Jungle BassB 158 Gmin",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "asset",
+      "title": "Jungle BassC 172 C",
+      "assetId": "07fd13eb-383f-447d-a4f8-8fb3a1daa5ba",
+      "file": null,
+      "note": "Bass loop - Jungle BassC 172 C",
+      "items": [
+        {
+          "assetId": "207fbfc5-91a9-4ab1-ba92-908b29622284",
+          "title": "Jungle BassC 168 B",
+          "relevance": null
+        },
+        {
+          "assetId": "b7f424e7-49c9-4050-9596-0c87f4d974d0",
+          "title": "Dread Bass 1 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "d2bc0907-bb9f-4672-b880-39afd1c3dbe2",
+          "title": "Dread Bass 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "9475823d-712c-4d3d-9855-0ddd200d4336",
+          "title": "Jungle BassC 166 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "2361b364-dbd2-4c28-8ed0-68805cf534a4",
+          "title": "Jungle BassD 168 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "97d10695-7c2e-4c9b-951b-641162e12d2c",
+          "title": "Jungle BassC 160 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "6a5623f5-5133-4c27-9004-525c148e456e",
+          "title": "Jungle BassB 168 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "c5381a4b-83c1-4739-af47-fac48c3a4e03",
+          "title": "Jungle BassC 158 A",
+          "relevance": null
+        },
+        {
+          "assetId": "6b0f9966-ce10-4785-ac87-28a7e9350253",
+          "title": "808 3 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "b507b988-1d41-4560-8905-ab807bdd74a8",
+          "title": "Jungle BassC 164 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "19459919-a7f8-4791-aef4-495b239fe143",
+          "title": "Jungle BassB 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "05509820-21aa-4b0b-a449-404e2a2bdd43",
+          "title": "Jungle BassC 170 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "53bb4b85-1a42-40e3-b83f-62a395b311ea",
+          "title": "Reese Bass 1 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "fb40d195-f1b1-4be5-944c-caaac214448d",
+          "title": "Jungle BassC 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "913ec954-5e2a-4ffb-875a-55c0d6851625",
+          "title": "Jungle BassC 160 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "56fb16d9-bc28-4f65-ae2a-d5b8dfa2fde3",
+          "title": "Jungle BassC 170 E",
+          "relevance": null
+        },
+        {
+          "assetId": "b8800e3b-d1a7-4d3e-97db-2ffc03b899de",
+          "title": "Jungle BassB 166 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "d339d6c0-978c-4bca-8447-fbd200f1dab7",
+          "title": "Jungle BassC 164 A",
+          "relevance": null
+        },
+        {
+          "assetId": "e02a50c7-a6dc-47e5-9d3a-0802c08fcf45",
+          "title": "Jungle BassC Multi C0",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "asset",
+      "title": "Jungle BassA Multi A0",
+      "assetId": "a31131a5-7c60-49da-a20c-03446fd94a74",
+      "file": null,
+      "note": "Bass one-shot - Jungle BassA Multi A0",
+      "items": [
+        {
+          "assetId": "cfeb6a76-9b53-41b6-9d4c-3883b4521d90",
+          "title": "Jungle BassC Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "7c9808a8-ce23-45f8-8f03-ffb4ddfb7023",
+          "title": "Jungle BassB Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "2361b364-dbd2-4c28-8ed0-68805cf534a4",
+          "title": "Jungle BassD 168 Cmin",
+          "relevance": null
+        },
+        {
+          "assetId": "f2ace108-9e69-43e1-a868-4a0ade4950c8",
+          "title": "Jungle BassB Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "37ed8a01-ad0f-4a67-b9f8-3aba123df29b",
+          "title": "Jungle BassA Multi A1",
+          "relevance": null
+        },
+        {
+          "assetId": "7b126c6b-e713-402b-838f-600c9f18cb0b",
+          "title": "Jungle BassA Multi F0",
+          "relevance": null
+        },
+        {
+          "assetId": "f070b917-bc74-47a4-986e-34154aa72e5c",
+          "title": "Jungle BassA Multi D1",
+          "relevance": null
+        },
+        {
+          "assetId": "5c28b2de-4dd9-4007-b0d3-3efa05b580f5",
+          "title": "Jungle BassD Multi B1",
+          "relevance": null
+        },
+        {
+          "assetId": "3ca65bdd-1f8f-48f4-9f3d-edd215748e1e",
+          "title": "Jungle BassA Multi G0",
+          "relevance": null
+        },
+        {
+          "assetId": "765d1f6c-aa4c-46cd-b3e4-6ea63468921d",
+          "title": "Jungle BassA Multi F1",
+          "relevance": null
+        },
+        {
+          "assetId": "888ced7c-001d-4dd2-8ec1-3a18ad1e424a",
+          "title": "Jungle BassA Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "6a4cd169-49a1-4486-ab00-a3c9d98ab52b",
+          "title": "Jungle BassA Multi E0",
+          "relevance": null
+        },
+        {
+          "assetId": "68bc06c4-dd36-4e8a-8549-6c7442b1a461",
+          "title": "Jungle BassD Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "23cb0ac7-bc09-415c-b794-bf221836c8dc",
+          "title": "Jungle BassA Multi E1",
+          "relevance": null
+        },
+        {
+          "assetId": "f65728e0-53a0-46d5-8346-b12a0459447c",
+          "title": "Jungle BassB 164 Bmin",
+          "relevance": null
+        },
+        {
+          "assetId": "72ed23e2-ea36-4318-9646-c4aac8df0ea3",
+          "title": "Jungle BassA Multi C1",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "asset",
+      "title": "Jungle BassB Multi B0",
+      "assetId": "7c9808a8-ce23-45f8-8f03-ffb4ddfb7023",
+      "file": null,
+      "note": "Bass one-shot - Jungle BassB Multi B0",
+      "items": [
+        {
+          "assetId": "994eb342-684b-4732-95d7-69df690cef70",
+          "title": "Jungle BassB Multi D1",
+          "relevance": null
+        },
+        {
+          "assetId": "68bc06c4-dd36-4e8a-8549-6c7442b1a461",
+          "title": "Jungle BassD Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "d9926843-0ba0-45d4-8c60-dbef224b29a9",
+          "title": "Jungle BassB Multi A0",
+          "relevance": null
+        },
+        {
+          "assetId": "ba598f4b-eefd-4896-ae8c-6c56e1ec3b48",
+          "title": "Jungle BassB Multi F1",
+          "relevance": null
+        },
+        {
+          "assetId": "bb41cfe1-9895-4229-8f2b-2001238f3900",
+          "title": "Jungle BassD Multi E0",
+          "relevance": null
+        },
+        {
+          "assetId": "6a4cd169-49a1-4486-ab00-a3c9d98ab52b",
+          "title": "Jungle BassA Multi E0",
+          "relevance": null
+        },
+        {
+          "assetId": "7b126c6b-e713-402b-838f-600c9f18cb0b",
+          "title": "Jungle BassA Multi F0",
+          "relevance": null
+        },
+        {
+          "assetId": "402de8b1-58df-4d42-85ea-5e95af04eef4",
+          "title": "Jungle BassB Multi E0",
+          "relevance": null
+        },
+        {
+          "assetId": "72ed23e2-ea36-4318-9646-c4aac8df0ea3",
+          "title": "Jungle BassA Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "3a0f6196-d435-4804-842a-31b95823581c",
+          "title": "Jungle BassB Multi G0",
+          "relevance": null
+        },
+        {
+          "assetId": "a31131a5-7c60-49da-a20c-03446fd94a74",
+          "title": "Jungle BassA Multi A0",
+          "relevance": null
+        },
+        {
+          "assetId": "5c28b2de-4dd9-4007-b0d3-3efa05b580f5",
+          "title": "Jungle BassD Multi B1",
+          "relevance": null
+        },
+        {
+          "assetId": "1a4f07a9-fcf4-4f81-83f6-75b988ea488a",
+          "title": "Jungle BassB Multi F0",
+          "relevance": null
+        },
+        {
+          "assetId": "f2ace108-9e69-43e1-a868-4a0ade4950c8",
+          "title": "Jungle BassB Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "888ced7c-001d-4dd2-8ec1-3a18ad1e424a",
+          "title": "Jungle BassA Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "37ed8a01-ad0f-4a67-b9f8-3aba123df29b",
+          "title": "Jungle BassA Multi A1",
+          "relevance": null
+        },
+        {
+          "assetId": "3ca65bdd-1f8f-48f4-9f3d-edd215748e1e",
+          "title": "Jungle BassA Multi G0",
+          "relevance": null
+        },
+        {
+          "assetId": "c150f9d7-84d5-4c58-a380-d8bae3f2b3fb",
+          "title": "Jungle BassB Multi E1",
+          "relevance": null
+        },
+        {
+          "assetId": "cfeb6a76-9b53-41b6-9d4c-3883b4521d90",
+          "title": "Jungle BassC Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "82a8c2e3-19cf-4fa3-9eb9-0ac18a2eb088",
+          "title": "Jungle BassB Multi C0",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "asset",
+      "title": "Jungle BassC Multi C0",
+      "assetId": "e02a50c7-a6dc-47e5-9d3a-0802c08fcf45",
+      "file": null,
+      "note": "Bass one-shot - Jungle BassC Multi C0",
+      "items": [
+        {
+          "assetId": "40cec1a6-e30b-4b6f-b175-8185d116bdc2",
+          "title": "Jungle BassC Multi G0",
+          "relevance": null
+        },
+        {
+          "assetId": "6e687cca-638f-4ef0-b0b3-84d4df18d8c4",
+          "title": "Jungle BassD Multi D0",
+          "relevance": null
+        },
+        {
+          "assetId": "e8937d92-7566-490c-b6c1-8dc42b7314fd",
+          "title": "Jungle BassC Multi D0",
+          "relevance": null
+        },
+        {
+          "assetId": "07fd13eb-383f-447d-a4f8-8fb3a1daa5ba",
+          "title": "Jungle BassC 172 C",
+          "relevance": null
+        },
+        {
+          "assetId": "abed43d8-e7d8-4eb6-88f0-e0cca3796867",
+          "title": "Jungle BassC Multi E0",
+          "relevance": null
+        },
+        {
+          "assetId": "a31131a5-7c60-49da-a20c-03446fd94a74",
+          "title": "Jungle BassA Multi A0",
+          "relevance": null
+        },
+        {
+          "assetId": "ff99f48e-cb9a-4e71-990c-c6c0a756826e",
+          "title": "Jungle BassA Multi D0",
+          "relevance": null
+        },
+        {
+          "assetId": "9e265e96-b687-457c-8a0a-4d9fc5d48018",
+          "title": "Jungle BassC 172 E",
+          "relevance": null
+        },
+        {
+          "assetId": "89fac0c8-67c8-4e50-a1a7-e63badd876e3",
+          "title": "Jungle BassC Multi F0",
+          "relevance": null
+        },
+        {
+          "assetId": "6a4cd169-49a1-4486-ab00-a3c9d98ab52b",
+          "title": "Jungle BassA Multi E0",
+          "relevance": null
+        },
+        {
+          "assetId": "db6e410a-95c8-4ea9-ab90-24708907b5cc",
+          "title": "Jungle BassC Multi A0",
+          "relevance": null
+        },
+        {
+          "assetId": "d9926843-0ba0-45d4-8c60-dbef224b29a9",
+          "title": "Jungle BassB Multi A0",
+          "relevance": null
+        },
+        {
+          "assetId": "97d10695-7c2e-4c9b-951b-641162e12d2c",
+          "title": "Jungle BassC 160 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "888ced7c-001d-4dd2-8ec1-3a18ad1e424a",
+          "title": "Jungle BassA Multi B0",
+          "relevance": null
+        },
+        {
+          "assetId": "72ed23e2-ea36-4318-9646-c4aac8df0ea3",
+          "title": "Jungle BassA Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "68c9cb73-c03e-4b0b-808f-cea79c8bb255",
+          "title": "Jungle BassC Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "ef69a207-02f3-4d9c-afe5-e35b6d154eaa",
+          "title": "Jungle BassD Multi C0",
+          "relevance": null
+        },
+        {
+          "assetId": "09b64111-0b8c-4b12-a941-408ee2b8298b",
+          "title": "Jungle BassD Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "fb40d195-f1b1-4be5-944c-caaac214448d",
+          "title": "Jungle BassC 158 Dmin",
+          "relevance": null
+        },
+        {
+          "assetId": "913ec954-5e2a-4ffb-875a-55c0d6851625",
+          "title": "Jungle BassC 160 Amin",
+          "relevance": null
+        },
+        {
+          "assetId": "2361b364-dbd2-4c28-8ed0-68805cf534a4",
+          "title": "Jungle BassD 168 Cmin",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "asset",
+      "title": "Jungle BassD Multi C2",
+      "assetId": "32d36885-8a73-4e10-a9d6-bc6aae6cfabe",
+      "file": null,
+      "note": "Bass one-shot - Jungle BassD Multi C2",
+      "items": [
+        {
+          "assetId": "94337244-eefc-43b2-8565-5fb11ab3de7b",
+          "title": "Jungle BassD Multi F1",
+          "relevance": null
+        },
+        {
+          "assetId": "ed99082a-77f0-4311-b94c-1d2db8bb9768",
+          "title": "Jungle BassC Multi C2",
+          "relevance": null
+        },
+        {
+          "assetId": "6a6006f4-1627-4f9a-aaea-1771a174cdf3",
+          "title": "Jungle BassC Multi B1",
+          "relevance": null
+        },
+        {
+          "assetId": "410198ef-477a-48ed-b022-20a40cc1e3db",
+          "title": "Jungle BassD Multi D1",
+          "relevance": null
+        },
+        {
+          "assetId": "2b932aa8-04f7-4fe9-83c7-91c7636dd1a9",
+          "title": "Bass Stab 1 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "ef69a207-02f3-4d9c-afe5-e35b6d154eaa",
+          "title": "Jungle BassD Multi C0",
+          "relevance": null
+        },
+        {
+          "assetId": "5f464a61-de9d-4bba-9057-be8ed886111c",
+          "title": "Jungle BassB Multi B1",
+          "relevance": null
+        },
+        {
+          "assetId": "4172bcba-8d8c-4eaa-a927-e8fa00c6d326",
+          "title": "Jungle BassD Multi G1",
+          "relevance": null
+        },
+        {
+          "assetId": "6e687cca-638f-4ef0-b0b3-84d4df18d8c4",
+          "title": "Jungle BassD Multi D0",
+          "relevance": null
+        },
+        {
+          "assetId": "e1ad3d42-6d89-4269-8353-f985ffa09060",
+          "title": "Jungle BassB Multi C2",
+          "relevance": null
+        },
+        {
+          "assetId": "68c9cb73-c03e-4b0b-808f-cea79c8bb255",
+          "title": "Jungle BassC Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "ae1f539e-203d-4ec9-a212-db21163f2ac9",
+          "title": "Jungle BassB Multi A1",
+          "relevance": null
+        },
+        {
+          "assetId": "99b3364b-66d4-42b9-a388-40b30ba61c81",
+          "title": "Jungle BassC Multi A1",
+          "relevance": null
+        },
+        {
+          "assetId": "8d36090c-93d6-4c9f-8ead-04d4e89e2263",
+          "title": "Bass Stab 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "9f731f80-f9f5-45d7-916e-a034319c133a",
+          "title": "Jungle BassD Multi A1",
+          "relevance": null
+        },
+        {
+          "assetId": "09b64111-0b8c-4b12-a941-408ee2b8298b",
+          "title": "Jungle BassD Multi C1",
+          "relevance": null
+        },
+        {
+          "assetId": "5c28b2de-4dd9-4007-b0d3-3efa05b580f5",
+          "title": "Jungle BassD Multi B1",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "asset",
+      "title": "Jungle EmmPad Amin9",
+      "assetId": "f07d77e4-cf32-4b56-afef-bbb704dd6ca2",
+      "file": null,
+      "note": "Synth one-shot - Jungle EmmPad Amin9",
+      "items": [
+        {
+          "assetId": "1b8654bc-be1a-42f5-9cbd-ccf7ffe447c7",
+          "title": "Jungle WaveStrings Bmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "1032a09c-1916-42c4-8e79-4750aca2398f",
+          "title": "Jungle WaveStrings F9",
+          "relevance": null
+        },
+        {
+          "assetId": "e9aec7c5-07ac-4ac7-8837-69d07f3b1374",
+          "title": "synth222",
+          "relevance": null
+        },
+        {
+          "assetId": "5d3d72a5-830d-494f-a2a7-e1bbbbead29f",
+          "title": "Jungle SawnModPad Gminsus2",
+          "relevance": null
+        },
+        {
+          "assetId": "30971c40-e1b8-4471-b901-f5c16e014a41",
+          "title": "Jungle FifthHit Cmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "c535ec4a-e407-4cd2-a430-c36e7e628f70",
+          "title": "Jungle FifthHit Gmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "92b02535-59c3-46bd-a87e-4a957e73b2d5",
+          "title": "Bleep 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "1acb1b3c-dfa2-4721-9d0c-8ae5443cd130",
+          "title": "stab 4",
+          "relevance": null
+        },
+        {
+          "assetId": "7954f866-109f-47b7-8f50-74f2384e44ac",
+          "title": "Rave (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "7531c42d-0845-4a72-97a4-79a012819279",
+          "title": "stab 5",
+          "relevance": null
+        },
+        {
+          "assetId": "cd2f2e55-8c17-4cd3-9a4c-3af522d7abd0",
+          "title": "Bleep 1 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "cbada76e-8b72-4a30-a6aa-918779bc8d03",
+          "title": "rave synth 3",
+          "relevance": null
+        },
+        {
+          "assetId": "fcfa44cf-11ff-40c9-ac2b-68f0b87029fc",
+          "title": "Jungle WaveStrings Emin9",
+          "relevance": null
+        },
+        {
+          "assetId": "2b3e2a3b-3517-4125-b7f5-7e71f00fbf8b",
+          "title": "Jungle JayPad Amin7",
+          "relevance": null
+        },
+        {
+          "assetId": "9e64fe42-82d1-42a3-bd8c-034362858286",
+          "title": "Jungle EmmPad Gmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "db31187e-8a2d-4f5a-aa03-7d94ed3566a7",
+          "title": "rave synth 5",
+          "relevance": null
+        },
+        {
+          "assetId": "dcca002a-af54-49d5-99be-3bf9c87c4a23",
+          "title": "Piano One Note (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "c030f78f-734f-4ef1-a6f4-cab276f639c0",
+          "title": "stab 2",
+          "relevance": null
+        },
+        {
+          "assetId": "ccf6196f-079e-4561-920b-35c1e119d0e8",
+          "title": "Jungle FifthHit Emin7",
+          "relevance": null
+        },
+        {
+          "assetId": "020b4b61-6f70-4348-9882-7ad362b7acf6",
+          "title": "Jungle EmmPad Emin9",
+          "relevance": null
+        },
+        {
+          "assetId": "ff37451b-c9ef-4268-abff-daad077e1503",
+          "title": "stab 6",
+          "relevance": null
+        },
+        {
+          "assetId": "d9727cdd-3f64-4b4f-b770-d200e2f2695a",
+          "title": "Jungle OccentPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "cc854dab-4f84-4600-b622-f04e6cc4eb8f",
+          "title": "Jungle SawnModPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "44cd4fc6-081e-45c3-8e1a-f5c3bf049a9a",
+          "title": "Jungle EmmPad Cmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "8e541716-fef7-42ab-8551-60492d84301e",
+          "title": "Jungle WaveStrings C9",
+          "relevance": null
+        },
+        {
+          "assetId": "90ce342c-e142-4ac1-b8a1-df8a0d7bb88e",
+          "title": "violin loop",
+          "relevance": null
+        },
+        {
+          "assetId": "706eb5b6-f6fe-445a-ae80-65b3b07db2ce",
+          "title": "Jungle V String Dmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "bfebb862-e1fb-4144-be7c-127d1967788c",
+          "title": "Jungle SawnModPad Eminsus2",
+          "relevance": null
+        },
+        {
+          "assetId": "16e2142e-25b7-4db8-bfcc-7fb3dbeb9123",
+          "title": "chord 11",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "asset",
+      "title": "Jungle JayPad Emin7",
+      "assetId": "b51999b2-ef43-4a57-80b4-25305a079362",
+      "file": null,
+      "note": "Synth one-shot - Jungle JayPad Emin7",
+      "items": [
+        {
+          "assetId": "ccf6196f-079e-4561-920b-35c1e119d0e8",
+          "title": "Jungle FifthHit Emin7",
+          "relevance": null
+        },
+        {
+          "assetId": "729dfe85-a6fd-424f-a9e3-4c8d0deba2e6",
+          "title": "Jungle ModStrings Emaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "706eb5b6-f6fe-445a-ae80-65b3b07db2ce",
+          "title": "Jungle V String Dmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "ec34d520-2f08-40f6-a56f-f8e58dc5549d",
+          "title": "Jungle JayPad Cmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "9e64fe42-82d1-42a3-bd8c-034362858286",
+          "title": "Jungle EmmPad Gmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "dcca002a-af54-49d5-99be-3bf9c87c4a23",
+          "title": "Piano One Note (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "30971c40-e1b8-4471-b901-f5c16e014a41",
+          "title": "Jungle FifthHit Cmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "c535ec4a-e407-4cd2-a430-c36e7e628f70",
+          "title": "Jungle FifthHit Gmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "1b8654bc-be1a-42f5-9cbd-ccf7ffe447c7",
+          "title": "Jungle WaveStrings Bmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "fcfa44cf-11ff-40c9-ac2b-68f0b87029fc",
+          "title": "Jungle WaveStrings Emin9",
+          "relevance": null
+        },
+        {
+          "assetId": "1032a09c-1916-42c4-8e79-4750aca2398f",
+          "title": "Jungle WaveStrings F9",
+          "relevance": null
+        },
+        {
+          "assetId": "2b3e2a3b-3517-4125-b7f5-7e71f00fbf8b",
+          "title": "Jungle JayPad Amin7",
+          "relevance": null
+        },
+        {
+          "assetId": "c2bda976-8f86-4f52-b7cc-49a3ff2038e7",
+          "title": "Jungle JayPad Gmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "87337e43-50cc-4596-ba7e-b542e2260a7b",
+          "title": "Jungle JayPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "0959c87a-f6c3-4319-9f02-83fde50f82b4",
+          "title": "Jungle ModStrings Cmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "d19efc21-24f1-4bd1-a09e-4ebbeb00f753",
+          "title": "Jungle V String Bmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "ef1d57d3-e0a7-4d8d-87c6-cb4006f7a2f0",
+          "title": "Jungle FifthHit Amin7",
+          "relevance": null
+        },
+        {
+          "assetId": "8e541716-fef7-42ab-8551-60492d84301e",
+          "title": "Jungle WaveStrings C9",
+          "relevance": null
+        },
+        {
+          "assetId": "360355ab-14a1-47fe-9f5e-4684643c58fa",
+          "title": "Hoover 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "1d757ba9-03bb-49ba-b3e1-658e0cc6ee9c",
+          "title": "Stab 6 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "1c310b8f-b1ef-4b6c-8f16-dac61baf8bdf",
+          "title": "Jungle OccentPad Dmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "cc854dab-4f84-4600-b622-f04e6cc4eb8f",
+          "title": "Jungle SawnModPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "98d8c01f-44fe-4194-a016-c295e7315ba5",
+          "title": "Jungle ModStrings Gmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "92b02535-59c3-46bd-a87e-4a957e73b2d5",
+          "title": "Bleep 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "e655bdcb-36bd-4c4b-837e-033be10fea3b",
+          "title": "Piano 1 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "40cec1a6-e30b-4b6f-b175-8185d116bdc2",
+          "title": "Jungle BassC Multi G0",
+          "relevance": null
+        },
+        {
+          "assetId": "db31187e-8a2d-4f5a-aa03-7d94ed3566a7",
+          "title": "rave synth 5",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "asset",
+      "title": "Jungle OccentPad Gmin7",
+      "assetId": "ab5ace13-c5c5-4dc2-bd75-aa15c69e61b3",
+      "file": null,
+      "note": "Synth one-shot - Jungle OccentPad Gmin7",
+      "items": [
+        {
+          "assetId": "5d3d72a5-830d-494f-a2a7-e1bbbbead29f",
+          "title": "Jungle SawnModPad Gminsus2",
+          "relevance": null
+        },
+        {
+          "assetId": "8e541716-fef7-42ab-8551-60492d84301e",
+          "title": "Jungle WaveStrings C9",
+          "relevance": null
+        },
+        {
+          "assetId": "1c310b8f-b1ef-4b6c-8f16-dac61baf8bdf",
+          "title": "Jungle OccentPad Dmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "2b3e2a3b-3517-4125-b7f5-7e71f00fbf8b",
+          "title": "Jungle JayPad Amin7",
+          "relevance": null
+        },
+        {
+          "assetId": "1032a09c-1916-42c4-8e79-4750aca2398f",
+          "title": "Jungle WaveStrings F9",
+          "relevance": null
+        },
+        {
+          "assetId": "4c96a42d-7e77-4381-8277-608c4bc95d8c",
+          "title": "Jungle V String Amin9",
+          "relevance": null
+        },
+        {
+          "assetId": "09c6aa73-9187-4dbd-8dda-f0d5b68938ae",
+          "title": "stab 11",
+          "relevance": null
+        },
+        {
+          "assetId": "9745fd52-a6f9-4faa-872c-7b6ae8cc8192",
+          "title": "Jungle OccentPad Cmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "87337e43-50cc-4596-ba7e-b542e2260a7b",
+          "title": "Jungle JayPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "729dfe85-a6fd-424f-a9e3-4c8d0deba2e6",
+          "title": "Jungle ModStrings Emaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "d9727cdd-3f64-4b4f-b770-d200e2f2695a",
+          "title": "Jungle OccentPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "60235518-4ae7-45c2-b591-417e0e29f6dd",
+          "title": "Jungle SawnModPad Amaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "f8f9619e-5a78-4b8d-a116-181d10c70280",
+          "title": "Stab 8 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "e655bdcb-36bd-4c4b-837e-033be10fea3b",
+          "title": "Piano 1 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "358a4d18-c89f-4f84-b662-dfb336824abc",
+          "title": "Chord 9 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "db31187e-8a2d-4f5a-aa03-7d94ed3566a7",
+          "title": "rave synth 5",
+          "relevance": null
+        },
+        {
+          "assetId": "b95a3463-7498-4d69-ad02-22adc87ed44b",
+          "title": "Stab 7 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "1b72cb3b-4096-4384-a06c-aafdb1faf47c",
+          "title": "rave synth 6",
+          "relevance": null
+        },
+        {
+          "assetId": "27cc87d8-c67c-450e-8cc8-52d2e88e69a3",
+          "title": "rave synth 4",
+          "relevance": null
+        },
+        {
+          "assetId": "ef1d57d3-e0a7-4d8d-87c6-cb4006f7a2f0",
+          "title": "Jungle FifthHit Amin7",
+          "relevance": null
+        },
+        {
+          "assetId": "bb3d68ed-8faa-4b09-a5f1-cd2f3561dc88",
+          "title": "Chord 8 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "2adc378a-52ae-4464-b830-2a26df17cdef",
+          "title": "Jungle V String Gmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "98d8c01f-44fe-4194-a016-c295e7315ba5",
+          "title": "Jungle ModStrings Gmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "30971c40-e1b8-4471-b901-f5c16e014a41",
+          "title": "Jungle FifthHit Cmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "cc854dab-4f84-4600-b622-f04e6cc4eb8f",
+          "title": "Jungle SawnModPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "92b02535-59c3-46bd-a87e-4a957e73b2d5",
+          "title": "Bleep 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "c2bda976-8f86-4f52-b7cc-49a3ff2038e7",
+          "title": "Jungle JayPad Gmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "f579f89f-11e7-4c67-ac73-86fbb4129b50",
+          "title": "Stab 5 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "a6cc23af-bc56-4ab0-a55d-7edc1cd8616d",
+          "title": "rave synth 2",
+          "relevance": null
+        },
+        {
+          "assetId": "ec34d520-2f08-40f6-a56f-f8e58dc5549d",
+          "title": "Jungle JayPad Cmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "d19efc21-24f1-4bd1-a09e-4ebbeb00f753",
+          "title": "Jungle V String Bmin9",
+          "relevance": null
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "asset",
+      "title": "Jungle WaveStrings C9",
+      "assetId": "8e541716-fef7-42ab-8551-60492d84301e",
+      "file": null,
+      "note": "Synth one-shot - Jungle WaveStrings C9",
+      "items": [
+        {
+          "assetId": "360355ab-14a1-47fe-9f5e-4684643c58fa",
+          "title": "Hoover 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "87337e43-50cc-4596-ba7e-b542e2260a7b",
+          "title": "Jungle JayPad Fmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "4c96a42d-7e77-4381-8277-608c4bc95d8c",
+          "title": "Jungle V String Amin9",
+          "relevance": null
+        },
+        {
+          "assetId": "fcfa44cf-11ff-40c9-ac2b-68f0b87029fc",
+          "title": "Jungle WaveStrings Emin9",
+          "relevance": null
+        },
+        {
+          "assetId": "ef1d57d3-e0a7-4d8d-87c6-cb4006f7a2f0",
+          "title": "Jungle FifthHit Amin7",
+          "relevance": null
+        },
+        {
+          "assetId": "9745fd52-a6f9-4faa-872c-7b6ae8cc8192",
+          "title": "Jungle OccentPad Cmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "729dfe85-a6fd-424f-a9e3-4c8d0deba2e6",
+          "title": "Jungle ModStrings Emaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "1b72cb3b-4096-4384-a06c-aafdb1faf47c",
+          "title": "rave synth 6",
+          "relevance": null
+        },
+        {
+          "assetId": "30971c40-e1b8-4471-b901-f5c16e014a41",
+          "title": "Jungle FifthHit Cmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "ab5ace13-c5c5-4dc2-bd75-aa15c69e61b3",
+          "title": "Jungle OccentPad Gmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "ccf6196f-079e-4561-920b-35c1e119d0e8",
+          "title": "Jungle FifthHit Emin7",
+          "relevance": null
+        },
+        {
+          "assetId": "b51999b2-ef43-4a57-80b4-25305a079362",
+          "title": "Jungle JayPad Emin7",
+          "relevance": null
+        },
+        {
+          "assetId": "1b8654bc-be1a-42f5-9cbd-ccf7ffe447c7",
+          "title": "Jungle WaveStrings Bmin9",
+          "relevance": null
+        },
+        {
+          "assetId": "dcca002a-af54-49d5-99be-3bf9c87c4a23",
+          "title": "Piano One Note (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "c535ec4a-e407-4cd2-a430-c36e7e628f70",
+          "title": "Jungle FifthHit Gmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "0959c87a-f6c3-4319-9f02-83fde50f82b4",
+          "title": "Jungle ModStrings Cmin7",
+          "relevance": null
+        },
+        {
+          "assetId": "ec34d520-2f08-40f6-a56f-f8e58dc5549d",
+          "title": "Jungle JayPad Cmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "c2bda976-8f86-4f52-b7cc-49a3ff2038e7",
+          "title": "Jungle JayPad Gmaj7",
+          "relevance": null
+        },
+        {
+          "assetId": "db31187e-8a2d-4f5a-aa03-7d94ed3566a7",
+          "title": "rave synth 5",
+          "relevance": null
+        },
+        {
+          "assetId": "92b02535-59c3-46bd-a87e-4a957e73b2d5",
+          "title": "Bleep 2 (vol 2)",
+          "relevance": null
+        },
+        {
+          "assetId": "1032a09c-1916-42c4-8e79-4750aca2398f",
+          "title": "Jungle WaveStrings F9",
+          "relevance": null
+        }
+      ]
+    }
+  ]
+}
