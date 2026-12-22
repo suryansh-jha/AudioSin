@@ -1,0 +1,349 @@
+{
+  "environment": {
+    "date": "2026-12-20T06:48:14.872Z",
+    "gitCommit": "4135958",
+    "node": "v22.16.0",
+    "platform": "Linux 6.8.0-1073-azure (x64)",
+    "cpu": "AMD EPYC 7763 64-Core Processor x2",
+    "memoryGb": 8,
+    "embeddingModel": null,
+    "descriptorBackend": null
+  },
+  "queries": 22,
+  "excluded": [],
+  "coverage": {
+    "candidates": 369,
+    "embeddingModels": {
+      "VGGISH_TORCHVGGISH": 369
+    },
+    "descriptorBackends": {
+      "essentia": 369
+    },
+    "tagged": 0.9566395663956639,
+    "reliableTempo": 0.1897018970189702,
+    "reliableKey": 0.8834688346883469
+  },
+  "queryCoverage": {
+    "tagged": 22,
+    "reliableTempo": 4,
+    "reliableKey": 19
+  },
+  "baseWeights": {
+    "vggish": 0.5,
+    "context": 0.2,
+    "tempo": 0.15,
+    "key": 0.15
+  },
+  "summary": {
+    "R1": {
+      "p5": 1,
+      "p10": 1,
+      "ndcg10": 0.9980720973273045,
+      "unjudgedRate": 0
+    },
+    "R2": {
+      "p5": 1,
+      "p10": 1,
+      "ndcg10": 1,
+      "unjudgedRate": 0
+    },
+    "R3": {
+      "p5": 1,
+      "p10": 1,
+      "ndcg10": 1,
+      "unjudgedRate": 0
+    },
+    "R4": {
+      "p5": 1,
+      "p10": 1,
+      "ndcg10": 0.9892423901566442,
+      "unjudgedRate": 0
+    }
+  },
+  "comparisons": [
+    {
+      "a": "R1",
+      "b": "R2",
+      "signal": "contextual tags",
+      "metric": "P@5",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R2",
+      "signal": "contextual tags",
+      "metric": "P@10",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R2",
+      "signal": "contextual tags",
+      "metric": "NDCG@10",
+      "n": 22,
+      "meanA": 0.9980720973273045,
+      "meanB": 1,
+      "meanDiff": 0.001927902672695507,
+      "wins": 1,
+      "ties": 21,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0.00578370801808652
+      ]
+    },
+    {
+      "a": "R2",
+      "b": "R3",
+      "signal": "tempo",
+      "metric": "P@5",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R2",
+      "b": "R3",
+      "signal": "tempo",
+      "metric": "P@10",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R2",
+      "b": "R3",
+      "signal": "tempo",
+      "metric": "NDCG@10",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "signal": "musical key",
+      "metric": "P@5",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "signal": "musical key",
+      "metric": "P@10",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "signal": "musical key",
+      "metric": "NDCG@10",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 0.9892423901566442,
+      "meanDiff": -0.010757609843355635,
+      "wins": 0,
+      "ties": 17,
+      "losses": 5,
+      "pValue": 0.0593,
+      "ci95": [
+        -0.01958731701401576,
+        -0.0023757051205659167
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R4",
+      "signal": "full hybrid",
+      "metric": "P@5",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R4",
+      "signal": "full hybrid",
+      "metric": "P@10",
+      "n": 22,
+      "meanA": 1,
+      "meanB": 1,
+      "meanDiff": 0,
+      "wins": 0,
+      "ties": 22,
+      "losses": 0,
+      "pValue": 1,
+      "ci95": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R4",
+      "signal": "full hybrid",
+      "metric": "NDCG@10",
+      "n": 22,
+      "meanA": 0.9980720973273045,
+      "meanB": 0.9892423901566442,
+      "meanDiff": -0.008829707170660128,
+      "wins": 0,
+      "ties": 17,
+      "losses": 5,
+      "pValue": 0.0593,
+      "ci95": [
+        -0.0173641678594897,
+        -0.002223149154526059
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "setting": "vggish=0.30",
+      "vggish": "0.30",
+      "context": "0.280",
+      "tempo": "0.210",
+      "key": "0.210",
+      "P5": "1.000",
+      "P10": "0.991",
+      "NDCG10": "0.981",
+      "unjudged_in_top10": "0.0 %"
+    },
+    {
+      "setting": "vggish=0.40",
+      "vggish": "0.40",
+      "context": "0.240",
+      "tempo": "0.180",
+      "key": "0.180",
+      "P5": "1.000",
+      "P10": "1.000",
+      "NDCG10": "0.991",
+      "unjudged_in_top10": "0.0 %"
+    },
+    {
+      "setting": "vggish=0.50",
+      "vggish": "0.50",
+      "context": "0.200",
+      "tempo": "0.150",
+      "key": "0.150",
+      "P5": "1.000",
+      "P10": "1.000",
+      "NDCG10": "0.989",
+      "unjudged_in_top10": "0.0 %"
+    },
+    {
+      "setting": "vggish=0.60",
+      "vggish": "0.60",
+      "context": "0.160",
+      "tempo": "0.120",
+      "key": "0.120",
+      "P5": "1.000",
+      "P10": "1.000",
+      "NDCG10": "0.993",
+      "unjudged_in_top10": "0.0 %"
+    },
+    {
+      "setting": "vggish=0.70",
+      "vggish": "0.70",
+      "context": "0.120",
+      "tempo": "0.090",
+      "key": "0.090",
+      "P5": "1.000",
+      "P10": "1.000",
+      "NDCG10": "0.995",
+      "unjudged_in_top10": "0.0 %"
+    },
+    {
+      "setting": "vggish=0.80",
+      "vggish": "0.80",
+      "context": "0.080",
+      "tempo": "0.060",
+      "key": "0.060",
+      "P5": "1.000",
+      "P10": "1.000",
+      "NDCG10": "0.995",
+      "unjudged_in_top10": "0.0 %"
+    }
+  ]
+}

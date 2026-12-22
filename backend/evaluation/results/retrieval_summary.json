@@ -1,0 +1,349 @@
+{
+  "environment": {
+    "date": "2026-12-21T13:33:38.682Z",
+    "gitCommit": "4135958",
+    "node": "v22.16.0",
+    "platform": "Linux 6.8.0-1073-azure (x64)",
+    "cpu": "AMD EPYC 7763 64-Core Processor x2",
+    "memoryGb": 8,
+    "embeddingModel": null,
+    "descriptorBackend": null
+  },
+  "queries": 20,
+  "excluded": [],
+  "coverage": {
+    "candidates": 459,
+    "embeddingModels": {
+      "VGGISH_TORCHVGGISH": 459
+    },
+    "descriptorBackends": {
+      "essentia": 459
+    },
+    "tagged": 0.9651416122004357,
+    "reliableTempo": 0.2962962962962963,
+    "reliableKey": 0.8997821350762527
+  },
+  "queryCoverage": {
+    "tagged": 20,
+    "reliableTempo": 12,
+    "reliableKey": 18
+  },
+  "baseWeights": {
+    "vggish": 0.5,
+    "context": 0.2,
+    "tempo": 0.15,
+    "key": 0.15
+  },
+  "summary": {
+    "R1": {
+      "p5": 0.72,
+      "p10": 0.7,
+      "ndcg10": 0.6633946599818902,
+      "unjudgedRate": 0.06000000000000001
+    },
+    "R2": {
+      "p5": 0.85,
+      "p10": 0.7900000000000003,
+      "ndcg10": 0.8138401519239012,
+      "unjudgedRate": 0.09000000000000002
+    },
+    "R3": {
+      "p5": 0.8400000000000001,
+      "p10": 0.8000000000000002,
+      "ndcg10": 0.8415148640267092,
+      "unjudgedRate": 0.07
+    },
+    "R4": {
+      "p5": 0.8300000000000001,
+      "p10": 0.74,
+      "ndcg10": 0.7637581362360635,
+      "unjudgedRate": 0.075
+    }
+  },
+  "comparisons": [
+    {
+      "a": "R1",
+      "b": "R2",
+      "signal": "contextual tags",
+      "metric": "P@5",
+      "n": 20,
+      "meanA": 0.72,
+      "meanB": 0.85,
+      "meanDiff": 0.12999999999999998,
+      "wins": 6,
+      "ties": 12,
+      "losses": 2,
+      "pValue": 0.06785,
+      "ci95": [
+        0.019999999999999997,
+        0.25000000000000006
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R2",
+      "signal": "contextual tags",
+      "metric": "P@10",
+      "n": 20,
+      "meanA": 0.7,
+      "meanB": 0.7900000000000003,
+      "meanDiff": 0.09000000000000001,
+      "wins": 7,
+      "ties": 11,
+      "losses": 2,
+      "pValue": 0.0457,
+      "ci95": [
+        0.024999999999999984,
+        0.16999999999999998
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R2",
+      "signal": "contextual tags",
+      "metric": "NDCG@10",
+      "n": 20,
+      "meanA": 0.6633946599818902,
+      "meanB": 0.8138401519239012,
+      "meanDiff": 0.15044549194201107,
+      "wins": 9,
+      "ties": 8,
+      "losses": 3,
+      "pValue": 0.01115,
+      "ci95": [
+        0.05438589308513869,
+        0.25837858413579884
+      ]
+    },
+    {
+      "a": "R2",
+      "b": "R3",
+      "signal": "tempo",
+      "metric": "P@5",
+      "n": 20,
+      "meanA": 0.85,
+      "meanB": 0.8400000000000001,
+      "meanDiff": -0.009999999999999992,
+      "wins": 2,
+      "ties": 16,
+      "losses": 2,
+      "pValue": 1,
+      "ci95": [
+        -0.09,
+        0.06000000000000001
+      ]
+    },
+    {
+      "a": "R2",
+      "b": "R3",
+      "signal": "tempo",
+      "metric": "P@10",
+      "n": 20,
+      "meanA": 0.7900000000000003,
+      "meanB": 0.8000000000000002,
+      "meanDiff": 0.010000000000000005,
+      "wins": 2,
+      "ties": 17,
+      "losses": 1,
+      "pValue": 0.7486,
+      "ci95": [
+        -0.024999999999999998,
+        0.05000000000000001
+      ]
+    },
+    {
+      "a": "R2",
+      "b": "R3",
+      "signal": "tempo",
+      "metric": "NDCG@10",
+      "n": 20,
+      "meanA": 0.8138401519239012,
+      "meanB": 0.8415148640267092,
+      "meanDiff": 0.0276747121028079,
+      "wins": 6,
+      "ties": 9,
+      "losses": 5,
+      "pValue": 0.304,
+      "ci95": [
+        -0.015369997785707131,
+        0.07867164413523206
+      ]
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "signal": "musical key",
+      "metric": "P@5",
+      "n": 20,
+      "meanA": 0.8400000000000001,
+      "meanB": 0.8300000000000001,
+      "meanDiff": -0.010000000000000004,
+      "wins": 1,
+      "ties": 17,
+      "losses": 2,
+      "pValue": 1,
+      "ci95": [
+        -0.040000000000000015,
+        0.019999999999999997
+      ]
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "signal": "musical key",
+      "metric": "P@10",
+      "n": 20,
+      "meanA": 0.8000000000000002,
+      "meanB": 0.74,
+      "meanDiff": -0.06000000000000003,
+      "wins": 3,
+      "ties": 9,
+      "losses": 8,
+      "pValue": 0.14115,
+      "ci95": [
+        -0.13000000000000003,
+        0.00999999999999999
+      ]
+    },
+    {
+      "a": "R3",
+      "b": "R4",
+      "signal": "musical key",
+      "metric": "NDCG@10",
+      "n": 20,
+      "meanA": 0.8415148640267092,
+      "meanB": 0.7637581362360635,
+      "meanDiff": -0.0777567277906458,
+      "wins": 3,
+      "ties": 4,
+      "losses": 13,
+      "pValue": 0.0058,
+      "ci95": [
+        -0.12737866185062582,
+        -0.03177453202696939
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R4",
+      "signal": "full hybrid",
+      "metric": "P@5",
+      "n": 20,
+      "meanA": 0.72,
+      "meanB": 0.8300000000000001,
+      "meanDiff": 0.11000000000000001,
+      "wins": 6,
+      "ties": 13,
+      "losses": 1,
+      "pValue": 0.0603,
+      "ci95": [
+        0.020000000000000007,
+        0.21000000000000002
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R4",
+      "signal": "full hybrid",
+      "metric": "P@10",
+      "n": 20,
+      "meanA": 0.7,
+      "meanB": 0.74,
+      "meanDiff": 0.039999999999999994,
+      "wins": 8,
+      "ties": 7,
+      "losses": 5,
+      "pValue": 0.4838,
+      "ci95": [
+        -0.05000000000000001,
+        0.13012499999999821
+      ]
+    },
+    {
+      "a": "R1",
+      "b": "R4",
+      "signal": "full hybrid",
+      "metric": "NDCG@10",
+      "n": 20,
+      "meanA": 0.6633946599818902,
+      "meanB": 0.7637581362360635,
+      "meanDiff": 0.10036347625417319,
+      "wins": 11,
+      "ties": 1,
+      "losses": 8,
+      "pValue": 0.1211,
+      "ci95": [
+        -0.006359618732005702,
+        0.22464158034057158
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "setting": "vggish=0.30",
+      "vggish": "0.30",
+      "context": "0.280",
+      "tempo": "0.210",
+      "key": "0.210",
+      "P5": "0.820",
+      "P10": "0.730",
+      "NDCG10": "0.718",
+      "unjudged_in_top10": "9.0 %"
+    },
+    {
+      "setting": "vggish=0.40",
+      "vggish": "0.40",
+      "context": "0.240",
+      "tempo": "0.180",
+      "key": "0.180",
+      "P5": "0.830",
+      "P10": "0.740",
+      "NDCG10": "0.749",
+      "unjudged_in_top10": "9.0 %"
+    },
+    {
+      "setting": "vggish=0.50",
+      "vggish": "0.50",
+      "context": "0.200",
+      "tempo": "0.150",
+      "key": "0.150",
+      "P5": "0.830",
+      "P10": "0.740",
+      "NDCG10": "0.764",
+      "unjudged_in_top10": "7.5 %"
+    },
+    {
+      "setting": "vggish=0.60",
+      "vggish": "0.60",
+      "context": "0.160",
+      "tempo": "0.120",
+      "key": "0.120",
+      "P5": "0.830",
+      "P10": "0.760",
+      "NDCG10": "0.779",
+      "unjudged_in_top10": "7.5 %"
+    },
+    {
+      "setting": "vggish=0.70",
+      "vggish": "0.70",
+      "context": "0.120",
+      "tempo": "0.090",
+      "key": "0.090",
+      "P5": "0.830",
+      "P10": "0.745",
+      "NDCG10": "0.771",
+      "unjudged_in_top10": "6.5 %"
+    },
+    {
+      "setting": "vggish=0.80",
+      "vggish": "0.80",
+      "context": "0.080",
+      "tempo": "0.060",
+      "key": "0.060",
+      "P5": "0.820",
+      "P10": "0.760",
+      "NDCG10": "0.771",
+      "unjudged_in_top10": "7.0 %"
+    }
+  ]
+}

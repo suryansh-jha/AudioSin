@@ -1,0 +1,102 @@
+[
+  {
+    "id": "m01",
+    "assetId": "f22dea24-af2e-4667-9df3-c1948cda0053",
+    "note": "Bass - Bass_8_124BPM.wav"
+  },
+  {
+    "id": "m02",
+    "assetId": "41fdd31c-da2b-4966-a463-71d237e72d74",
+    "note": "Bass - Bass_6_124BPM.wav"
+  },
+  {
+    "id": "m03",
+    "assetId": "e833bc20-1dc1-4f62-a99d-8bd9c4932e5c",
+    "note": "Bass - Bass_14_124BPM.wav"
+  },
+  {
+    "id": "m04",
+    "assetId": "67daee9c-04ea-4e57-9297-a1014e19d5ca",
+    "note": "Bass - Bass_5_124BPM.wav"
+  },
+  {
+    "id": "m05",
+    "assetId": "70d26f35-8e0a-4377-9fa5-366d84568e70",
+    "note": "GH - Loop_Synth_120_F_Dary_GH.wav"
+  },
+  {
+    "id": "m06",
+    "assetId": "3f6a7c2a-c8f2-459a-b9bc-e38f651aa1c4",
+    "note": "GH - Loop_Bass_120_E_Cony_GH.wav"
+  },
+  {
+    "id": "m07",
+    "assetId": "53cf9d6f-d2c2-467c-81c4-9e3ee240f6a3",
+    "note": "GH - Loop_Percussion_120_Tim_GH.wav"
+  },
+  {
+    "id": "m08",
+    "assetId": "5da7e3e6-b687-4168-ad30-f70bc0876afe",
+    "note": "GH - Loop_Bass_120_D_Peace_GH.wav"
+  },
+  {
+    "id": "m09",
+    "assetId": "85ad840f-1403-40c2-8858-d76a93705ab1",
+    "note": "GH - Loop_Percussion_120_Shakes_GH.wav"
+  },
+  {
+    "id": "m10",
+    "assetId": "2bbd73a1-442e-4340-bec7-468b494ebc57",
+    "note": "GH - Loop_Atmosphere_120_E_Golden_GH.wav"
+  },
+  {
+    "id": "m11",
+    "assetId": "e5f24401-b1b6-4848-8236-79e9bc276d1e",
+    "note": "BLBC95 - BLBC_CleanGretsch_95-D.wav"
+  },
+  {
+    "id": "m12",
+    "assetId": "a513f3ec-d775-4c53-9308-c999a1ef17e2",
+    "note": "BLBC95 - BLBC_PowerStrat_95-D.wav"
+  },
+  {
+    "id": "m13",
+    "assetId": "2fb27bf5-6f57-4db5-8924-2442d05cc0d6",
+    "note": "BLBC95 - BLBC_LeadStrat_95-C.wav"
+  },
+  {
+    "id": "m14",
+    "assetId": "1e4c9d6d-6357-4f1e-932d-a3332e299dab",
+    "note": "BLBC95 - BLBC_LeadStrat_95-D.wav"
+  },
+  {
+    "id": "m15",
+    "assetId": "20137c79-184f-4261-82fa-bb660e0eaf86",
+    "note": "BLBC75 - BLBC_PimpLead_75_C.wav"
+  },
+  {
+    "id": "m16",
+    "assetId": "2b90d736-d0a3-4b79-898a-7a439325cbe5",
+    "note": "BLBC75 - BLBC_CokePad_75_A.wav"
+  },
+  {
+    "id": "m17",
+    "assetId": "37fd086d-762f-4dd7-bbaf-25536c6fa919",
+    "note": "BLBC75 - BLBC_LeadStrat_75-D.wav"
+  },
+  {
+    "id": "m18",
+    "assetId": "ef664728-188b-43e6-90a0-38e66b4a8144",
+    "note": "BLBC75 - BLBC_TachePad_75_D.wav"
+  },
+  {
+    "id": "m19",
+    "assetId": "8b56a1eb-4943-46e5-a159-bc20fd3a9b35",
+    "note": "BLBC75 - BLBC_PowerStrat_75-A.wav"
+  },
+  {
+    "id": "m20",
+    "assetId": "19e2a542-a138-4d04-b8e8-676ad8e16df1",
+    "note": "BLBC75 - BLBC_Rhodes_75_A.wav"
+  }
+]

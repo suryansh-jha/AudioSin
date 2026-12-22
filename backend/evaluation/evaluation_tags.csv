@@ -1,0 +1,91 @@
+filename,tags,notes
+BLBC_ChaseArp_75_A.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,arpeggio
+BLBC_ChaseArp_75_C.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,arpeggio
+BLBC_ChaseArp_75_D.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,arpeggio
+BLBC_ChaseArp_75_E.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,arpeggio
+BLBC_CleanGretsch_75-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_CleanGretsch_95-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_CleanGretsch_95-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_CleanGretsch_95-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_CleanGretsch_95-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_CokePad_75_A.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:pad,
+BLBC_CokePad_75_C.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:pad,
+BLBC_DustyGretsch_75-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_DustyGretsch_95-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_DustyGretsch_95-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_DustyGretsch_95-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_DustyGretsch_95-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_LeadStrat_75-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_LeadStrat_75-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_LeadStrat_75-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_LeadStrat_75-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_LeadStrat_95-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_LeadStrat_95-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_LeadStrat_95-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_LeadStrat_95-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:lead,
+BLBC_PimpLead_75_C.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:lead,check source: synth or keys
+BLBC_PimpLead_75_D.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:lead,check source: synth or keys
+BLBC_PimpLead_75_E.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:lead,check source: synth or keys
+BLBC_PowerStrat_75-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_PowerStrat_75-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_PowerStrat_75-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_PowerStrat_75-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_PowerStrat_95-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_PowerStrat_95-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_PowerStrat_95-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_PowerStrat_95-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,
+BLBC_Rhodes_75_A.wav,SOUND_SOURCE:keys FUNCTIONAL_ROLE:chords,
+BLBC_Rhodes_75_C.wav,SOUND_SOURCE:keys FUNCTIONAL_ROLE:chords,
+BLBC_Rhodes_75_D.wav,SOUND_SOURCE:keys FUNCTIONAL_ROLE:chords,
+BLBC_Rhodes_75_E.wav,SOUND_SOURCE:keys FUNCTIONAL_ROLE:chords,
+BLBC_TachePad_75_A.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:pad,
+BLBC_TachePad_75_C.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:pad,
+BLBC_TachePad_75_D.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:pad,
+BLBC_TachePad_75_E.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:pad,
+BLBC_ThemeLead_75_A.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:lead,check source: synth or keys
+BLBC_ThemeLead_75_C.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:lead,check source: synth or keys
+BLBC_ThemeLead_75_D.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:lead,check source: synth or keys
+BLBC_ThemeLead_75_E.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:lead,check source: synth or keys
+BLBC_WahStrat_75-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_WahStrat_75-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_WahStrat_75-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_WahStrat_75-E.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_WahStrat_95-A.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_WahStrat_95-C.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+BLBC_WahStrat_95-D.wav,SOUND_SOURCE:guitar FUNCTIONAL_ROLE:chords,check role: chords or rhythm
+Bass_10_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_11_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_12_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_13_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_14_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_15_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_16_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_1_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_2_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_3_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_4_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_5_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_6_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_7_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_8_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Bass_9_124BPM.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Loop_Atmosphere_120_D_7th_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:texture,check source
+Loop_Atmosphere_120_E_Golden_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:texture,check source
+Loop_Atmosphere_120_F_You Also_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:texture,check source
+Loop_Bass_120_A_Drives_GH.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Loop_Bass_120_D_Peace_GH.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Loop_Bass_120_E_Cony_GH.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Loop_Bass_120_F_Buddy_GH.wav,SOUND_SOURCE:bass FUNCTIONAL_ROLE:bassline,
+Loop_Drums_120_Falling_GH.wav,SOUND_SOURCE:drums FUNCTIONAL_ROLE:rhythm,
+Loop_Drums_120_Lover Groove_GH.wav,SOUND_SOURCE:drums FUNCTIONAL_ROLE:rhythm,
+Loop_Drums_120_Mutation_GH.wav,SOUND_SOURCE:drums FUNCTIONAL_ROLE:rhythm,
+Loop_Melodics_120_D_Ledder_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,check source
+Loop_Melodics_120_E_Loonge_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,check source
+Loop_Melodics_120_F_Loving You_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,check source
+Loop_Percussion_120_Shakes_GH.wav,SOUND_SOURCE:percussion FUNCTIONAL_ROLE:rhythm,
+Loop_Percussion_120_Tap_GH.wav,SOUND_SOURCE:percussion FUNCTIONAL_ROLE:rhythm,
+Loop_Percussion_120_Tim_GH.wav,SOUND_SOURCE:percussion FUNCTIONAL_ROLE:rhythm,
+Loop_Synth_120_A_Stars_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,check role: melody or chords
+Loop_Synth_120_D_Wounda_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,check role: melody or chords
+Loop_Synth_120_E_Ester_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,check role: melody or chords
+Loop_Synth_120_F_Dary_GH.wav,SOUND_SOURCE:synth FUNCTIONAL_ROLE:melody,check role: melody or chords
